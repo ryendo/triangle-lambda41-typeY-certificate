@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this certificate, please cite this repository and the associated paper."
+title: "Interval Certificate for a Type O-or-Type Y Configuration of lambda_4/lambda_1"
+type: software
+authors:
+  - family-names: Endo
+    given-names: Ryoki
+year: 2026
+repository-code: "https://github.com/ryendo/triangle-lambda41-typeY-certificate"

@@ -1,0 +1,61 @@
+\begin{tikzpicture}[line cap=round,line join=round, scale=0.6]
+
+% --- styles (gray halo + black stroke + direction arrows)
+\tikzset{
+  halo/.style   ={draw=black!40, line width=8pt, opacity=0.18},
+  stroke/.style ={draw=black,    line width=2.6pt},
+  dir/.style    ={postaction={decorate},
+                  decoration={markings,
+                    mark=at position #1 with {\arrow{Stealth[length=6pt,width=7pt]}}
+                  }},
+}
+
+% --- key points
+\coordinate (P)  at (0,0);
+\coordinate (L)  at (-4.4, 1.15);
+\coordinate (R)  at ( 4.5, 1.10);
+\coordinate (B)  at (-0.65,-3.15);
+
+% --- branch paths (smooth)
+\def\PathL{
+  (P)
+  .. controls (-1.0,0.55) and (-2.3,0.95) .. (-3.3,0.80)
+  .. controls (-3.9,0.70) and (-4.2,0.95) .. (L)
+}
+\def\PathR{
+  (P)
+  .. controls ( 1.1,0.35) and ( 2.4,0.80) .. ( 3.4,0.72)
+  .. controls ( 4.0,0.67) and ( 4.25,0.85) .. (R)
+}
+\def\PathB{
+  (P)
+  .. controls (-0.45,-0.85) and (-1.25,-1.55) .. (-1.10,-2.25)
+  .. controls (-0.95,-2.85) and (-0.85,-3.00) .. (B)
+}
+
+% --- draw halo then stroke for each branch
+\draw[halo]   \PathL;
+\draw[stroke] \PathL;
+\draw[halo]   \PathR;
+\draw[stroke] \PathR;
+\draw[halo]   \PathB;
+\draw[stroke] \PathB;
+
+% --- direction arrows (from P outward)
+\draw[stroke,dir=0.62] \PathL;
+\draw[stroke,dir=0.62] \PathR;
+\draw[stroke,dir=0.58] \PathB;
+
+% --- endpoints + junction point
+\fill (L) circle (4pt);
+\fill (R) circle (4pt);
+\fill (B) circle (4pt);
+\fill (P) circle (4.2pt);
+
+% --- labels
+\node[above=6pt] at (P) {$p$};
+\node[above] at (-2.75,1.15) {$\gamma_2$};
+\node[above] at ( 2.85,1.15) {$\gamma_3$};
+\node[right] at ( -0.55,-1.80) {$\gamma_1$};
+
+\end{tikzpicture}

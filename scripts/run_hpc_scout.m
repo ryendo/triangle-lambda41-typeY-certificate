@@ -1,0 +1,19 @@
+repo_root = fileparts(fileparts(mfilename('fullpath')));
+addpath(fullfile(repo_root,'scripts'));
+addpath(genpath(fullfile(repo_root,'deps','src')));
+
+global mesh_path gmsh_command;
+mesh_path = fullfile(repo_root,'work','mesh');
+if ~exist(mesh_path,'dir')
+    mkdir(mesh_path);
+end
+gmsh_command = '/usr/bin/gmsh';
+
+outdir = fullfile(repo_root,'results','scout_p2_n50');
+scout_value_channels( ...
+    'N',50, ...
+    'fem_order',2, ...
+    'nx',61, ...
+    'ny',37, ...
+    'workers',24, ...
+    'outdir',outdir);

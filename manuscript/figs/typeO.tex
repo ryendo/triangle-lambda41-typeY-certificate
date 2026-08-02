@@ -1,0 +1,55 @@
+\begin{tikzpicture}[scale=0.8, line cap=round,line join=round]
+
+% --- styles (thin transparent gray halo + black stroke)
+\tikzset{
+  halo/.style   ={draw=black!40, line width=8pt, opacity=0.18},
+  stroke/.style ={draw=black,    line width=2.2pt},
+  bgcut/.style  ={draw=white,    line width=5.2pt, line cap=round} % crossing "gap"
+}
+
+% ==========================
+% Left smooth loop
+% ==========================
+\def\LeftCoords{
+  (0.0,0.0)
+  (0.6,0.9)
+  (1.8,1.15)
+  (3.1,0.55)
+  (3.8,-0.15)
+  (3.0,-0.95)
+  (1.8,-1.05)
+  (0.6,-0.75)
+}
+\draw[halo]   plot[smooth cycle, tension=1.25] coordinates {\LeftCoords};
+\draw[stroke] plot[smooth cycle, tension=1.25] coordinates {\LeftCoords};
+
+% ==========================
+% Right loop with a self-intersection (knot-like)
+% ==========================
+
+% key points for the crossing
+\coordinate (A) at (9.30,1.05); % where the loop starts
+\coordinate (I) at (8.95,1.05); % self-intersection point (loop comes back and crosses)
+
+% draw the main curve (includes the "lasso" that returns to I and then continues)
+% (later parts are drawn on top automatically)
+\def\RightPath{
+  (6.2,-0.1)
+  .. controls (6.15,0.85) and (7.50,1.15) .. (8.55,1.05)
+  .. controls (8.85,1.03) and (9.10,1.05) .. (A)
+  % lasso loop (go up, round, and come back crossing at I)
+  .. controls (9.55,1.55) and (9.15,1.95) .. (8.85,1.55)
+  .. controls (8.65,1.28) and (8.70,1.10) .. (I)
+  % continue to the right after the crossing
+  .. controls (9.45,1.10) and (10.70,1.05) .. (12.15,0.25)
+  .. controls (12.55,-0.55) and (11.80,-1.20) .. (10.90,-1.05)
+  .. controls (9.30,-0.78) and (7.55,-1.15) .. (6.2,-0.1)
+  -- cycle
+}
+
+% % halo + stroke
+% \draw[halo]   \RightPath;
+% \draw[stroke] \RightPath;
+
+
+\end{tikzpicture}

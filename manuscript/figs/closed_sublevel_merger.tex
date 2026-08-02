@@ -1,0 +1,83 @@
+\begin{tikzpicture}[
+  x=0.95cm,
+  y=0.95cm,
+  line cap=round,
+  line join=round,
+  boundary/.style={draw=black,line width=0.9pt},
+  level/.style={draw=black,line width=1.0pt},
+  low/.style={fill=black!16,draw=none},
+  point/.style={circle,fill=black,inner sep=1.6pt},
+  clear/.style={fill=white,inner sep=1.3pt}
+]
+% Alternative (i): Type O.
+\begin{scope}
+  \draw[boundary] (-2.00,-1.25) rectangle (2.00,1.25);
+  \fill[black!8] (0,0) ellipse (1.15 and 0.70);
+  \draw[level] (0,0) ellipse (1.15 and 0.70);
+  \draw[line width=0.45pt] (1.02,0.33) -- (1.43,0.72);
+  \node[clear,anchor=west] at (1.47,0.72) {$L_c$};
+  \node at (0,1.60) {\textup{(a) alternative (i)}};
+  \node at (0,-1.65) {\textup{Type O in \(L_c\)}};
+\end{scope}
+
+% Alternative (i): Type Y.
+\begin{scope}[xshift=5.20cm]
+  \fill[low] (-1.70,1.12) -- (0,0) -- (1.70,1.12) -- cycle;
+  \fill[low] (-1.70,-1.12) -- (0,0) -- (1.70,-1.12) -- cycle;
+  \draw[boundary] (-2.00,-1.25) rectangle (2.00,1.25);
+  \draw[level] (-1.65,-1.05) -- (1.65,1.05);
+  \draw[level] (-1.65,1.05) -- (1.65,-1.05);
+  \node[point] at (0,0) {};
+  \draw[line width=0.45pt] (0.08,0.08) -- (0.38,0.36);
+  \node[clear,anchor=south west] at (0.40,0.36) {$p$};
+  \node at (0,0.76) {$C_c^+$};
+  \node at (0,-0.76) {$C_c^-$};
+  \node at (0,1.60) {\textup{(b) alternative (i)}};
+  \node at (0,-1.65) {\textup{Type Y in \(L_c\)}};
+\end{scope}
+
+% Alternative (ii): contact with an open edge.
+\begin{scope}[yshift=-4.45cm]
+  \fill[low]
+    (-1.80,-1.25) --
+    plot[domain=-1.80:0,samples=36] (\x,{-1.25+0.40*\x*\x}) -- cycle;
+  \fill[low]
+    (0,-1.25) --
+    plot[domain=0:1.80,samples=36] (\x,{-1.25+0.40*\x*\x})
+    -- (1.80,-1.25) -- cycle;
+  \draw[boundary] (-2.00,-1.25) rectangle (2.00,1.25);
+  \draw[level]
+    plot[domain=-1.80:1.80,samples=52] (\x,{-1.25+0.40*\x*\x});
+  \node[point] at (0,-1.25) {};
+  \draw[line width=0.45pt] (0,-1.17) -- (0,-0.87);
+  \node[clear,anchor=south] at (0,-0.85) {$q$};
+  \node at (-1.42,-0.84) {$C_c^-$};
+  \node at (1.42,-0.84) {$C_c^+$};
+  \draw[-{Stealth[length=2.6mm,width=1.8mm]},line width=0.9pt]
+    (-0.72,-1.55) -- (0.34,-1.55);
+  \node[anchor=west] at (0.48,-1.55) {$\tau_E$};
+  \draw[line width=0.45pt] (1.62,-1.25) -- (1.78,-1.50);
+  \node[clear,anchor=north] at (1.78,-1.52) {$E$};
+  \node at (0,1.60) {\textup{(c) alternative (ii)}};
+  \node[align=center] at (0,-2.10)
+    {$q\in L_c\cap E$\\[-1pt]$D_{\tau_E}f(q)=0$};
+\end{scope}
+
+% Alternative (ii): contact at a polygonal vertex.
+\begin{scope}[xshift=5.20cm,yshift=-4.45cm]
+  \fill[low] (-1.65,-0.08) -- (0,-1.25) -- (-0.30,1.08)
+    -- (-1.68,1.18) -- cycle;
+  \fill[low] (0,-1.25) -- (1.65,-0.08) -- (1.68,1.18)
+    -- (0.30,1.08) -- cycle;
+  \draw[boundary]
+    (-1.85,1.25) -- (1.85,1.25) -- (1.65,-0.08)
+    -- (0,-1.25) -- (-1.65,-0.08) -- cycle;
+  \draw[level] (0,-1.25) .. controls (-0.08,-0.40) .. (-0.30,1.08);
+  \draw[level] (0,-1.25) .. controls (0.08,-0.40) .. (0.30,1.08);
+  \node[point] at (0,-1.25) {};
+  \node at (-1.00,-0.22) {$C_c^-$};
+  \node at (1.00,-0.22) {$C_c^+$};
+  \node at (0,1.60) {\textup{(d) alternative (ii)}};
+  \node at (0,-1.82) {$q\in L_c\cap\mathcal V(N)$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.7, line cap=round, line join=round]
+
+% 1. Asymptotes
+\draw[thick, gray!90] (-2.5,-2.5) -- (2.5,2.5);
+\draw[thick, gray!90] (-2.5,2.5) -- (2.5,-2.5);
+\draw[ultra thick, black] (-2.5,-2.5) -- (2.5,2.5);
+\draw[ultra thick, black] (-2.5,2.5) -- (0.0,0.0);
+
+% --- Horizontal Curves (x^2 - y^2 = c, where c > 0) ---
+% Iterates c from 0.2 to 2.0 in steps of 0.2
+\foreach \c in {0.4,0.8,1.2,1.6,2.0}{
+    \pgfmathsetmacro{\a}{sqrt(\c)}
+    \foreach \xs in {1,-1}{
+        \draw[black!70!black, thin]
+            plot[domain=-1.3:1.3, smooth] ({\xs*\a*cosh(\x)}, {\a*sinh(\x)});
+    }
+}
+
+% --- Vertical Curves (x^2 - y^2 = c, where c < 0) ---
+% Using the same logic, just swapping x and y
+\foreach \c in {0.4,0.8,1.2,1.6,2.0}{
+    \pgfmathsetmacro{\a}{sqrt(\c)}
+    \foreach \ys in {1,-1}{
+        \draw[black!70!black, dashed, thin]
+            plot[domain=-1.3:1.3, smooth] ({\a*sinh(\x)}, {\ys*\a*cosh(\x)});
+    }
+}
+
+\end{tikzpicture}

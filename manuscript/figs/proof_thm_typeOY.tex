@@ -1,0 +1,101 @@
+
+\begin{tikzpicture}[line cap=round,line join=round, scale=0.6]
+
+% =========================
+% Styles
+% =========================
+\tikzset{
+  halo/.style   ={draw=black!40, line width=8pt, opacity=0.18},
+  stroke/.style ={draw=black,    line width=2.6pt},
+  dir/.style    ={postaction={decorate},
+                  decoration={markings,
+                    mark=at position #1 with {\arrow{Stealth[length=6pt,width=7pt]}}
+                  }},
+  redpt/.style  ={circle, fill=black!80!black, inner sep=2.3pt},
+  redtxt/.style ={red!80!black, font=\bfseries},
+  reddash/.style={red!80!black, line width=1.4pt, dash pattern=on 1.2pt off 2.2pt,
+                  line cap=round},
+}
+
+% =========================
+% Key points
+% =========================
+\coordinate (P)  at (0,0);
+
+\coordinate (Q2) at (-4.15, 1.55);
+\coordinate (Q3) at ( 4.55, 1.11);
+\coordinate (Q1) at (-0.75,-3.05);
+
+% point on right branch for \tilde Q_3
+\coordinate (Qt3) at (3.10,0.78);
+
+% =========================
+% Branch paths
+% =========================
+\def\PathL{
+  (P)
+  .. controls (-1.0,0.55) and (-2.3,1.05) .. (-3.35,0.95)
+  .. controls (-3.90,0.90) and (-4.10,1.10) .. (Q2)
+}
+\def\PathR{
+  (P)
+  .. controls ( 1.1,0.35) and ( 2.4,0.85) .. ( 3.35,0.80)
+  .. controls ( 4.00,0.77) and ( 4.25,0.90) .. (Q3)
+}
+\def\PathB{
+  (P)
+  .. controls (-0.45,-0.85) and (-1.25,-1.55) .. (-1.10,-2.25)
+  .. controls (-0.95,-2.85) and (-0.88,-2.98) .. (Q1)
+}
+
+% =========================
+% Draw graph (halo then stroke)
+% =========================
+\draw[halo]   \PathL; \draw[stroke] \PathL;
+\draw[halo]   \PathR; \draw[stroke] \PathR;
+\draw[halo]   \PathB; \draw[stroke] \PathB;
+
+% direction arrows (from P outward)
+\draw[stroke,dir=0.58] \PathL;
+\draw[stroke,dir=0.62] \PathR;
+\draw[stroke,dir=0.58] \PathB;
+
+% vertices (black)
+% \fill (Q2) circle (4pt);
+\fill (Q3) circle (4pt);
+\fill (Q1) circle (4pt);
+\fill (P)  circle (4.2pt);
+
+% labels (black)
+\node[above=6pt] at (P) {$p$};
+\node[above]     at (-2.75,0.00) {$\gamma_2$};
+\node[above]     at ( 1.00,0.35) {$\gamma_3$};
+\node[right]     at ( -0.85,-1.80) {$\gamma_1$};
+
+\node[above]  at (Q2) {$x_2=\xi_{i,k}(p_2)$};
+\node[above] at (Q3) {$x_3=\xi_{i,k}(p_3)$};
+\node[below] at (Q1) {$x_1=\xi_{i,k}(p_1)$};
+
+% =========================
+% Red annotations
+% =========================
+% red points
+\node[redpt] at (Q2) {};
+\node[redpt] at (Qt3) {};
+% tilde Q_3 label
+\node[below] at (Qt3) {$\tilde p_3$};
+
+% dotted/dashed curved arrows
+% \draw[reddash,->] (-4.85,0.35) .. controls (-4.85,1.55) and (-4.55,1.85) .. (-4.22,1.62);
+% \draw[reddash,->] (-3.40,-2.90) .. controls (-1.55,-3.90) and (1.95,-3.40) .. (3.05,-0.05);
+
+% "same values!" text + underline
+% \node[redtxt,anchor=west] at (-6.05,0.15) {\underline{same values}};
+
+% little red squiggle near Q3 (as in the image)
+% \draw[red!80!black,line width=1.4pt]
+%   (3.55,0.48)
+%   .. controls (3.70,0.62) and (3.85,0.35) .. (4.00,0.48)
+%   .. controls (4.15,0.62) and (4.30,0.35) .. (4.45,0.48);
+
+\end{tikzpicture}
