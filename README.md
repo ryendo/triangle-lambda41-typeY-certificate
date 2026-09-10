@@ -1,84 +1,210 @@
-# Interval certificate for \(\lambda_4/\lambda_1\)
+# Computer-assisted proof for λ₄/λ₁ on triangles
 
-This repository contains the sources and audit records for a
-computer-assisted proof concerning
-\[
-f_{41}=\lambda_4/\lambda_1
-\]
-on the normalized moduli space of triangles. The certificate proves that the
-specified polygon contains a Type O or a Type Y level-set configuration. It
-does not distinguish the two alternatives.
+This repository contains the numerical sources and verification records supporting **Theorem II** of the paper
+
+> Lorenzo Cavallina, Ryoki Endo, and Xuefeng Liu,
+> *Topological obstructions that prevent us from hearing the shape of a triangular drum by three of its tones.*
+
+The theorem proves that **{1, 4, k} is unhearable for every k ∈ ℕ ∖ {1, 4}**. In other words, for each such k there exist two noncongruent triangles T and T′ with
+
+```text
+λ₁(T) = λ₁(T′),    λ₄(T) = λ₄(T′),    λₖ(T) = λₖ(T′).
+```
+
+The mathematical references below follow the 30-page manuscript PDF compiled on **10 September 2026**, including §5.2, Algorithm 5.12, Certified Result 5.13, and Table 1. The files in [manuscript/](manuscript/) are an earlier snapshot.
+
+## Background and purpose
+
+For a triangle T, let 0 < λ₁(T) < λ₂(T) ≤ λ₃(T) ≤ ⋯ denote its Dirichlet Laplace eigenvalues, counted with multiplicity. After normalizing the longest side to have length 1, a triangle is represented by the vertices (0, 0), (1, 0), and p = (s, t), with
+
+```text
+Ω = { (s, t) ∈ ℝ² : s ≥ 1/2, t > 0, s² + t² ≤ 1 },
+f₄₁(p) = λ₄(p) / λ₁(p).
+```
+
+Eigenvalue ratios are unchanged by scaling. Lemma 2.1 reduces hearability of {1, 4, k} to injectivity of the map
+
+```text
+p ↦ (λ₄(p)/λ₁(p), λₖ(p)/λ₁(p)).
+```
+
+Theorem 3.6 gives a topological obstruction to this injectivity. It applies when a level set of f₄₁ contains either of the following configurations in the interior of Ω:
+
+- **Type O** — a simple closed curve (Definition 3.4).
+- **Type Y** — three injective arcs meeting only at a common endpoint (Definition 3.5).
+
+The numerical certificate establishes **Type O or Type Y** in a specified polygon. Theorem 3.6 then yields the unhearability conclusion for every k above, without a separate computation for each k. The stronger assertion that λ₄/λ₁ has a **Type Y** configuration remains **Conjecture 6.3**; the certificate does not distinguish the two alternatives.
 
 ## Certified result
 
-The final authority result is complete and accepted. In particular,
+### Geometry and levels
 
-- the two-dimensional simplicity computation contains 540 raw cells and 469
-  cells in the final adaptive subdivision;
-- the one-dimensional computation contains 89 value segments and 96 boundary
-  derivative segments;
-- independent replay accepts all 185 segment certificates and verifies six
-  exact covers; and
-- the global conclusion is `Type O or Type Y`; Type Y alone is not certified.
+Section 5.2 fixes the following data. All terminating decimals are interpreted as **exact decimal rationals**.
 
-The decimal lower bounds used in the manuscript are:
+```text
+p₀ = (0.78536, 0.31506)
+e₊ = (0.98258, −0.18584),    e₋ = (0.18584, 0.98258)
 
-| Quantity | Certified lower bound |
-| --- | ---: |
-| \(\inf(\lambda_4-\lambda_3)\) | 0.06850 |
-| \(\inf(\lambda_5-\lambda_4)\) | 0.09821 |
-| seed-point clearance | 0.03496 |
-| separator clearance above \(a\) | 0.00723 |
-| path clearance below \(b\) | 0.01172 |
-| vertex clearance from \([a,b]\) | 0.00497 |
-| boundary value of \(|D_\tau\log f_{41}|\) | 0.20517 |
-
-All displayed decimals are rounded down from exact rational or dyadic bounds.
-
-## Repository layout
-
-- `artifacts/final_authority_20260802/` contains the final batch, global, and
-  inventory receipts. The authoritative global file has schema
-  `relative-reeb-global-authority-v5` with `completed=true` and
-  `accepted=true`.
-- `verification/` contains the authority exporter, independent leaf replay,
-  batch verifier, global finalizer, and regression tests.
-- `computation/` contains the frozen MATLAB/INTLAB value and boundary
-  derivative sources together with their SHA-256 pins.
-- `manuscript/` contains the corresponding LaTeX, bibliography, figures, and
-  compiled PDF.
-
-The original raw HPC campaign tree is not duplicated here. The final
-inventory records the hashes and bindings of the accepted authority receipts.
-The global summary can be checked locally with
-
-```sh
-cd artifacts/final_authority_20260802/global
-shasum -a 256 -c SHA256SUMS
+N  = { p₀ + κe₊ + ζe₋ : |κ| < 0.12, |ζ| < 0.09 }
+S  = { p₀ + κe₊       : |κ| ≤ 0.12 }
+P  = { p₀ + ζe₋       : |ζ| ≤ 0.085 }
+x₋ = p₀ − 0.085e₋,          x₊ = p₀ + 0.085e₋
+a  = 2.968,                  b  = 3.000
 ```
+
+The closed parallelogram N̄ lies in the interior of Ω. The segment S separates x₋ from x₊, while P joins them. Corollary 5.5 applies once the computation establishes
+
+```text
+λ₃ < λ₄ < λ₅  on N̄,
+max{f₄₁(x₋), f₄₁(x₊)} < a < inf {f₄₁(p) : p ∈ S},
+sup {f₄₁(p) : p ∈ P} < b.
+```
+
+together with the boundary conditions (9) and (10): every vertex value avoids [a, b], and the tangential derivative is nonzero wherever an open boundary edge meets f₄₁⁻¹([a, b]). The simplicity of λ₄, together with simplicity of λ₁, supplies the analyticity used in the argument.
+
+For the boundary derivatives, Dτ denotes differentiation along the prescribed counterclockwise vectors **e₊, e₋, −e₊, −e₋** on the bottom, right, top, and left edges. These are the directions used in Table 1.
+
+### Bounds in Table 1
+
+| Verification | Quantity | Certified bound |
+| :--- | :--- | ---: |
+| Eigenvalue gaps | inf over N̄ of (λ₄ − λ₃) | > 0.06850 |
+| | inf over N̄ of (λ₅ − λ₄) | > 0.09821 |
+| Function values | a − max{f₄₁(x₋), f₄₁(x₊)} | > 0.03496 |
+| | inf over S of f₄₁ − a | > 0.00723 |
+| | b − sup over P of f₄₁ | > 0.01172 |
+| Condition (9) | dist(f₄₁(V(N)), [a, b]) | > 0.00497 |
+| Condition (10) | inf over E, x of ∣Dτ log f₄₁(x)∣ | > 0.20517 |
+
+V(N) denotes the vertices of N. In the last row, E ranges over the open boundary edges and x ∈ E ∩ f₄₁⁻¹([a, b]). All displayed lower bounds are rounded down from the exact rational or dyadic bounds in the verification records.
+
+The [global summary](artifacts/final_authority_20260802/global/summary.json) records `completed=true`, `accepted=true`, and the Type O-or-Type Y conclusion. The [one-dimensional batch summary](artifacts/final_authority_20260802/batch/summary.json) records:
+
+| Recorded check | Result |
+| :--- | ---: |
+| Accepted value segments | 89 / 89 |
+| Accepted boundary derivative segments | 96 / 96 |
+| Accepted segment certificates | 185 / 185 |
+| Exact segment covers: S, P, and the four boundary edges | 6 / 6 |
 
 ## Method
 
-The numerical proof consists of:
+The proof combines the topological criterion of §5.1 with the interval computations of §5.2:
 
-1. an interval finite-element atlas proving
-   \(\lambda_3<\lambda_4<\lambda_5\) on the closed polygon;
-2. strict interval inequalities for \(f_{41}\) on a path, a separator, two
-   seed points, and the polygon vertices;
-3. strict tangential-derivative enclosures only on artificial-boundary boxes
-   whose value intervals meet the closed level band; and
-4. an independent, hash-bound replay of every accepted leaf and of the global
-   conclusion.
+1. **Certify simplicity on N̄.** A two-dimensional finite-element atlas proves λ₃ < λ₄ < λ₅ throughout the closed parallelogram.
+2. **Enclose function values.** Endpoint eigenvalue bounds, residual estimates, and polynomial enclosures give strict bounds on S, P, the seed points, and the vertices.
+3. **Check boundary regularity.** Algorithm 5.12 computes tangential derivative enclosures on boundary cells whose value enclosure meets [a, b]. Since f₄₁ > 0, Dτ log f₄₁ and Dτ f₄₁ have the same zeros. This excludes a merger caused by contact with the polygon boundary.
+4. **Replay and combine the records.** The Python verifiers reconstruct the derived interval inequalities, check exact covers and source/data hashes, and combine the segment certificates with the simplicity atlas. Corollary 5.5 yields Type O or Type Y; Theorem 3.6 gives Theorem II.
 
-No derivative is evaluated in the interior. The boundary derivative is used
-only to exclude a merger caused by contact with the artificial boundary. Every
-numerical alternative is a strict outward-rounded interval inequality.
+The certificate uses function values and first tangential derivatives on the boundary; it does not require an interior critical-point or Hessian computation. Finite-element assembly and the initial interval data are MATLAB/INTLAB computations. The Python replay independently checks the derived quantities and their bindings to those recorded inputs; it does not reassemble the finite-element problem.
 
-## Dependencies
+## Core libraries and dependencies
 
-- MATLAB R2023b
-- INTLAB Version 12
-- Gmsh
-- the finite-element dependencies recorded in the runtime manifests
+| Task | Requirements |
+| :--- | :--- |
+| Read the saved summaries and run the Python verification tests | Python 3, standard library only |
+| Check the supplied SHA-256 manifest | `sha256sum`, or `shasum -a 256` |
+| Generate the numerical data | MATLAB R2023b, INTLAB Version 12, Gmsh, and the finite-element dependencies identified by the recorded manifests |
 
-INTLAB is not distributed in this repository.
+INTLAB is not distributed here. The frozen MATLAB sources and source manifests are in [computation/](computation/); the recorded campaign also depended on external runtime and scientific-source trees.
+
+## Project structure
+
+```text
+.
+├── README.md
+├── CITATION.cff
+├── artifacts/final_authority_20260802/
+│   ├── global/             # Combined certificate summary and its SHA-256 digest
+│   ├── batch/              # Segment summary and recorded batch manifest
+│   └── final_inventory/    # Inventory and finalization receipt
+├── verification/           # Receipt exporter, Python replay, finalizer, and tests
+├── computation/            # Frozen MATLAB sources and source manifests
+├── collect_adaptive_simplicity_atlas.py
+├── hpc/                    # Launch and retry scripts from the recorded campaign
+├── scripts/                # Exploratory MATLAB drivers
+└── manuscript/             # Earlier manuscript snapshot, bibliography, and figures
+```
+
+The published artifacts are **summaries and inventories**. The original raw MAT files, endpoint caches, full atlas output, execution logs, and individual replay files are not included. Paths in the receipts identify the original campaign locations. Full replay requires these inputs and the pinned dependencies; the local checks below can be run from a fresh clone.
+
+## Installation and usage
+
+### 1. Clone the repository
+
+```sh
+git clone https://github.com/ryendo/triangle-lambda41-typeY-certificate.git
+cd triangle-lambda41-typeY-certificate
+```
+
+Run the following commands from the repository root.
+
+### 2. Check the saved global summary
+
+```sh
+(cd artifacts/final_authority_20260802/global && sha256sum -c SHA256SUMS)
+```
+
+The expected output is `summary.json: OK`. On systems without `sha256sum`, use `shasum -a 256 -c SHA256SUMS` in the same directory.
+
+Read the recorded conclusion and acceptance counts:
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+root = Path("artifacts/final_authority_20260802")
+global_result = json.loads((root / "global/summary.json").read_text())
+batch = json.loads((root / "batch/summary.json").read_text())
+
+assert global_result["schema"] == "relative-reeb-global-authority-v5"
+assert global_result["completed"] and global_result["accepted"]
+assert global_result["conclusion"]["type_O_or_type_Y_configuration_exists_in_rectangle"]
+assert not global_result["conclusion"]["type_Y_alone_certified"]
+assert batch["all_accepted"] and batch["leaf_count"] == 185
+assert batch["exact_segment_cover_count"] == 6
+for kind in ("value", "boundary_derivative"):
+    counts = batch["counts_by_kind"][kind]
+    assert counts["accepted"] == counts["total"]
+    print(f"{kind}: {counts['accepted']}/{counts['total']} accepted")
+print("Recorded conclusion: Type O or Type Y; 185 accepted segments; 6 exact covers.")
+PYTHON
+```
+
+These commands check the supplied summary file and read its recorded assertions. Replaying the numerical proof additionally requires the original campaign data. In particular, the batch manifest lists individual replay files that are not part of this checkout.
+
+### 3. Run the verification tests
+
+```sh
+python3 -B -m unittest discover -s verification -p 'test_*.py'
+```
+
+The 58 tests exercise synthetic receipts, exact-cover checks, deliberately invalid inputs, the global finalizer, and LaTeX result generation. They require no MATLAB installation or raw campaign data and do not repeat the finite-element computation.
+
+### 4. Replay a complete receipt
+
+With the original raw data, source manifests, and dependencies restored, an exported receipt can be replayed with
+
+```sh
+python3 verification/verify_relative_v11_authority_receipt.py /path/to/authority_receipt.json
+```
+
+The [verification guide](verification/README.md) describes the receipt format, required inputs, MATLAB exporter, batch replay, and global finalization. Its campaign paths refer to the original working tree. The verifiers require every referenced file and source digest to match before accepting a receipt.
+
+## Paper-to-code correspondence
+
+| Current manuscript | Role in the proof | Implementation or saved record |
+| :--- | :--- | :--- |
+| Theorem II; Theorem 3.6 | Type O or Type Y implies unhearability of every {1, 4, k} | Topological implication in the paper; numerical hypotheses recorded in [global/summary.json](artifacts/final_authority_20260802/global/summary.json) |
+| §5.2: N, S, P, x₋, x₊, a, b | Exact geometry and distinguished points | [relative_value_exact_geometry.m](computation/relative_value_producer_frozen_v6/relative_value_exact_geometry.m); [final_inventory.json](artifacts/final_authority_20260802/final_inventory/final_inventory.json) |
+| §5.2, Lemma 5.10 | Ordered eigenvalue bounds and simplicity | [calc_eigen_bounds_fixed_mesh_cr_prefix5_hardened.m](computation/v11_frozen_value_v4/calc_eigen_bounds_fixed_mesh_cr_prefix5_hardened.m); [atlas collector](collect_adaptive_simplicity_atlas.py) |
+| Equations (25)–(29); Algorithm 5.12 | Residual and polynomial enclosures on parameter segments | [typeY_lambda41_rational_rectangle_endpoint.m](computation/v11_frozen_value_v4/typeY_lambda41_rational_rectangle_endpoint.m); [Bernstein enclosure](computation/v11_frozen_value_v4/typeY_interval_polynomial_bernstein_range.m); [segment replay](verification/replay_v11_segment.py) |
+| Conditions (9)–(10); Corollary 5.5 | Vertex exclusion, boundary regularity, and path/separator inequalities | [boundary derivative producer](computation/relative_boundary_derivative_overlay_frozen_v9/hpc_relative_boundary_v11_segment_patch.m); [batch verifier](verification/batch_verify_relative_v11_authority_receipts.py); [global finalizer](verification/finalize_relative_reeb_global_authority.py) |
+| Certified Result 5.13; Table 1 | Assemble the strict margins and resulting conclusion | [result exporter](verification/emit_relative_reeb_certified_result_tex.py); [global summary](artifacts/final_authority_20260802/global/summary.json); [batch summary](artifacts/final_authority_20260802/batch/summary.json) |
+
+## Citation and provenance
+
+Please cite the paper named above and this software repository when using the certificate. Machine-readable software citation metadata is in [CITATION.cff](CITATION.cff).
+
+The recorded verification was finalized on **2 August 2026**. The [global summary](artifacts/final_authority_20260802/global/summary.json) and [finalization receipt](artifacts/final_authority_20260802/final_inventory/finalization_receipt.json) bind the result to the source hashes, inventory, and execution records. The mathematical presentation in this README follows the later manuscript revision identified above.
