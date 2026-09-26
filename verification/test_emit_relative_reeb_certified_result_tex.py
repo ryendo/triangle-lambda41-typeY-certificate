@@ -443,7 +443,9 @@ class CertifiedResultEmitterTests(unittest.TestCase):
             r"\(\partial N\)",
             fragment,
         )
-        self.assertNotIn("Type~Y", fragment)
+        self.assertIn(r"\label{cert:thm2}", fragment)
+        self.assertIn("Type~O or a Type~Y configuration", fragment)
+        self.assertIn(r"\ref{cor:boundary-regular-path-separator}", fragment)
         self.assertIsNone(emitter.PLACEHOLDER_RE.search(fragment))
         global_digest = emitter.sha256(
             self.global_output / "summary.json"

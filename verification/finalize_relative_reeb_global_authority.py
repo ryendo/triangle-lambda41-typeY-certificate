@@ -1492,6 +1492,7 @@ def validate_atlas_attempt_manifest(
 
 def atlas_active_raw_binding(
     raw_leaves: list[dict[str, Any]],
+    active_leaves: list[dict[str, Any]],
     execution_logs: list[dict[str, Any]],
     base: Path,
 ) -> tuple[str, int, int, int, str, str]:
@@ -1501,14 +1502,18 @@ def atlas_active_raw_binding(
     atlas_roots: set[Path] = set()
     log_roots: set[Path] = set()
     active_f16 = 0
-    required_parents = 0
-    for item in sorted(raw_leaves, key=lambda value: value["leaf_id"]):
+    required_parents = sum(
+        int(_ATLAS_LEAF_ID.fullmatch(item["leaf_id"]).group("refinement"))
+        == 8
+        and not item["accepted"]
+        for item in raw_leaves
+    )
+    for item in sorted(active_leaves, key=lambda value: value["leaf_id"]):
         leaf_id = item["leaf_id"]
         match = _ATLAS_LEAF_ID.fullmatch(leaf_id)
         require(match is not None, f"active raw leaf ID differs: {leaf_id}")
         refinement = int(match.group("refinement"))
         active_f16 += refinement == 16
-        required_parents += refinement == 8 and not item["accepted"]
         log = logs.get(leaf_id)
         require(log is not None, f"active raw log is absent: {leaf_id}")
         text = resolve_recorded_path(
@@ -1538,15 +1543,12 @@ def atlas_active_raw_binding(
         atlas_roots.add(text.parent.parent.resolve())
         log_roots.add(log_path.parent.resolve())
         lines.append(
-            " ".join(
-                (
-                    leaf_id,
-                    sha256(text),
-                    sha256(mat),
-                    sha256(log_path),
-                )
+            (
+                f"{leaf_id}"
+                f"\trecord_txt={sha256(text)}"
+                f"\trecord_mat={sha256(mat)}"
+                f"\tscience_log={sha256(log_path)}\n"
             )
-            + "\n"
         )
     require(
         len(atlas_roots) == 1 and len(log_roots) == 1,
@@ -1558,12 +1560,66 @@ def atlas_active_raw_binding(
     )
     return (
         hashlib.sha256("".join(lines).encode("ascii")).hexdigest(),
-        len(raw_leaves),
+        len(active_leaves),
         active_f16,
         required_parents,
         str(next(iter(atlas_roots))),
         str(next(iter(log_roots))),
     )
+
+
+def atlas_final_raw_leaves(
+    raw_leaves: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Reconstruct the accepted adaptive frontier from all raw leaves."""
+
+    by_lineage: dict[tuple[int, int, int, int, int], dict[str, Any]] = {}
+    for item in raw_leaves:
+        match = _ATLAS_LEAF_ID.fullmatch(item["leaf_id"])
+        require(match is not None, "two-dimensional raw leaf ID differs")
+        values = tuple(int(match.group(name)) for name in (
+            "root_ix", "root_iy", "refinement", "local_ix", "local_iy"
+        ))
+        require(
+            values not in by_lineage,
+            f"duplicate two-dimensional raw lineage: {values}",
+        )
+        by_lineage[values] = item
+
+    visited: set[tuple[int, int, int, int, int]] = set()
+    final: list[dict[str, Any]] = []
+
+    def descend(lineage: tuple[int, int, int, int, int]) -> None:
+        require(lineage not in visited, f"adaptive atlas revisits {lineage}")
+        item = by_lineage.get(lineage)
+        require(item is not None, f"adaptive atlas leaf is absent: {lineage}")
+        visited.add(lineage)
+        if item["accepted"]:
+            final.append(item)
+            return
+        root_ix, root_iy, refinement, local_ix, local_iy = lineage
+        require(refinement < 16, f"rejected terminal atlas leaf: {lineage}")
+        child_refinement = 2 * refinement
+        for child_iy in (2 * local_iy - 1, 2 * local_iy):
+            for child_ix in (2 * local_ix - 1, 2 * local_ix):
+                descend((
+                    root_ix,
+                    root_iy,
+                    child_refinement,
+                    child_ix,
+                    child_iy,
+                ))
+
+    for root_iy in range(1, 5):
+        for root_ix in range(1, 5):
+            for local_iy in range(1, 5):
+                for local_ix in range(1, 5):
+                    descend((root_ix, root_iy, 4, local_ix, local_iy))
+    require(
+        visited == set(by_lineage),
+        "two-dimensional raw atlas contains an orphan refinement leaf",
+    )
+    return sorted(final, key=lambda item: item["leaf_id"])
 
 
 def validate_atlas_master_manifest(master_root: Path) -> dict[str, str]:
@@ -1610,6 +1666,7 @@ def validate_atlas_master_attempt_history(
     attempt_root: Path,
     recorded: Any,
     raw_leaves: list[dict[str, Any]],
+    active_leaves: list[dict[str, Any]],
     execution_logs: list[dict[str, Any]],
     base: Path,
 ) -> dict[str, Any]:
@@ -1662,7 +1719,9 @@ def validate_atlas_master_attempt_history(
         required_parents,
         atlas_root,
         log_root,
-    ) = atlas_active_raw_binding(raw_leaves, execution_logs, base)
+    ) = atlas_active_raw_binding(
+        raw_leaves, active_leaves, execution_logs, base
+    )
     base_fields = (
         "orchestrator_id",
         "attempt",
@@ -2305,6 +2364,7 @@ def validate_atlas_attempt_history(
         attempt_root,
         history["master_orchestrator"],
         raw_leaves,
+        atlas_final_raw_leaves(raw_leaves),
         execution_logs,
         history_path.parent,
     )

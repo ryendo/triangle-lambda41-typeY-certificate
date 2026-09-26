@@ -1,7 +1,19 @@
 # Independent v11 receipt replay
 
-This directory contains the fail-closed replay path for one interval
-certificate for \(\lambda _4/\lambda _1\).
+This directory contains the fail-closed replay path for the interval
+certificate for λ₄/λ₁ in §5.2 of `ver10a_3.tex` (26 September 2026).
+The [paper-to-code map](../docs/manuscript-map.md) explains (11)–(29),
+Algorithm 5.12, and the current superscript-h/tilde notation.
+
+All commands below run from the repository root. First check that the
+published source files match the saved certificate:
+
+```sh
+python3 -B verification/check_published_contract.py
+```
+
+This check reads the distributed summaries and manifests; it does not
+replay the unavailable raw campaign data or repeat finite-element assembly.
 
 The MATLAB exporter reads one raw segment MAT file and its two endpoint
 caches.  It does not declare scientific authority.  Every binary64
@@ -30,7 +42,7 @@ scientific sources, fixed mesh, runtime manifest, and strict replay of
 all derived inequalities.
 
 The verifier checks exactly 3826 runtime, 334 scientific, 26 v11,
-4 producer, 2 audit-wrapper, and 2 derivative-overlay manifest entries.
+4 producer, 2 audit-wrapper, and 3 derivative-overlay manifest entries.
 Every source and segment executable is bound by resolved path and digest
 to the union of these manifests.  Each endpoint dependency manifest is
 parsed in its fixed 22-function order; every dependency is re-hashed and
@@ -39,13 +51,15 @@ bound to the same union.
 Run the adversarial synthetic tests from the repository root:
 
 ```sh
-python3 -m unittest -v \
-  work/relative_reeb_interval_certificate_20260730/audit_receipt/test_verify_relative_v11_authority_receipt.py
+python3 -B -m unittest discover -s verification -p 'test_*.py'
 ```
 
-Export one HPC receipt in MATLAB:
+Export one receipt in MATLAB after restoring the original raw data,
+fixed mesh, and the six pinned source/runtime manifests. Add
+`verification/` to the MATLAB path first:
 
 ```matlab
+addpath('verification');
 export_relative_v11_authority_receipt( ...
     'segment_mat','/RAW/segment.mat', ...
     'endpoint0_mat','/RAW/endpoint0/endpoint.mat', ...
@@ -53,12 +67,12 @@ export_relative_v11_authority_receipt( ...
     'fixed_mesh_file','/RAW/fixed_mesh.mat', ...
     'interval_runtime_manifest','/RAW/intlab_runtime.sha256', ...
     'scientific_source_manifest','/RAW/scientific_sources.sha256', ...
-    'v11_source_manifest','/RAW/v11_frozen_value_v3.sha256', ...
+    'v11_source_manifest','/RAW/v11_frozen_value_v4.sha256', ...
     'producer_source_manifest', ...
-        '/RAW/relative_value_producer_frozen_v3.sha256', ...
-    'audit_wrapper_manifest','/RAW/audit_wrapper_v5.sha256', ...
+        '/RAW/relative_value_producer_frozen_v5.sha256', ...
+    'audit_wrapper_manifest','/RAW/relative_value_audit_wrapper_frozen_v7.sha256', ...
     'derivative_overlay_manifest', ...
-        '/RAW/relative_boundary_derivative_overlay_frozen_v6.sha256', ...
+        '/RAW/relative_boundary_derivative_overlay_frozen_v9.sha256', ...
     'polynomial_identity_file', ...
         '/PINNED/affine_piola_polynomial_identity_v1.json', ...
     'endpoint0_execution_receipt', ...
@@ -75,7 +89,7 @@ export_relative_v11_authority_receipt( ...
 Replay it independently:
 
 ```sh
-python3 verify_relative_v11_authority_receipt.py \
+python3 verification/verify_relative_v11_authority_receipt.py \
   /RAW/authority_receipt.json \
   --output /RAW/authority_replay.json
 ```
@@ -88,7 +102,7 @@ For a complete campaign, prepare a sorted inventory with schema
 `relative-v11-authority-inventory-v2` and run:
 
 ```sh
-python3 batch_verify_relative_v11_authority_receipts.py \
+python3 verification/batch_verify_relative_v11_authority_receipts.py \
   /RAW/final_inventory.json /RAW/final_batch_replay
 ```
 
@@ -129,8 +143,8 @@ and scans both byte streams for `Warning:`.  Its ordered
 record and every segment MAT/text record to the exporter receipt, while
 all additional inputs and audits are rehashed and required to be
 nonempty.  All four executions must use one launcher whose SHA-256
-equals the frozen value or boundary-derivative launcher pin; until those
-two final pins are installed, production verification fails closed.
+equals the frozen value or boundary-derivative launcher pin. Both final
+pins are installed in the distributed verifier; a mismatch fails closed.
 Launcher, stream, and artifact paths inside an execution receipt are
 relative to that receipt and must resolve inside the campaign tree; the
 launcher must resolve to `authority/launcher.py`.  The four execution
@@ -149,7 +163,7 @@ The v5 two-dimensional collector requires the matching leaf-log and
 attempt-history directories explicitly:
 
 ```sh
-python3 ../collect_adaptive_simplicity_atlas.py \
+python3 collect_adaptive_simplicity_atlas.py \
   /RAW/adaptive_simplicity_atlas_v3 /RAW/atlas_replay_v5 \
   --runner /PINNED/run_enlarged_simplicity_pilot_v3.m \
   --scientific-manifest /PINNED/scientific.sha256 \
@@ -173,8 +187,12 @@ failure and successful leaf retry for `r4x4_4_3_f8_1_1`, together with
 the master-orchestrator permission-mode failure and its successful
 explicit-`bash` retry.  Each chain has an exact sorted SHA-256
 inventory.  The collector reopens every status, receipt, log, and
-active raw leaf, then recomputes the SHA-256 of canonical lines
-`leaf_id record_text_sha256 record_mat_sha256 science_log_sha256`.
+raw leaf. The finalizer reconstructs the accepted adaptive frontier
+from the mandatory 16 × 16 cells and their children, then recomputes its
+SHA-256 binding using tab-separated lines of the form
+`leaf_id\trecord_txt=<sha256>\trecord_mat=<sha256>\tscience_log=<sha256>`.
+Rejected parents are retained in the refinement history and excluded
+from this frontier binding.
 Transient `running_*` files are diagnostic only and are rejected if
 they remain in the final authority tree.
 
@@ -185,3 +203,23 @@ inequalities, and reopens every bound execution log before emitting a
 `relative-reeb-global-authority-v5` certificate.  It emits no global
 authority if any replay, exact cover, strict inequality, source pin,
 log hash, or warning scan fails.
+
+
+The final sources used for the saved certificate are distributed with
+their original hashes. Restoring those sources is distinct from a new
+campaign run: no saved acceptance flags or numerical margins have been
+rewritten. Full replay still needs the raw MAT files, caches, execution
+records, INTLAB runtime, and external finite-element dependencies listed
+by the receipts.
+
+The optional TeX exporter uses `cert:thm2` and the current corollary label:
+
+```sh
+python3 verification/emit_relative_reeb_certified_result_tex.py \
+  /RAW/global /RAW/batch/summary.json /RAW/final_inventory.json \
+  --output /NEW/certified_result_audit.tex
+```
+
+It emits an extended audit fragment, including source hashes and coarser
+dyadic lower bounds. It does not automatically replace the manuscript or
+regenerate its rounded Table 1 from the published summaries alone.

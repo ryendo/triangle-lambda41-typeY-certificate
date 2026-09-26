@@ -11,7 +11,7 @@ The theorem proves that **{1, 4, k} is unhearable for every k ∈ ℕ ∖ {1, 4}
 λ₁(T) = λ₁(T′),    λ₄(T) = λ₄(T′),    λₖ(T) = λₖ(T′).
 ```
 
-The mathematical references below follow the 30-page manuscript PDF compiled on **10 September 2026**, including §5.2, Algorithm 5.12, Certified Result 5.13, and Table 1. The files in [manuscript/](manuscript/) are an earlier snapshot.
+The mathematical references below follow the 32-page **`ver10a_3.tex` manuscript compiled on 26 September 2026**, including §5.2, Algorithm 5.12, Certified Result 5.13, and Table 1. The files in [manuscript/](manuscript/) are an earlier snapshot. The [detailed paper-to-code map](docs/manuscript-map.md) records the current notation, equation labels, and the algebraic refinements used by the saved computation.
 
 ## Background and purpose
 
@@ -98,11 +98,23 @@ The proof combines the topological criterion of §5.1 with the interval computat
 
 The certificate uses function values and first tangential derivatives on the boundary; it does not require an interior critical-point or Hessian computation. Finite-element assembly and the initial interval data are MATLAB/INTLAB computations. The Python replay independently checks the derived quantities and their bindings to those recorded inputs; it does not reassemble the finite-element problem.
 
+## Notation in the current manuscript
+
+Superscript **h** denotes finite-element data; a tilde denotes interpolation on the perturbed domains. In particular, (25) uses **wₙ,ᵣʰ** at the endpoints and **w̃ₙʰ(θ)** along a segment, with n ∈ {1, 4} and r ∈ {0, 1}.
+
+```text
+mₙ = ‖w̃ₙʰ‖²,    Eₙ = ‖∇w̃ₙʰ‖²,    ρₙ = Eₙ/mₙ,
+δₙ = εₙ/(γₙ√ρₙ),    dₙ = εₙ/√(ρₙ(1 − δₙ²)),
+σ̃ₙʰ/(1 + dₙ) ≤ λₙ ≤ σ̃ₙʰ/(1 − dₙ).
+```
+
+The residual estimate is (27); the eigenvalue enclosure is (13). Endpoint rescaling remains part of the computation even though “raw” has been removed from the paper's notation. The two flux choices in (25) correspond to modes A and B in the saved data. See the [notation and polynomial-degree tables](docs/manuscript-map.md#notation-in-2227) for their precise correspondence.
+
 ## Core libraries and dependencies
 
 | Task | Requirements |
 | :--- | :--- |
-| Read the saved summaries and run the Python verification tests | Python 3, standard library only |
+| Read the saved summaries and run the Python verification tests | Python 3.10 or later, standard library only |
 | Check the supplied SHA-256 manifest | `sha256sum`, or `shasum -a 256` |
 | Generate the numerical data | MATLAB R2023b, INTLAB Version 12, Gmsh, and the finite-element dependencies identified by the recorded manifests |
 
@@ -118,8 +130,9 @@ INTLAB is not distributed here. The frozen MATLAB sources and source manifests a
 │   ├── global/             # Combined certificate summary and its SHA-256 digest
 │   ├── batch/              # Segment summary and recorded batch manifest
 │   └── final_inventory/    # Inventory and finalization receipt
+├── docs/manuscript-map.md  # Current equations, notation, and code correspondence
 ├── verification/           # Receipt exporter, Python replay, finalizer, and tests
-├── computation/            # Frozen MATLAB sources and source manifests
+├── computation/            # MATLAB sources matching the certificate and their manifests
 ├── collect_adaptive_simplicity_atlas.py
 ├── hpc/                    # Launch and retry scripts from the recorded campaign
 ├── scripts/                # Exploratory MATLAB drivers
@@ -139,13 +152,16 @@ cd triangle-lambda41-typeY-certificate
 
 Run the following commands from the repository root.
 
-### 2. Check the saved global summary
+### 2. Check the published sources and saved summary
 
 ```sh
+python3 -B verification/check_published_contract.py
 (cd artifacts/final_authority_20260802/global && sha256sum -c SHA256SUMS)
 ```
 
-The expected output is `summary.json: OK`. On systems without `sha256sum`, use `shasum -a 256 -c SHA256SUMS` in the same directory.
+The first command verifies the five Python source hashes recorded by the global certificate, the MATLAB exporter, all 35 MATLAB files in the four pinned manifests, and the bindings between the supplied summaries and inventory. It does not require the original campaign paths or MATLAB.
+
+The source check reports `published_contract_matches: true`; the checksum command reports `summary.json: OK`. On systems without `sha256sum`, use `shasum -a 256 -c SHA256SUMS` in the same directory.
 
 Read the recorded conclusion and acceptance counts:
 
@@ -172,7 +188,7 @@ print("Recorded conclusion: Type O or Type Y; 185 accepted segments; 6 exact cov
 PYTHON
 ```
 
-These commands check the supplied summary file and read its recorded assertions. Replaying the numerical proof additionally requires the original campaign data. In particular, the batch manifest lists individual replay files that are not part of this checkout.
+These commands check the supplied sources and summary bindings and read the recorded assertions. Replaying the numerical proof additionally requires the original campaign data. In particular, the batch manifest lists individual replay files that are not part of this checkout.
 
 ### 3. Run the verification tests
 
@@ -180,7 +196,7 @@ These commands check the supplied summary file and read its recorded assertions.
 python3 -B -m unittest discover -s verification -p 'test_*.py'
 ```
 
-The 58 tests exercise synthetic receipts, exact-cover checks, deliberately invalid inputs, the global finalizer, and LaTeX result generation. They require no MATLAB installation or raw campaign data and do not repeat the finite-element computation.
+The verification tests exercise synthetic receipts, exact-cover checks, deliberately invalid inputs, the global finalizer, and LaTeX result generation. Additional source-contract tests detect a mismatch between the packaged implementation and the saved certificate. They require no MATLAB installation or raw campaign data and do not repeat the finite-element computation.
 
 ### 4. Replay a complete receipt
 
@@ -197,14 +213,16 @@ The [verification guide](verification/README.md) describes the receipt format, r
 | Current manuscript | Role in the proof | Implementation or saved record |
 | :--- | :--- | :--- |
 | Theorem II; Theorem 3.6 | Type O or Type Y implies unhearability of every {1, 4, k} | Topological implication in the paper; numerical hypotheses recorded in [global/summary.json](artifacts/final_authority_20260802/global/summary.json) |
-| §5.2: N, S, P, x₋, x₊, a, b | Exact geometry and distinguished points | [relative_value_exact_geometry.m](computation/relative_value_producer_frozen_v6/relative_value_exact_geometry.m); [final_inventory.json](artifacts/final_authority_20260802/final_inventory/final_inventory.json) |
+| §5.2: N, S, P, x₋, x₊, a, b | Exact geometry and distinguished points | [relative_value_exact_geometry.m](computation/relative_value_producer_frozen_v5/relative_value_exact_geometry.m); [final_inventory.json](artifacts/final_authority_20260802/final_inventory/final_inventory.json) |
 | §5.2, Lemma 5.10 | Ordered eigenvalue bounds and simplicity | [calc_eigen_bounds_fixed_mesh_cr_prefix5_hardened.m](computation/v11_frozen_value_v4/calc_eigen_bounds_fixed_mesh_cr_prefix5_hardened.m); [atlas collector](collect_adaptive_simplicity_atlas.py) |
 | Equations (25)–(29); Algorithm 5.12 | Residual and polynomial enclosures on parameter segments | [typeY_lambda41_rational_rectangle_endpoint.m](computation/v11_frozen_value_v4/typeY_lambda41_rational_rectangle_endpoint.m); [Bernstein enclosure](computation/v11_frozen_value_v4/typeY_interval_polynomial_bernstein_range.m); [segment replay](verification/replay_v11_segment.py) |
 | Conditions (9)–(10); Corollary 5.5 | Vertex exclusion, boundary regularity, and path/separator inequalities | [boundary derivative producer](computation/relative_boundary_derivative_overlay_frozen_v9/hpc_relative_boundary_v11_segment_patch.m); [batch verifier](verification/batch_verify_relative_v11_authority_receipts.py); [global finalizer](verification/finalize_relative_reeb_global_authority.py) |
-| Certified Result 5.13; Table 1 | Assemble the strict margins and resulting conclusion | [result exporter](verification/emit_relative_reeb_certified_result_tex.py); [global summary](artifacts/final_authority_20260802/global/summary.json); [batch summary](artifacts/final_authority_20260802/batch/summary.json) |
+| Certified Result 5.13 (`cert:thm2`); Table 1 | Strict margins and resulting conclusion; the exporter provides an extended audit fragment | [result exporter](verification/emit_relative_reeb_certified_result_tex.py); [global summary](artifacts/final_authority_20260802/global/summary.json); [batch summary](artifacts/final_authority_20260802/batch/summary.json) |
 
 ## Citation and provenance
 
 Please cite the paper named above and this software repository when using the certificate. Machine-readable software citation metadata is in [CITATION.cff](CITATION.cff).
 
 The recorded verification was finalized on **2 August 2026**. The [global summary](artifacts/final_authority_20260802/global/summary.json) and [finalization receipt](artifacts/final_authority_20260802/final_inventory/finalization_receipt.json) bind the result to the source hashes, inventory, and execution records. The mathematical presentation in this README follows the later manuscript revision identified above.
+
+The September 2026 synchronization restores the exact final verifiers/exporter and the producer/wrapper versions bound to the saved certificate. The numerical summaries remain the original results. The published-source check above guards against packaging a verifier from a different campaign revision.

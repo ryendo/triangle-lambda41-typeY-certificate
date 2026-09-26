@@ -645,7 +645,112 @@ class GlobalAuthorityTests(unittest.TestCase):
             ],
         }
         self.write_json(self.atlas_output / "summary.json", summary)
+        self.complete_adaptive_atlas_fixture()
         self.rebuild_atlas_manifest()
+
+    def complete_adaptive_atlas_fixture(self) -> None:
+        """Add the mandatory 16 x 16 cover and one refined parent.
+
+        The saved retry leaf is one of four children of a rejected f4
+        parent. Thus the fixture has 260 raw cells and 259 final cells,
+        exercising the final campaign's distinction between those sets.
+        """
+        raw_path = self.atlas_output / "raw_leaf_inventory.json"
+        log_path = self.atlas_output / "execution_logs.json"
+        summary_path = self.atlas_output / "summary.json"
+        raw = json.loads(raw_path.read_text())
+        logs = json.loads(log_path.read_text())
+        summary = json.loads(summary_path.read_text())
+        retry = raw["leaves"][0]
+        parent = (4, 3, 4, 1, 1)
+        lineages = [
+            (rx, ry, 4, ix, iy)
+            for rx in range(1, 5) for ry in range(1, 5)
+            for ix in range(1, 5) for iy in range(1, 5)
+        ] + [(4, 3, 8, ix, iy) for ix in (1, 2) for iy in (1, 2)]
+        for lineage in lineages:
+            rx, ry, refinement, ix, iy = lineage
+            leaf_id = f"r4x4_{rx}_{ry}_f{refinement}_{ix}_{iy}"
+            if leaf_id == retry["leaf_id"]:
+                continue
+            directory = self.atlas_root / leaf_id
+            directory.mkdir()
+            text_path, mat_path = directory / "record.txt", directory / "record.mat"
+            text_path.write_bytes(b"synthetic raw text\n")
+            mat_path.write_bytes(b"synthetic raw MAT\n")
+            science_log = self.atlas_log_root / f"{leaf_id}.log"
+            science_log.write_bytes(b"synthetic warning-free MATLAB execution\n")
+            log = {
+                "path": str(science_log.resolve()),
+                "sha256": finalizer.sha256(science_log),
+                "byte_count": science_log.stat().st_size,
+                "warning_token_count": 0, "warning_free": True,
+            }
+            item = {
+                "leaf_id": leaf_id, "lineage": list(lineage),
+                "accepted": lineage != parent,
+                "record_text": {"path": str(text_path.resolve()), "sha256": finalizer.sha256(text_path)},
+                "record_mat": {"path": str(mat_path.resolve()), "sha256": finalizer.sha256(mat_path)},
+                "execution_log": log,
+            }
+            raw["leaves"].append(item)
+            logs["logs"].append({"leaf_id": leaf_id, **log})
+            if item["accepted"]:
+                record = self.atlas_output / "records" / f"simplicity-{leaf_id}.json"
+                self.write_json(record, {
+                    "schema": "relative-boundary-interval-record-v2",
+                    "record_id": f"simplicity-{leaf_id}", "accepted": True,
+                    "raw_artifacts": {
+                        "record_text": item["record_text"], "record_mat": item["record_mat"],
+                        "execution_log": {**log, "warning_scan_token": "Warning:"},
+                    },
+                })
+                summary["record_files"].append({
+                    "path": str(record.relative_to(self.atlas_output)),
+                    "sha256": finalizer.sha256(record),
+                })
+        raw["leaves"].sort(key=lambda item: item["leaf_id"])
+        logs["logs"].sort(key=lambda item: item["leaf_id"])
+        raw["active_leaf_count"] = logs["log_count"] = 260
+        self.write_json(raw_path, raw)
+        self.write_json(log_path, logs)
+        summary["leaf_count"] = 259
+        summary["leaf_count_by_refinement"] = {"4": 255, "8": 4, "16": 0}
+        summary["record_files"].sort(key=lambda item: item["path"])
+        for name, path in (("raw_leaf_inventory", raw_path), ("execution_log_audit", log_path)):
+            summary[name].update(sha256=finalizer.sha256(path), active_leaf_count=260)
+
+        # The master receipt binds the accepted frontier, excluding its
+        # rejected parent, using the final campaign's tab-delimited format.
+        lines = [
+            f"{item['leaf_id']}\trecord_txt={item['record_text']['sha256']}"
+            f"\trecord_mat={item['record_mat']['sha256']}"
+            f"\tscience_log={item['execution_log']['sha256']}\n"
+            for item in raw["leaves"] if item["accepted"]
+        ]
+        binding = hashlib.sha256("".join(lines).encode("ascii")).hexdigest()
+        history_path = self.atlas_output / "attempt_history.json"
+        history = json.loads(history_path.read_text())
+        master = history["master_orchestrator"]
+        attempt = master["attempt_02_bash_retry"]
+        receipt = Path(attempt["receipt"]["path"])
+        text = receipt.read_text().splitlines()
+        receipt.write_text("\n".join(
+            "active_raw_leaf_count=259" if line.startswith("active_raw_leaf_count=")
+            else f"active_raw_binding_sha256={binding}" if line.startswith("active_raw_binding_sha256=")
+            else line for line in text
+        ) + "\n")
+        attempt.update(active_raw_leaf_count=259, active_raw_binding_sha256=binding)
+        attempt["receipt"]["sha256"] = finalizer.sha256(receipt)
+        manifest = Path(master["attempts_manifest"]["path"])
+        manifest.write_text("".join(
+            f"{finalizer.sha256(manifest.parent / line.split('  ', 1)[1])}  {line.split('  ', 1)[1]}\n"
+            for line in manifest.read_text().splitlines()
+        ))
+        master["attempts_manifest"]["sha256"] = finalizer.sha256(manifest)
+        self.write_json(history_path, history)
+        summary["attempt_history"]["sha256"] = finalizer.sha256(history_path)
+        self.write_json(summary_path, summary)
 
     def copy_one_d(self, _inventory: Path, output: Path) -> None:
         shutil.copytree(self.one_d_output, output)
@@ -743,12 +848,12 @@ class GlobalAuthorityTests(unittest.TestCase):
             result["warning_log_audit"],
             {
                 "warning_scan_token": "Warning:",
-                "two_dimensional_log_count": 1,
+                "two_dimensional_log_count": 260,
                 "one_dimensional_execution_receipt_count": 24,
                 "one_dimensional_stream_count": 48,
                 "one_dimensional_execution_artifact_count": 102,
                 "one_dimensional_raw_auditor_log_count": 4,
-                "total_log_count": 53,
+                "total_log_count": 312,
                 "all_required_stdout_and_2d_logs_nonempty": True,
                 "all_stderr_captures_exist": True,
                 "all_nonstderr_execution_artifacts_nonempty": True,
@@ -1240,7 +1345,7 @@ class GlobalAuthorityTests(unittest.TestCase):
 
         logs_path = self.atlas_output / "execution_logs.json"
         logs = json.loads(logs_path.read_text(encoding="utf-8"))
-        logs["logs"][0].update(
+        next(item for item in logs["logs"] if item["leaf_id"] == leaf_id).update(
             {
                 "sha256": digest,
                 "byte_count": log_path.stat().st_size,
@@ -1255,7 +1360,7 @@ class GlobalAuthorityTests(unittest.TestCase):
         raw_inventory = json.loads(
             raw_inventory_path.read_text(encoding="utf-8")
         )
-        raw_inventory["leaves"][0]["execution_log"].update(
+        next(item for item in raw_inventory["leaves"] if item["leaf_id"] == leaf_id)["execution_log"].update(
             {
                 "sha256": digest,
                 "byte_count": log_path.stat().st_size,
@@ -1289,7 +1394,7 @@ class GlobalAuthorityTests(unittest.TestCase):
         summary["raw_leaf_inventory"]["sha256"] = finalizer.sha256(
             raw_inventory_path
         )
-        summary["record_files"][0]["sha256"] = finalizer.sha256(
+        next(item for item in summary["record_files"] if item["path"] == f"records/simplicity-{leaf_id}.json")["sha256"] = finalizer.sha256(
             record_path
         )
         self.write_json(summary_path, summary)

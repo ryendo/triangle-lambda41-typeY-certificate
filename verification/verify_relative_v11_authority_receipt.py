@@ -37,7 +37,7 @@ POLYNOMIAL_IDENTITY_SCHEMA = (
 )
 EXECUTION_RECEIPT_SCHEMA = "relative-boundary-execution-receipt-v2"
 EXPORTER_SHA256 = (
-    "0bd3ef38820946d1958450433db8acef12df9efff7193b4356bd1add2a55adbf"
+    "d08bb008ae9783947680f6684d3d80308398da1cc3d5f7292477ff1db7ddcbf5"
 )
 EXECUTION_ARTIFACT_ROLES = {
     "endpoint": (
@@ -79,7 +79,7 @@ VALUE_LAUNCHER_SHA256: str | None = (
     "6456fbbea069b25915106fba57e8605a2e05c86e9d066e4b2f8b8288a0cc93a5"
 )
 BOUNDARY_DERIVATIVE_LAUNCHER_SHA256: str | None = (
-    "253cacf6872f7ad600821f908af734aff2a4f56feafd9c253d80652a182f66df"
+    "340d44e7ec14876b1d8031a83eb7a69ee582c0bbd419ca6171e7c3b2b36c0789"
 )
 # The raw auditor pin is part of the same final value-launcher authority.
 RAW_VALUE_AUDITOR_SHA256: str | None = (
@@ -127,10 +127,13 @@ AUDIT_WRAPPER_TRANSPORT_SHA256 = (
     "2b6e695ede637558b73acb659d457f1ab148c9a8513da4378560e12935221592"
 )
 DERIVATIVE_OVERLAY_MANIFEST_SHA256 = (
-    "fe358946e62802c46388ad6ada2c5a0eab6b168df65b8ccbd33d6b575c626752"
+    "e2eaf6e75bcd3530deadcf0ffd5702e9b94756f527ecf20877ff208d24e8acb3"
+)
+DERIVATIVE_OVERLAY_WORKER_SHA256 = (
+    "cc1574c3b5869942a14dcf2a7de920ae814d40c2df2621b0faec5200156b8184"
 )
 DERIVATIVE_OVERLAY_PATCH_SHA256 = (
-    "cacf58036ce0fde2c8fba768618f690185d814c6d133145b5cce839f7124141e"
+    "5d3530ddd5f1697af430380ab4e2f9386005a0d5e5af72cc4c94491ee1045227"
 )
 DERIVATIVE_OVERLAY_GEOMETRY_SHA256 = (
     "07a4bdc89b5db98508b011dabf31ff0edfe6a802b7c745014f577b43faa3d499"
@@ -140,14 +143,14 @@ SCIENTIFIC_SOURCE_MANIFEST_ENTRY_COUNT = 334
 V11_SOURCE_MANIFEST_ENTRY_COUNT = 26
 PRODUCER_SOURCE_MANIFEST_ENTRY_COUNT = 4
 AUDIT_WRAPPER_MANIFEST_ENTRY_COUNT = 2
-DERIVATIVE_OVERLAY_MANIFEST_ENTRY_COUNT = 2
+DERIVATIVE_OVERLAY_MANIFEST_ENTRY_COUNT = 3
 MANIFEST_ROOT_NAMES = {
     "INTLAB": "intlab_v12_frozen_v3",
     "scientific": "simplicity_scientific_frozen_v2",
     "v11": "v11_frozen_value_v4",
     "producer": "relative_value_producer_frozen_v5",
     "audit": "relative_value_audit_wrapper_frozen_v7",
-    "derivative-overlay": "relative_boundary_derivative_overlay_frozen_v6",
+    "derivative-overlay": "relative_boundary_derivative_overlay_frozen_v9",
 }
 POLYNOMIAL_WORKER_SHA256 = (
     "bd79baad9168252cfca64f042b4591e4cdfecbc35f8dfc2ff01ecfd7e51e6847"
@@ -1983,6 +1986,13 @@ def validate_files(
     if root["kind"] == "boundary_derivative":
         require(
             executable_digests.get(
+                "hpc_pilot_typeY_lambda41_endpoint_segment_patch"
+            )
+            == DERIVATIVE_OVERLAY_WORKER_SHA256,
+            "derivative overlay worker pin differs",
+        )
+        require(
+            executable_digests.get(
                 "hpc_relative_boundary_v11_segment_patch"
             )
             == DERIVATIVE_OVERLAY_PATCH_SHA256,
@@ -2047,6 +2057,9 @@ def validate_files(
     require_named_manifest_entries(
         derivative_overlay_entries,
         {
+            "hpc_pilot_typeY_lambda41_endpoint_segment_patch.m": (
+                DERIVATIVE_OVERLAY_WORKER_SHA256
+            ),
             "hpc_relative_boundary_v11_segment_patch.m": (
                 DERIVATIVE_OVERLAY_PATCH_SHA256
             ),

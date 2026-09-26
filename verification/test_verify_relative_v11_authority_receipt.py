@@ -323,6 +323,15 @@ class AuthorityFixture:
             item["name"]: Path(item["resolved_file"]["path"])
             for item in executable_files
         }
+        self.overlay_worker = executable_by_name.get(
+            "hpc_pilot_typeY_lambda41_endpoint_segment_patch"
+        )
+        if self.overlay_worker is None:
+            self.overlay_worker = self._make_file(
+                f"{verifier.MANIFEST_ROOT_NAMES['derivative-overlay']}/"
+                "hpc_pilot_typeY_lambda41_endpoint_segment_patch.m",
+                "% derivative overlay worker\n",
+            )
         self.overlay_patch = executable_by_name.get(
             "hpc_relative_boundary_v11_segment_patch"
         )
@@ -346,7 +355,7 @@ class AuthorityFixture:
                 "% derivative overlay geometry\n",
             )
         role_paths["derivative-overlay"].update(
-            (self.overlay_patch, self.overlay_geometry)
+            (self.overlay_worker, self.overlay_patch, self.overlay_geometry)
         )
         role_manifest_pairs = (
             ("INTLAB", self.runtime_manifest, "runtime_manifest_entry_count"),
@@ -390,7 +399,7 @@ class AuthorityFixture:
         )
         records: list[dict] = []
         pins: dict[str, str] = {}
-        repository = Path(__file__).resolve().parents[3]
+        repository = Path(__file__).resolve().parents[1]
         exact_source_names = {
             "typeY_endpoint_candidate_polynomial_enclosure",
             "typeY_interval_polynomial_bernstein_range",
@@ -399,7 +408,7 @@ class AuthorityFixture:
             content = (
                 (
                     repository
-                    / "rank_receipt_v11_scientific"
+                    / "computation" / "v11_frozen_value_v4"
                     / f"{name}.m"
                 ).read_text(encoding="utf-8")
                 if name in exact_source_names
@@ -497,8 +506,6 @@ class AuthorityFixture:
         for name in names:
             if self.kind == "value":
                 role = "producer"
-            elif name == "hpc_pilot_typeY_lambda41_endpoint_segment_patch":
-                role = "v11"
             else:
                 role = "derivative-overlay"
             path = self._make_file(
@@ -1347,6 +1354,9 @@ class AuthorityFixture:
             ),
             "DERIVATIVE_OVERLAY_MANIFEST_SHA256": _sha(
                 self.derivative_overlay_manifest
+            ),
+            "DERIVATIVE_OVERLAY_WORKER_SHA256": _sha(
+                self.overlay_worker
             ),
             "DERIVATIVE_OVERLAY_PATCH_SHA256": _sha(
                 self.overlay_patch

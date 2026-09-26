@@ -668,7 +668,7 @@ def render(
             "% Do not edit the numerical data or SHA-256 identities by hand.",
             r"\begin{certifiedresult}[Interval certificate for "
             r"\(\lambda _4/\lambda _1\)]",
-            r"\label{cert:relative-reeb-f41}",
+            r"\label{cert:thm2}",
             (
                 f"The independent replay accepted \\({atlas_cells}\\) "
                 "simplicity cells and "
@@ -714,6 +714,10 @@ def render(
             (
                 "Consequently, the path--separator merger is not "
                 "produced on \\(\\partial N\\)."
+            ),
+            (
+                "By Corollary~\\ref{cor:boundary-regular-path-separator}, "
+                "\\(f_{41}\\) has a Type~O or a Type~Y configuration."
             ),
             "The audited SHA-256 identities are",
             r"\begin{itemize}[leftmargin=2.2em]",
