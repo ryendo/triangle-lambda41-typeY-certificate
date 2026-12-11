@@ -11,8 +11,6 @@ The theorem proves that **{1, 4, k} is unhearable for every k ∈ ℕ ∖ {1, 4}
 λ₁(T) = λ₁(T′),    λ₄(T) = λ₄(T′),    λₖ(T) = λₖ(T′).
 ```
 
-The mathematical references below follow the 32-page **`ver10a_3.tex` manuscript compiled on 26 September 2026**, including §5.2, Algorithm 5.12, Certified Result 5.13, and Table 1. The files in [manuscript/](manuscript/) are an earlier snapshot. The [detailed paper-to-code map](docs/manuscript-map.md) records the current notation, equation labels, and the algebraic refinements used by the saved computation.
-
 ## Background and purpose
 
 For a triangle T, let 0 < λ₁(T) < λ₂(T) ≤ λ₃(T) ≤ ⋯ denote its Dirichlet Laplace eigenvalues, counted with multiplicity. After normalizing the longest side to have length 1, a triangle is represented by the vertices (0, 0), (1, 0), and p = (s, t), with
@@ -118,8 +116,6 @@ The residual estimate is (27); the eigenvalue enclosure is (13). Endpoint rescal
 | Check the supplied SHA-256 manifest | `sha256sum`, or `shasum -a 256` |
 | Generate the numerical data | MATLAB R2023b, INTLAB Version 12, Gmsh, and the finite-element dependencies identified by the recorded manifests |
 
-INTLAB is not distributed here. The frozen MATLAB sources and source manifests are in [computation/](computation/); the recorded campaign also depended on external runtime and scientific-source trees.
-
 ## Project structure
 
 ```text
@@ -158,8 +154,6 @@ Run the following commands from the repository root.
 python3 -B verification/check_published_contract.py
 (cd artifacts/final_authority_20260802/global && sha256sum -c SHA256SUMS)
 ```
-
-The first command verifies the five Python source hashes recorded by the global certificate, the MATLAB exporter, all 35 MATLAB files in the four pinned manifests, and the bindings between the supplied summaries and inventory. It does not require the original campaign paths or MATLAB.
 
 The source check reports `published_contract_matches: true`; the checksum command reports `summary.json: OK`. On systems without `sha256sum`, use `shasum -a 256 -c SHA256SUMS` in the same directory.
 
@@ -208,21 +202,9 @@ python3 verification/verify_relative_v11_authority_receipt.py /path/to/authority
 
 The [verification guide](verification/README.md) describes the receipt format, required inputs, MATLAB exporter, batch replay, and global finalization. Its campaign paths refer to the original working tree. The verifiers require every referenced file and source digest to match before accepting a receipt.
 
-## Paper-to-code correspondence
-
-| Current manuscript | Role in the proof | Implementation or saved record |
-| :--- | :--- | :--- |
-| Theorem II; Theorem 3.6 | Type O or Type Y implies unhearability of every {1, 4, k} | Topological implication in the paper; numerical hypotheses recorded in [global/summary.json](artifacts/final_authority_20260802/global/summary.json) |
-| §5.2: N, S, P, x₋, x₊, a, b | Exact geometry and distinguished points | [relative_value_exact_geometry.m](computation/relative_value_producer_frozen_v5/relative_value_exact_geometry.m); [final_inventory.json](artifacts/final_authority_20260802/final_inventory/final_inventory.json) |
-| §5.2, Lemma 5.10 | Ordered eigenvalue bounds and simplicity | [calc_eigen_bounds_fixed_mesh_cr_prefix5_hardened.m](computation/v11_frozen_value_v4/calc_eigen_bounds_fixed_mesh_cr_prefix5_hardened.m); [atlas collector](collect_adaptive_simplicity_atlas.py) |
-| Equations (25)–(29); Algorithm 5.12 | Residual and polynomial enclosures on parameter segments | [typeY_lambda41_rational_rectangle_endpoint.m](computation/v11_frozen_value_v4/typeY_lambda41_rational_rectangle_endpoint.m); [Bernstein enclosure](computation/v11_frozen_value_v4/typeY_interval_polynomial_bernstein_range.m); [segment replay](verification/replay_v11_segment.py) |
-| Conditions (9)–(10); Corollary 5.5 | Vertex exclusion, boundary regularity, and path/separator inequalities | [boundary derivative producer](computation/relative_boundary_derivative_overlay_frozen_v9/hpc_relative_boundary_v11_segment_patch.m); [batch verifier](verification/batch_verify_relative_v11_authority_receipts.py); [global finalizer](verification/finalize_relative_reeb_global_authority.py) |
-| Certified Result 5.13 (`cert:thm2`); Table 1 | Strict margins and resulting conclusion; the exporter provides an extended audit fragment | [result exporter](verification/emit_relative_reeb_certified_result_tex.py); [global summary](artifacts/final_authority_20260802/global/summary.json); [batch summary](artifacts/final_authority_20260802/batch/summary.json) |
 
 ## Citation and provenance
 
-Please cite the paper named above and this software repository when using the certificate. Machine-readable software citation metadata is in [CITATION.cff](CITATION.cff).
+Please cite the paper and this software repository when using the certificate. Machine-readable software citation metadata is in [CITATION.cff](CITATION.cff).
 
-The recorded verification was finalized on **2 August 2026**. The [global summary](artifacts/final_authority_20260802/global/summary.json) and [finalization receipt](artifacts/final_authority_20260802/final_inventory/finalization_receipt.json) bind the result to the source hashes, inventory, and execution records. The mathematical presentation in this README follows the later manuscript revision identified above.
-
-The September 2026 synchronization restores the exact final verifiers/exporter and the producer/wrapper versions bound to the saved certificate. The numerical summaries remain the original results. The published-source check above guards against packaging a verifier from a different campaign revision.
+The [global summary](artifacts/final_authority_20260802/global/summary.json) and [finalization receipt](artifacts/final_authority_20260802/final_inventory/finalization_receipt.json) bind the result to the source hashes, inventory, and execution records. The mathematical presentation in this README follows the later manuscript revision identified above.
