@@ -11,7 +11,7 @@
 \foreach \c in {0.4,0.8,1.2,1.6,2.0}{
     \pgfmathsetmacro{\a}{sqrt(\c)}
     \foreach \xs in {1,-1}{
-        \draw[black!70!black, thin]
+        \draw[black!70!black, thin] 
             plot[domain=-1.3:1.3, smooth] ({\xs*\a*cosh(\x)}, {\a*sinh(\x)});
     }
 }
@@ -21,7 +21,7 @@
 \foreach \c in {0.4,0.8,1.2,1.6,2.0}{
     \pgfmathsetmacro{\a}{sqrt(\c)}
     \foreach \ys in {1,-1}{
-        \draw[black!70!black, dashed, thin]
+        \draw[black!70!black, dashed, thin] 
             plot[domain=-1.3:1.3, smooth] ({\a*sinh(\x)}, {\ys*\a*cosh(\x)});
     }
 }

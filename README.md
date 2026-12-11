@@ -11,6 +11,8 @@ The theorem proves that **{1, 4, k} is unhearable for every k ∈ ℕ ∖ {1, 4}
 λ₁(T) = λ₁(T′),    λ₄(T) = λ₄(T′),    λₖ(T) = λₖ(T′).
 ```
 
+[arXiv manuscript and figures](manuscript/) · [PDF](manuscript/ver12a.pdf)
+
 ## Background and purpose
 
 For a triangle T, let 0 < λ₁(T) < λ₂(T) ≤ λ₃(T) ≤ ⋯ denote its Dirichlet Laplace eigenvalues, counted with multiplicity. After normalizing the longest side to have length 1, a triangle is represented by the vertices (0, 0), (1, 0), and p = (s, t), with
@@ -31,7 +33,7 @@ Theorem 3.6 gives a topological obstruction to this injectivity. It applies when
 - **Type O** — a simple closed curve (Definition 3.4).
 - **Type Y** — three injective arcs meeting only at a common endpoint (Definition 3.5).
 
-The numerical certificate establishes **Type O or Type Y** in a specified polygon. Theorem 3.6 then yields the unhearability conclusion for every k above, without a separate computation for each k. The stronger assertion that λ₄/λ₁ has a **Type Y** configuration remains **Conjecture 6.3**; the certificate does not distinguish the two alternatives.
+The numerical certificate establishes **Type O or Type Y** in a specified polygon. Theorem 3.6 then yields the unhearability conclusion for every k above, without a separate computation for each k.
 
 ## Certified result
 
@@ -50,7 +52,7 @@ x₋ = p₀ − 0.085e₋,          x₊ = p₀ + 0.085e₋
 a  = 2.968,                  b  = 3.000
 ```
 
-The closed parallelogram N̄ lies in the interior of Ω. The segment S separates x₋ from x₊, while P joins them. Corollary 5.5 applies once the computation establishes
+The closed parallelogram N̄ lies in the interior of Ω. The segment S separates x₋ from x₊, while P joins them. Corollary 5.7 applies once the computation establishes
 
 ```text
 λ₃ < λ₄ < λ₅  on N̄,
@@ -91,22 +93,22 @@ The proof combines the topological criterion of §5.1 with the interval computat
 
 1. **Certify simplicity on N̄.** A two-dimensional finite-element atlas proves λ₃ < λ₄ < λ₅ throughout the closed parallelogram.
 2. **Enclose function values.** Endpoint eigenvalue bounds, residual estimates, and polynomial enclosures give strict bounds on S, P, the seed points, and the vertices.
-3. **Check boundary regularity.** Algorithm 5.12 computes tangential derivative enclosures on boundary cells whose value enclosure meets [a, b]. Since f₄₁ > 0, Dτ log f₄₁ and Dτ f₄₁ have the same zeros. This excludes a merger caused by contact with the polygon boundary.
-4. **Replay and combine the records.** The Python verifiers reconstruct the derived interval inequalities, check exact covers and source/data hashes, and combine the segment certificates with the simplicity atlas. Corollary 5.5 yields Type O or Type Y; Theorem 3.6 gives Theorem II.
+3. **Check boundary regularity.** Algorithm 5.14 computes tangential derivative enclosures on boundary cells whose value enclosure meets [a, b]. Since f₄₁ > 0, Dτ log f₄₁ and Dτ f₄₁ have the same zeros. This excludes a merger caused by contact with the polygon boundary.
+4. **Replay and combine the records.** The Python verifiers reconstruct the derived interval inequalities, check exact covers and source/data hashes, and combine the segment certificates with the simplicity atlas. Corollary 5.7 yields Type O or Type Y; Theorem 3.6 gives Theorem II.
 
 The certificate uses function values and first tangential derivatives on the boundary; it does not require an interior critical-point or Hessian computation. Finite-element assembly and the initial interval data are MATLAB/INTLAB computations. The Python replay independently checks the derived quantities and their bindings to those recorded inputs; it does not reassemble the finite-element problem.
 
 ## Notation in the current manuscript
 
-Superscript **h** denotes finite-element data; a tilde denotes interpolation on the perturbed domains. In particular, (25) uses **wₙ,ᵣʰ** at the endpoints and **w̃ₙʰ(θ)** along a segment, with n ∈ {1, 4} and r ∈ {0, 1}.
+The subscript **h** denotes finite-element data. Equation (27) interpolates the endpoint functions **wₙ,ₕ,ᵣ** to obtain **w̃ₙ,ₕ(θ)** along a segment, with n ∈ {1, 4} and r ∈ {0, 1}.
 
 ```text
-mₙ = ‖w̃ₙʰ‖²,    Eₙ = ‖∇w̃ₙʰ‖²,    ρₙ = Eₙ/mₙ,
+mₙ = ‖w̃ₙ,ₕ‖²,    Eₙ = ‖∇w̃ₙ,ₕ‖²,    ρₙ = Eₙ/mₙ,
 δₙ = εₙ/(γₙ√ρₙ),    dₙ = εₙ/√(ρₙ(1 − δₙ²)),
-σ̃ₙʰ/(1 + dₙ) ≤ λₙ ≤ σ̃ₙʰ/(1 − dₙ).
+σ̃ₙ,ₕ/(1 + dₙ) ≤ λₙ ≤ σ̃ₙ,ₕ/(1 − dₙ).
 ```
 
-The residual estimate is (27); the eigenvalue enclosure is (13). Endpoint rescaling remains part of the computation even though “raw” has been removed from the paper's notation. The two flux choices in (25) correspond to modes A and B in the saved data. See the [notation and polynomial-degree tables](docs/manuscript-map.md#notation-in-2227) for their precise correspondence.
+The residual estimate is (29), and the eigenvalue enclosure is (14). The two flux choices in (27) correspond to modes A and B in the saved data. The [paper-to-code map](docs/manuscript-map.md) documents the notation of the manuscript revision pinned to the verification records.
 
 ## Core libraries and dependencies
 
@@ -126,13 +128,13 @@ The residual estimate is (27); the eigenvalue enclosure is (13). Endpoint rescal
 │   ├── global/             # Combined certificate summary and its SHA-256 digest
 │   ├── batch/              # Segment summary and recorded batch manifest
 │   └── final_inventory/    # Inventory and finalization receipt
-├── docs/manuscript-map.md  # Current equations, notation, and code correspondence
+├── docs/manuscript-map.md  # Equations and code in the pinned manuscript revision
 ├── verification/           # Receipt exporter, Python replay, finalizer, and tests
 ├── computation/            # MATLAB sources matching the certificate and their manifests
 ├── collect_adaptive_simplicity_atlas.py
 ├── hpc/                    # Launch and retry scripts from the recorded campaign
 ├── scripts/                # Exploratory MATLAB drivers
-└── manuscript/             # Earlier manuscript snapshot, bibliography, and figures
+└── manuscript/             # arXiv manuscript, bibliography, and figures
 ```
 
 The published artifacts are **summaries and inventories**. The original raw MAT files, endpoint caches, full atlas output, execution logs, and individual replay files are not included. Paths in the receipts identify the original campaign locations. Full replay requires these inputs and the pinned dependencies; the local checks below can be run from a fresh clone.
@@ -207,4 +209,4 @@ The [verification guide](verification/README.md) describes the receipt format, r
 
 Please cite the paper and this software repository when using the certificate. Machine-readable software citation metadata is in [CITATION.cff](CITATION.cff).
 
-The [global summary](artifacts/final_authority_20260802/global/summary.json) and [finalization receipt](artifacts/final_authority_20260802/final_inventory/finalization_receipt.json) bind the result to the source hashes, inventory, and execution records. The mathematical presentation in this README follows the later manuscript revision identified above.
+The [global summary](artifacts/final_authority_20260802/global/summary.json) and [finalization receipt](artifacts/final_authority_20260802/final_inventory/finalization_receipt.json) bind the result to the source hashes, inventory, and execution records.

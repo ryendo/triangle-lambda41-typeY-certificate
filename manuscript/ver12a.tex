@@ -1,0 +1,2820 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{RevisionDarkOrange}{RGB}{180,80,0}
+\usepackage{tikz}
+\usepackage[title]{appendix}
+\usepackage{subcaption}
+\usetikzlibrary{decorations.markings,arrows.meta}
+
+\colorlet{ForestGreen}{black}
+\colorlet{RevisionGreen}{black}
+
+\usepackage{dsfont}
+\usepackage[normalem]{ulem} % to cancel text
+\usepackage{cancel} % to cancel math expressions
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{float}
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{listings}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\newcommand{\norm}[1]{{\left\lVert #1 \right\rVert}}
+\newcommand\restr[2]{{% we make the whole thing an ordinary symbol
+\left.\kern-\nulldelimiterspace % automatically resize the bar with \right
+#1 % the function
+\vphantom{|} % pretend it's a little taller at normal size
+\right|_{#2} % this is the delimiter
+}}
+
+
+\newcommand{\cava}[1]{{\textcolor{black}{#1}}}
+\newcommand{\cavacomm}[1]{{\textcolor{black}{#1}}}
+
+\newcommand{\ryo}[1]{{\textcolor{black}{#1}}}
+\newcommand{\mathsout}[1]{%
+  \mathchoice
+    {\text{\sout{\(\displaystyle #1\)}}}%
+    {\text{\sout{\(\textstyle #1\)}}}%
+    {\text{\sout{\(\scriptstyle #1\)}}}%
+    {\text{\sout{\(\scriptscriptstyle #1\)}}}%
+}
+\newcommand{\ryorev}[2]{%
+  \ifmmode
+    \textcolor{black}{\mathsout{#1}}%
+    \;
+    \textcolor{black}{#2}%
+  \else
+    \textcolor{black}{\sout{#1}}%
+    ~
+    \textcolor{black}{#2}%
+  \fi
+}
+
+
+\lstdefinelanguage{Wolfram}{
+  morekeywords={Get,Module,Integrate,Sin,Cos,Pi,Sqrt,If,Print,Simplify,FullSimplify,Sum,Table,
+                Expand,Do,N,Coefficient,Part,Rule,SetDelayed,Set,Clear,MatrixForm,TrigReduce,
+                List,With,Which,True,False,Null,Element,PositiveIntegers,Assuming},
+  sensitive=true,
+  morecomment=[s]{(*}{*)},
+  morestring=[b]",
+}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  language=Wolfram,
+  keywordstyle=\color{black},
+  commentstyle=\color{black},
+  stringstyle=\color{black},
+  showstringspaces=false,
+  columns=fullflexible,
+  numbers=left,
+  numberstyle=\tiny\color{black},
+  xleftmargin=1em,
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  hypertexnames=false
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{certifiedresult}[theorem]{Certified Result}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\SetKwInOut{Data}{Data}
+\SetKwInOut{Result}{Result}
+\SetKwInOut{Procedure}{Procedure}
+\DontPrintSemicolon
+
+\makeatletter
+\let\c@algocf\c@theorem
+\let\thealgocf\thetheorem
+\let\p@algocf\p@theorem
+\makeatother
+
+
+\theoremstyle{plain}
+
+\newcommand{\introtheoremname}{}
+\newtheorem*{introtheoreminner}{\introtheoremname}
+\newenvironment{introtheorem}[1]
+  {%
+    \begingroup
+    \renewcommand{\introtheoremname}{#1}%
+    \begin{introtheoreminner}
+  }
+  {%
+    \end{introtheoreminner}
+    \endgroup
+  }
+
+\newcommand{\intropropositionname}{}
+\newtheorem*{intropropositioninner}{\intropropositionname}
+\newenvironment{introproposition}[1]
+  {%
+    \begingroup
+    \renewcommand{\intropropositionname}{#1}%
+    \begin{intropropositioninner}
+  }
+  {%
+    \end{intropropositioninner}
+    \endgroup
+  }
+
+\newcommand{\introcorollaryname}{}
+\newtheorem*{introcorollaryinner}{\introcorollaryname}
+\newenvironment{introcorollary}[1]
+  {%
+    \begingroup
+    \renewcommand{\introcorollaryname}{#1}%
+    \begin{introcorollaryinner}
+  }
+  {%
+    \end{introcorollaryinner}
+    \endgroup
+  }
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\Tri}{\triangle}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\chg}[1]{#1}
+\newenvironment{greenchange}{\begingroup\color{ForestGreen}}{\endgroup}
+\newenvironment{newgreenchange}{\begingroup\color{RevisionGreen}}{\endgroup}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\AiryF}{\mathscr F}
+\newcommand{\ChordDef}{\Delta^{\mathrm{lin}}}
+\newcommand{\Aact}{\mathsf A}
+\newcommand{\Bact}{\mathsf B}
+\newcommand{\Pact}{\mathsf P}
+\newcommand{\Qact}{\mathsf Q}
+\allowdisplaybreaks
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand\themainthm{\Roman{mainthm}}
+
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spanop}{span}
+
+
+\title{\ryo{Topological obstructions that prevent us from hearing the shape of a triangular drum by three of its tones}}
+\author{Lorenzo Cavallina\thanks{Graduate School of Science, Tohoku University, Sendai, Japan. E-mail: \texttt{cavallina.lorenzo.e6@tohoku.ac.jp}}
+\and Ryoki Endo\thanks{Faculty of Science, Niigata University, Niigata, Japan. JSPS Research Fellow (PD). E-mail: \texttt{endo@m.sc.niigata-u.ac.jp}}
+\and Xuefeng Liu\thanks{Division of Information and Mathematical Sciences, Tokyo Woman's Christian University, Tokyo, Japan. E-mail: \texttt{xfliu@lab.twcu.ac.jp}}}
+\date{}
+
+\renewcommand{\ryo}[1]{#1}
+\renewcommand{\cavacomm}[1]{}
+\newcommand{\liu}[1]{{\color{black}#1}}
+
+\hypersetup{pdftitle={Topological obstructions that prevent us from hearing the shape of a triangular drum by three of its tones},pdfauthor={Lorenzo Cavallina, Ryoki Endo, Xuefeng Liu},allcolors=black}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We consider whether three Dirichlet eigenvalues determine a Euclidean
+triangle up to congruence.  After normalization by similarity, the problem
+is equivalent to the injectivity of a map from the two-dimensional moduli space
+of triangles into \(\R^2\).  We prove that injectivity fails in the presence
+of a collision between two of the selected eigenvalues at an interior point, a simple closed curve contained in
+a level set (Type O configuration), or a junction in a level set with at least three arms (Type Y configuration), where the level sets are those of a ratio of two selected eigenvalues.
+Exact multiplicities at
+the \(30^\circ\!-\!60^\circ\!-\!90^\circ\) triangle yield an infinite family
+of triples that do not determine a triangle.  We also give conditions on a
+polygonal subdomain, expressed as strict inequalities for function values
+and tangential derivatives, that imply one of the two level set
+configurations.  Verification of these conditions for
+\(\lambda_4/\lambda_1\) shows that \(\{1,4,k\}\) does not determine a
+triangle for any
+\(k\in\N\setminus\{1,4\}\).
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} inverse spectral problems, Dirichlet
+eigenvalues, triangles
+
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification:}
+35P05, 35R30, 35J05
+
+
+\section{Introduction}\label{sec:intro}
+
+Let \(\omega\subset\R^2\) be a bounded domain (connected open set).  We
+consider the Dirichlet eigenvalue problem
+\begin{equation*}
+    \begin{cases}
+        -\Delta u=\lambda u & \text{in }\omega,\\
+        u=0 & \text{on }\partial\omega.
+    \end{cases}
+\end{equation*}
+In weak form, this means finding \(u\in H_0^1(\omega)\), \(u\ne0\), such
+that
+\[
+ \int_\omega\nabla u\cdot\nabla\varphi
+ =
+ \lambda\int_\omega u\varphi
+ \qquad
+ \text{for every }\varphi\in H_0^1(\omega).
+\]
+The corresponding eigenvalues form a discrete sequence
+\[
+ 0<\lambda_1(\omega)<\lambda_2(\omega)
+ \le\lambda_3(\omega)\le\cdots\longrightarrow\infty,
+\]
+where multiplicities are counted.
+
+Kac's celebrated question~\cite{kac1966can} asks whether the Dirichlet
+spectrum of a bounded planar domain determines its shape up to congruence.
+Gordon, Webb, and Wolpert~\cite{gordon1992one} answered this question
+negatively for general planar domains.  For triangles, however,
+Durso~\cite{durso1990solution} proved that the full Dirichlet spectrum does
+determine the triangle; see also Grieser and Maronna~\cite{grieser2013hearing}
+for an elementary proof.
+
+This naturally leads to a finite-dimensional inverse problem: how much of
+the spectrum is needed to determine a triangle? 
+
+A dichotomy appears when considering the case of three Dirichlet eigenvalues. 
+Numerical simulations by Antunes and
+Freitas~\cite{antunes2011inverse} suggest that the triple
+\(\{\lambda_1,\lambda_2,\lambda_3\}\) determines a triangle, while, for instance, the triple
+\(\{\lambda_1,\lambda_2,\lambda_4\}\) does not.  The existence of noncongruent triangular domains sharing the values of \(\{\lambda_1,\lambda_2,\lambda_4\}\) was
+subsequently proved by G\'omez-Serrano and
+Orriols~\cite{gomez2021any} using computer-assisted methods.
+
+Throughout this paper, let $\mathbb{N}$ denote the set of positive integers. We propose the following definition.
+\begin{definition}[Hearable triple]\label{def:hearable}
+Let $i,j,k\in \N$ be \chg{pairwise distinct}.  We say that the triple $\{i,j,k\}$ is
+\emph{hearable} if every pair of nondegenerate triangles
+$\Tri_1,\Tri_2\subset\R^2$ satisfies
+\begin{equation*}
+\lambda_\ell(\Tri_1)=\lambda_\ell(\Tri_2)\ \text{for all }\ell\in\{i,j,k\}
+\quad\text{implies}\quad
+\Tri_1\text{ and }\Tri_2\text{ are congruent.}
+\end{equation*}
+We say that the triple $\{i,j,k\}$ is \emph{unhearable} otherwise.
+\end{definition}
+The aim of this paper is to study the mechanism behind unhearability and to provide a systematic way of constructing and characterizing unhearable triples.
+
+It is worth noticing that in many cases, the unhearability of a triple $\{i,j,k\}$ follows from a testable condition on just two of its indices $\{j,k\}$.
+We develop a general framework for deducing the unhearability of a triple $\{i,j,k\}$ from the topological properties of the level sets of the ratio of two of the corresponding eigenvalues $\lambda_j/\lambda_k$ viewed as a real-valued function on the moduli space of triangles (for the precise definition, see \eqref{moduli space}). 
+
+We provide the following three main topological obstructions to hearability:
+\begin{itemize}
+    \item \textbf{Eigenvalue collision.} If there exists a scalene triangle for which   $\lambda_j=\lambda_k$, then $\{i,j,k\}$ is unhearable for all $i\in\mathbb{N}\setminus\{j,k\}$. See Corollary~\ref{cor:interior-collision}.
+    \item \textbf{Type O configuration.} If a level set of $\lambda_j/\lambda_k$ contains a loop, then $\{i,j,k\}$ is unhearable for all $i\in\mathbb{N}\setminus\{j,k\}$. See Definition~\ref{def:typeO} and Theorem~\ref{thm:typeOY}. 
+    \item \textbf{Type Y configuration.} If a level set of $\lambda_j/\lambda_k$ contains a junction with at least three arms, then $\{i,j,k\}$ is unhearable for all $i\in\mathbb{N}\setminus\{j,k\}$. See Definition~\ref{def:typeY} and Theorem~\ref{thm:typeOY}. 
+\end{itemize}
+
+We apply these criteria to exact interior eigenvalue collisions and to a validated Type~O or Type~Y configuration for \(\lambda_4/\lambda_1\).  
+As a result, we obtain the following theorems.
+
+\begin{mainthm}\label{thm:diabolical points for half equilateral triangle} Let \(N\in\N\), and write its prime factorization as \[ N=3^a \prod_{\nu=1}^s p_\nu^{b_\nu} \prod_{\mu=1}^t q_\mu^{c_\mu}, \qquad p_\nu\equiv1\pmod3,\quad q_\mu\equiv2\pmod3 \]
+with \(a,s,t\in\mathbb N\cup\{0\}\) and
+\(b_\nu,c_\mu\in\mathbb N\).
+
+Furthermore, set
+\begin{equation*}
+r(N):=
+\begin{cases}
+\displaystyle
+\left\lfloor \frac12\prod_{\nu=1}^s(b_\nu+1)\right\rfloor,
+& \text{if all }c_\mu\text{ are even},\\[2ex]
+0,
+& \text{otherwise},
+\end{cases}
+\qquad
+\nu(N):=1+\sum_{M=1}^{N-1}r(M).
+\end{equation*}
+If $r(N)\geq 1$, then
+$\lambda=\frac{16}{9}\pi^2N$ is a Dirichlet eigenvalue of multiplicity
+$r(N)$ for the \emph{hemi-equilateral triangle} with vertices
+$(0,0)$, $(1,0)$, and $(\frac34,\frac{\sqrt3}{4})$.
+Moreover,
+\begin{equation*}
+\frac{16}{9}\pi^2N
+=
+\lambda_{\nu(N)}
+=
+\lambda_{\nu(N)+1}
+=
+\dots
+=
+\lambda_{\nu(N)+r(N)-1}.
+\end{equation*}
+As a result, if $r(N)\geq2$, then $\{i,j,k\}$ is unhearable for all distinct $j,k\in\mathcal{B}$ and
+$i\in\N\setminus\{j,k\}$,
+where
+\begin{equation*}
+\mathcal{B}
+:=
+\{\nu(N),\nu(N)+1,\dots,\nu(N)+r(N)-1\}.
+\end{equation*}
+\end{mainthm}
+
+Theorem~\ref{thm:diabolical points for half equilateral triangle} is based on the explicit expression of the spectrum of the \emph{hemi-equilateral triangle}, obtained in turn from that of the equilateral triangle given in \cite{mccartin2003eigenstructure}.
+
+\begin{mainthm}\label{thm:14 O or Y}
+The ratio $\lambda_4/\lambda_1$ admits a Type O or a Type Y configuration. As a result, $\{1,4,k\}$ is unhearable for all $k\in \N\setminus\{1,4\}$.     
+\end{mainthm}
+Theorem~\ref{thm:14 O or Y} is obtained via validated numerical techniques. In our proof, we make use of certified strict inequalities for function values and tangential derivatives on a polygonal boundary surrounding a candidate point.
+
+The paper is organized as follows. In section~\ref{sec:setting}, we define the moduli space of triangles and give an equivalent characterization of hearability via the injectivity of a suitable map. In section~\ref{sec:boundary-obstruction}, we develop the theory of topological obstructions to hearability, namely eigenvalue collisions, Type O configurations, and Type Y configurations. Section~\ref{sec:half-eq} is devoted to the proof of Theorem~\ref{thm:diabolical points for half equilateral triangle}. Section~\ref{sec:computer-lambda41} describes the computer-assisted verification certificate used in the proof of Theorem~\ref{thm:14 O or Y} and the theoretical justification behind it.
+
+
+\section{A Characterization of Hearable Triples}\label{sec:setting}
+
+Define the
+moduli space of triangles by
+\begin{equation}\label{moduli space}
+\Omega := \left\{ (s,t)\in\R^2:\ \frac{1}{2}\le s,\ t>0,\ s^2+t^2\le 1\right\}.
+\end{equation}
+
+Any triangle, up to rigid motions and scaling, can be identified with a unique point in $\Omega$. To this end, let $\Tri^p\subset\R^2$ denote the triangle with vertices $(0,0)$, $(1,0)$, and $p=(s,t)$. 
+Up to rigid motions and scaling, we may normalize the longest side of a
+triangle to be the segment joining $(0,0)$ and $(1,0)$.  
+Choosing the orientation and, if necessary, interchanging the two endpoints
+of the base, every triangle is then represented uniquely as $\Tri^p$ for some
+$p\in\Omega$.
+For $r>0$, the eigenvalues satisfy
+\begin{equation}\label{eq:scaling}
+\lambda_n(r\Tri)=r^{-2}\lambda_n(\Tri).
+\end{equation}
+Let $\mathring{\Omega}$ denote the interior of $\Omega$ in $\R^2$. The set of boundary points $\partial\Omega\cap\Omega$ parametrizes the isosceles triangles, while the set of interior points $\mathring\Omega$ corresponds to the set of scalene triangles.
+We henceforth write $\lambda_k(p):=\lambda_k(\Tri^p)$ for $p\in\Omega$ and $k\in\N$.
+
+For $p=(s,t)$, $\tilde p=(\tilde s,\tilde t)\in\Omega$, define
+\begin{equation}\label{eq:def-S}
+ S_{p,\tilde p}:=
+ \begin{pmatrix}
+  1&(\tilde s-s)/t\\[0.5ex]
+  0&\tilde t/t
+ \end{pmatrix}.
+\end{equation}
+Thus \(S_{p,\tilde p}(\Tri^p)=\Tri^{\tilde p}\).
+
+Let $i,j,k\in\N$ be \chg{pairwise distinct}, and define
+\begin{equation}\label{eq:Fijk}
+F_{i,j,k}:\Omega\to\R^2,\qquad
+F_{i,j,k}(p):=\left(\frac{\lambda_i(p)}{\lambda_k(p)},\ \frac{\lambda_j(p)}{\lambda_k(p)}\right).
+\end{equation}
+The following lemma characterizes hearability via the injectivity of
+$F_{i,j,k}$.
+\begin{lemma}[Injectivity criterion]\label{lem:injectivity}
+Let $i,j,k\in\N$ be pairwise distinct.
+The following statements are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item The map $F_{i,j,k}: \Omega \to \R^2$ is injective.
+\item The triple $\{i,j,k\}$ is hearable in the sense of Definition~\ref{def:hearable}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+{$(i) \Rightarrow (ii)$.}
+Suppose that $F_{i,j,k}$ is injective on $\Omega$. Let $\Tri_1$ and $\Tri_2$ be two triangles such that $\lambda_\ell(\Tri_1) = \lambda_\ell(\Tri_2)$ for all $\ell \in \{i, j, k\}$. By the definition of the parameter space $\Omega$, there exist $p_m \in \Omega$ and scaling factors $\alpha_m > 0$ such that $\Tri_m$ is congruent to $\alpha_m \Tri^{p_m}$ for $m=1, 2$.
+
+By \eqref{eq:scaling}, for \(m\in\{1,2\}\),
+\[
+\frac{\lambda_i(\Tri_m)}{\lambda_k(\Tri_m)} = \frac{\alpha_m^{-2}\lambda_i(p_m)}{\alpha_m^{-2}\lambda_k(p_m)} = \frac{\lambda_i(p_m)}{\lambda_k(p_m)} \quad \text{and}\quad
+\frac{\lambda_j(\Tri_m)}{\lambda_k(\Tri_m)} = \frac{\alpha_m^{-2}\lambda_j(p_m)}{\alpha_m^{-2}\lambda_k(p_m)} = \frac{\lambda_j(p_m)}{\lambda_k(p_m)}.
+\]
+Hence \(\lambda_\ell(\Tri_1)=\lambda_\ell(\Tri_2)\) for
+\(\ell\in\{i,j,k\}\) implies
+\[
+F_{i,j,k}(p_1) = \left( \frac{\lambda_i(p_1)}{\lambda_k(p_1)}, \frac{\lambda_j(p_1)}{\lambda_k(p_1)} \right) = \left( \frac{\lambda_i(p_2)}{\lambda_k(p_2)}, \frac{\lambda_j(p_2)}{\lambda_k(p_2)} \right) = F_{i,j,k}(p_2).
+\]
+By the injectivity of $F_{i,j,k}$, we must have $p_1 = p_2$. Furthermore, by assumption, $\lambda_i(\Tri_1) = \lambda_i(\Tri_2)$, whence $\alpha_1^{-2} \lambda_i(p_1) = \alpha_2^{-2} \lambda_i(p_2)$. Since $p_1 = p_2$, we obtain $\alpha_1 = \alpha_2$. Consequently, $\Tri_1$ and $\Tri_2$ are congruent.
+
+
+{$(ii) \Rightarrow (i)$.} Suppose that $\{i,j,k\}$ is hearable. Let $p_1, p_2 \in \Omega$ satisfy $F_{i,j,k}(p_1) = F_{i,j,k}(p_2)$, which implies
+\begin{equation}\label{eq:eq-of-ratio}
+    \frac{\lambda_i(p_1)}{\lambda_k(p_1)} = \frac{\lambda_i(p_2)}{\lambda_k(p_2)} \quad \text{and} \quad \frac{\lambda_j(p_1)}{\lambda_k(p_1)} = \frac{\lambda_j(p_2)}{\lambda_k(p_2)}.
+\end{equation}
+Set $\alpha := \sqrt{\lambda_k(p_2)/\lambda_k(p_1)} > 0$, and define $\Tri_1 := \Tri^{p_1}$ and $\Tri_2 := \alpha \Tri^{p_2}$. Then we have
+\[
+\lambda_k(\Tri_2) = \alpha^{-2} \lambda_k(p_2) = \frac{\lambda_k(p_1)}{\lambda_k(p_2)} \lambda_k(p_2) = \lambda_k(p_1) = \lambda_k(\Tri_1).
+\]
+By \eqref{eq:eq-of-ratio}, it also follows that $\lambda_i(\Tri_1) = \lambda_i(\Tri_2)$ and $\lambda_j(\Tri_1) = \lambda_j(\Tri_2)$. Thus, since $\{i,j,k\}$ is hearable, $\Tri_1$ and $\Tri_2=\alpha\Tri^{p_2}$ must be congruent. Since $p_1$ and $p_2$ both belong to the normalized parameter space $\Omega$, the congruence of $\Tri^{p_1}$ and $\alpha \Tri^{p_2}$ implies $\alpha = 1$ and $p_1 = p_2$. Hence $F_{i,j,k}$ is injective.
+\end{proof}
+
+
+\section{Topological Obstructions to Hearability}
+\label{sec:boundary-obstruction}
+
+In this section, we give sufficient conditions for unhearability via the topological properties of the eigenvalue ratios seen as real-valued functions on $\Omega$. In particular, we discuss how eigenvalue collisions and Type O or Type Y configurations in the level set of $\lambda_j/\lambda_k$ give rise to unhearability.   
+
+\subsection{Failure of openness, local extrema, and interior collisions}
+
+{
+Brouwer's invariance of domain yields a topological obstruction to
+hearability from eigenvalue degeneracies in $\mathring\Omega$.
+Throughout this section, $A\subset\mathring\Omega$ denotes \chg{a nonempty
+set that is open in $\R^2$}.  For pairwise distinct indices
+$i,j,k\in\N$, the set
+\[
+F_{i,j,k}(A)
+=
+\left\{
+\left(
+\frac{\lambda_i(p)}{\lambda_k(p)},
+\frac{\lambda_j(p)}{\lambda_k(p)}
+\right):\ p\in A
+\right\}
+\]
+is the image of $F_{i,j,k}$ over $A$.
+
+
+Lemma~\ref{lem:local-Lipschitz-eigenvalue} in Appendix~\ref{app:Lipschitz} shows that every ordered eigenvalue
+\(p\mapsto\lambda_n(p)\) is locally Lipschitz on \(\mathring\Omega\).  Since \(\lambda_k>0\), the map \(F_{i,j,k}\) is continuous on \(\mathring\Omega\).
+
+\begin{proposition}[Criterion for failure of openness]
+\label{prop:boundary-obstruction}
+Let $i,j,k\in\N$ be pairwise distinct, and let $A\subset\mathring\Omega$ be a nonempty open set.  If $F_{i,j,k}(A)$ is not open in $\R^2$, then the triple $\{i,j,k\}$ is unhearable.
+\end{proposition}
+
+\begin{proof}
+We prove the contrapositive.  Assume that $\{i,j,k\}$ is hearable.  By Lemma~\ref{lem:injectivity}, the map
+\[
+F_{i,j,k}:\Omega\longrightarrow\R^2
+\]
+is injective.  Hence the restriction
+\[
+F_{i,j,k}|_A:A\longrightarrow\R^2
+\]
+is a continuous injective map from an open subset of $\R^2$ into $\R^2$.  Brouwer's invariance of domain therefore implies that $F_{i,j,k}|_A$ is an open map.  Thus $F_{i,j,k}(A)$ is open in $\R^2$, proving the contrapositive.
+\end{proof}
+
+\begin{corollary}[Local extrema of quotients of eigenvalues]
+\label{cor:local-extremum-boundary}
+Let $j,k\in\N$ be distinct.  Assume that there exists $p_0\in\mathring\Omega$ such that the function
+\[
+f(p):=\frac{\lambda_j(p)}{\lambda_k(p)}
+\]
+has a local maximum or a local minimum at $p_0$.  Then, for every $i\in\N\setminus\{j,k\}$, the triple $\{i,j,k\}$ is unhearable.
+\end{corollary}
+
+\begin{proof}
+We consider the case where $p_0$ is a local maximum for $f$; the proof for a local minimum is analogous, with the inequality reversed.  Choose $r>0$ such that\footnote{Throughout the paper, $U\Subset V$ means that the set $U$ is compactly contained in $V$, that is, $\overline{U}$ is a compact subset of $V$.}
+
+\[
+A:=B_r(p_0)\Subset\mathring\Omega \]
+and
+\[
+\frac{\lambda_j(q)}{\lambda_k(q)}
+\le
+\frac{\lambda_j(p_0)}{\lambda_k(p_0)}
+\qquad
+\text{for all }q\in A.
+\]
+Set
+\[
+Q_0:=F_{i,j,k}(p_0)
+=
+\left(
+\frac{\lambda_i(p_0)}{\lambda_k(p_0)},
+\frac{\lambda_j(p_0)}{\lambda_k(p_0)}
+\right).
+\]
+Then $F_{i,j,k}(A)$ is contained in the set $H$, defined by
+\[
+H:=
+\left\{
+(x,y)\in\R^2:\ y\le \frac{\lambda_j(p_0)}{\lambda_k(p_0)}
+\right\},
+\]
+and $Q_0\in\partial H$.  Hence no ball centered at $Q_0$ is contained in $F_{i,j,k}(A)$.  Since $Q_0\in F_{i,j,k}(A)$, the set $F_{i,j,k}(A)$ is not open in $\R^2$.  Apply Proposition~\ref{prop:boundary-obstruction}.
+\end{proof}
+
+\begin{corollary}[Interior eigenvalue collisions]
+\label{cor:interior-collision}
+Let $j,k\in\N$ be distinct.  If there exists $p_0\in\mathring\Omega$ such that
+\[
+\lambda_j(p_0)=\lambda_k(p_0),
+\]
+then, for every $i\in\N\setminus\{j,k\}$, the triple $\{i,j,k\}$ is unhearable.
+\end{corollary}
+
+\begin{proof}
+Without loss of generality, we may assume $j<k$. As a result, we have
+\[
+0<\frac{\lambda_j(p)}{\lambda_k(p)}\le 1
+\qquad
+\text{for all }p\in\Omega.
+\]
+Thus the equality $\lambda_j(p_0)=\lambda_k(p_0)$ says that $\lambda_j/\lambda_k$ attains its global maximum at the interior point $p_0$.  Apply Corollary~\ref{cor:local-extremum-boundary}.
+\end{proof}
+
+
+\subsection{Level Set Obstructions: Type O and Type Y}\label{sec:typeOY}
+
+Here we give a precise definition of Type~O and Type~Y configurations stated in the introduction. They provide global unhearability criteria, complementing
+the local criteria stated in the previous subsection. Indeed, either configuration forces unhearability even when no exact eigenvalue collision is
+available.
+
+Set
+\[
+ \mathbb S^1:=\{(s,t)\in\R^2:s^2+t^2=1\}.
+\]
+
+\begin{definition}[Type O configuration]\label{def:typeO}
+Let \(f:\Omega\to\R\).  We say that \(f\) has a Type~O configuration if there exist a continuous injective map \(\gamma:\mathbb S^1\to\mathring\Omega\) and a constant \(c\in\R\) such that
+\[
+f(\gamma(\theta))=c
+\qquad\text{for every }\theta\in\mathbb S^1.
+\]
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \input{typeO}
+    \caption{A Type~O configuration formed by a closed curve contained in the level set $\{f=c\}$.}
+    \label{fig:TypeO}
+\end{figure}
+
+
+\begin{definition}[Type Y configuration]\label{def:typeY}
+Let \(f:\Omega\to\R\).  We say that \(f\) has a Type~Y configuration if there exist a point \(p\in\mathring\Omega\), (at least) three continuous injective maps
+\(\gamma_\ell:[0,1]\to\mathring\Omega\) for \(\ell=1,2,3\), and a constant \(c\in\R\), such that
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \(\gamma_\ell(0)=p\) for \(\ell=1,2,3\);
+\item \(\gamma_\ell([0,1])\cap\gamma_m([0,1])=\{p\}\) whenever \(\ell\ne m\);
+\item \(f(\gamma_\ell(t))=c\) for every \(t\in[0,1]\) and \(\ell=1,2,3\).
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[H]
+    \centering
+    \input{typeY}
+    \caption{A Type~Y configuration formed by a component of $\{f=c\}$ with three arms meeting at $p$.}
+    \label{fig:TypeY}
+\end{figure}
+
+
+\begin{theorem}\label{thm:typeOY}
+Let $j,k\in\N$ be distinct, and suppose that
+\[
+f:\Omega\to\R,
+\qquad f(p)=\frac{\lambda_j(p)}{\lambda_k(p)},
+\]
+has either a Type~O or a Type~Y configuration.  Then, for every
+\(i\in\N\setminus\{j,k\}\), the triple \(\{i,j,k\}\) is unhearable.
+\end{theorem}
+
+\begin{proof}
+Fix \(i\in\N\setminus\{j,k\}\) and write \(g:=\lambda_i/\lambda_k\).
+Lemma~\ref{lem:local-Lipschitz-eigenvalue} gives
+\(f,g\in C(\Omega)\), that is $F_{i,j,k}\in C(\Omega)$.
+
+
+\textcolor{black}{
+Set 
+\begin{equation*}
+  X:=\begin{cases}
+      \gamma(\mathbb{S}^1)\quad &\text{(Type O case),}\\
+      \bigcup_{\ell=1}^3 \gamma_\ell([0,1])\quad &\text{(Type Y case)}.
+  \end{cases}  
+\end{equation*}
+In either case, $X$ is a compact and connected subset of $\mathring\Omega$ by construction. Moreover, since any continuous bijection between a compact space and a Hausdorff space is a homeomorphism, $X$ is indeed homeomorphic to 
+\begin{equation*}
+    K:=\begin{cases}
+        \mathbb{S}^1\quad &\text{(Type O case)},\\
+        \{t\omega^n\;:\; t\in [0,1], \quad n=0,1,2\}\quad &\text{(Type Y case)},
+    \end{cases}
+\end{equation*}
+for some $\omega\in \mathbb{C}\setminus\{1\}$ satisfying $\omega^3=1$.
+Now assume, for the sake of contradiction, that the map $F_{i,j,k}=(g,f):\Omega\to \mathbb{R}^2$ is injective. 
+Since $f$ is constant on $X$, the restriction $\restr{g}{X}:X\to \mathbb{R}$ is a continuous injection. Moreover, since any continuous bijection between a compact space and a Hausdorff space is a homeomorphism, $X$ is homeomorphic to $\restr{g}{X}(X)$. In particular, since $\restr{g}{X}$ is continuous, the image $\restr{g}{X}(X)$ must be a compact and connected subset of $\mathbb{R}$: in other words, $\restr{g}{X}(X)=[a,b]$ for some $a<b$.
+The above yields
+\begin{equation*}
+   K\simeq X\simeq \restr{g}{X}(X) = [a,b],
+\end{equation*}
+where $\simeq$ denotes homeomorphism.
+On the other hand, we claim that $K$ and $[a,b]$ cannot be homeomorphic because they behave differently after one point is removed. Indeed, by removing a point, $[a,b]$ splits into at most two connected components (exactly two when the removed point lies in the interior of $[a,b]$). In contrast, removing any point from a circle leaves it connected, and removing the junction point from a triple junction splits it into three connected components. This shows that $K$ cannot be homeomorphic to $[a,b]$, reaching the desired contradiction.  
+}
+\end{proof}
+
+
+\begin{figure}[H]
+    \centering
+    \input{saddle}
+    \caption{A saddle point yields a Type~Y level set.}
+    \label{fig:saddle}
+\end{figure}
+
+The following version of the Morse lemma determines the germ of a level set at a nondegenerate
+critical point \cava{(see, for instance, \cite[Theorem 3.9]{Chu1991KuiperKuo} in the case $k=2$)}.
+
+\begin{lemma}[Morse lemma]\label{lem:morse}
+Let \(U\subset\R^2\) be open, let \(f\in C^2(U)\), and let \(p\in U\)
+satisfy
+\[
+\nabla f(p)=0,
+\qquad
+\det D^2f(p)\ne0.
+\]
+Then there exist neighborhoods \(V\subset\R^2\) of \(0\) and \(W\subset U\)
+of \(p\), a \(C^1\)-diffeomorphism \(\Phi:V\to W\) with \(\Phi(0)=p\),
+and \(\varepsilon_1,\varepsilon_2\in\{-1,1\}\) such that
+\[
+f(\Phi(x_1,x_2))-f(p)
+=
+\varepsilon_1x_1^2+\varepsilon_2x_2^2
+\qquad
+\text{for all }(x_1,x_2)\in V.
+\]
+The number of negative signs among \(\varepsilon_1,\varepsilon_2\) equals
+the number of negative eigenvalues of \(D^2f(p)\).
+\end{lemma}
+
+The sign of \(\det D^2f(p)\) determines the two cases in the next lemma.
+
+\begin{lemma}[Nondegenerate critical points]
+\label{lem:nondegenerate-critical-typeOY}
+Let \(f:\Omega\to\R\), and let \(p\in\mathring\Omega\).
+Assume that \(f\) is \(C^2\) in a neighborhood of \(p\) and satisfies
+\[
+\nabla f(p)=0,
+\qquad
+\det D^2f(p)\ne0.
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item if \(\det D^2f(p)>0\), then \(f\) has a Type~O configuration;
+\item if \(\det D^2f(p)<0\), then \(f\) has a Type~Y configuration.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:morse}, there exist neighborhoods
+\(0\in V\subset\R^2\) and \(p\in U\Subset\mathring\Omega\),
+and a \(C^1\)-diffeomorphism
+\[
+\Phi:V\longrightarrow U,
+\qquad
+\Phi(0)=p,
+\]
+such that
+\[
+f(\Phi(x_1,x_2))-f(p)
+=
+\varepsilon_1x_1^2+\varepsilon_2x_2^2,
+\qquad
+\varepsilon_1,\varepsilon_2\in\{-1,1\}.
+\]
+Choose \(r>0\) such that \(\overline{B_r(0)}\subset V\).
+
+If \(\det D^2f(p)>0\), the sign-count conclusion of
+Lemma~\ref{lem:morse} gives
+\(\varepsilon_1=\varepsilon_2=:\varepsilon\).  The map
+\[
+\gamma:\mathbb S^1\longrightarrow\mathring\Omega,
+\qquad
+\gamma(\theta):=\Phi(r\theta),
+\]
+is continuous and injective and satisfies
+\[
+f(\gamma(\theta))
+=
+f(p)+\varepsilon r^2
+\qquad
+(\theta\in\mathbb S^1).
+\]
+Thus \(f\) has a Type~O configuration.
+
+If \(\det D^2f(p)<0\), the sign-count conclusion of
+Lemma~\ref{lem:morse} gives one positive and one negative sign.  After
+interchanging the coordinates if necessary, we may assume that $\varepsilon_1=1$ and $\varepsilon_2=-1$. We have
+\[
+f(\Phi(x_1,x_2))-f(p)=x_1^2-x_2^2.
+\]
+Set
+\[
+e_1:=\frac{1}{\sqrt2}(1,1),
+\qquad
+e_2:=\frac{1}{\sqrt2}(-1,-1),
+\qquad
+e_3:=\frac{1}{\sqrt2}(1,-1),
+\]
+and define
+\[
+\gamma_\ell:[0,1]\longrightarrow\mathring\Omega,
+\qquad
+\gamma_\ell(t):=\Phi(rte_\ell),
+\qquad
+\ell=1,2,3.
+\]
+Each \(\gamma_\ell\) is continuous and injective and satisfies
+\[
+\gamma_\ell(0)=p,
+\qquad
+f(\gamma_\ell(t))=f(p),
+\qquad \ell=1,2,3.
+\]
+\[
+\gamma_\ell([0,1])\cap\gamma_m([0,1])
+=
+\{p\}
+\qquad
+(\ell,m\in\{1,2,3\},\ \ell\ne m).
+\]
+Hence \(f\) has a Type~Y configuration.
+\end{proof}
+
+In particular, a nondegenerate saddle point produces a Type~Y
+configuration.  The numerical level sets presented by G\'omez-Serrano and
+Orriols for their counterexample to the hearability of
+\(\{1,2,4\}\) in \cite{gomez2021any} are consistent with a saddle point of
+\(\lambda_4/\lambda_1\).
+Their proof instead uses a topological argument based on \(C^0\) estimates
+and does not establish the existence of such a saddle point.
+
+
+\section[Exact Interior Collisions at the 30-60-90 Triangle]{Exact Interior Collisions at the \(30^\circ\!-\!60^\circ\!-\!90^\circ\) Triangle}
+\label{sec:half-eq}
+
+In this section, we recall the explicit eigenpairs for the \(30^\circ\!-\!60^\circ\!-\!90^\circ\) hemi-equilateral triangle and derive a multiplicity formula, leading to the proof of Theorem~\ref{thm:diabolical points for half equilateral triangle}.
+
+
+\subsection*{Setting}
+
+Throughout this section, we fix
+\[
+p_0:=\left(\frac34,\frac{\sqrt3}{4}\right)\in\mathring{\Omega},
+\]
+and let \(\Tri^{p_0}\) denote the triangle with vertices
+\((0,0)\), \((1,0)\), and \(p_0\).  This is a \(30^\circ\)--\(60^\circ\)--\(90^\circ\)
+right triangle (\emph{hemi-equilateral triangle}) of area \(\sqrt3/8\).
+
+It is worth noting that $\Tri^{p_0}$, although scalene, admits explicit expressions for both its Dirichlet eigenvalues and eigenfunctions as follows. We refer the interested reader to \cite[sections 7, 8.1, 8.2, and 11.1]{mccartin2003eigenstructure}.
+\begin{lemma}[Explicit Dirichlet eigenpairs for the hemi-equilateral triangle]\label{lem:explicit eigenpairs for half equilateral triangle}
+    The Dirichlet spectrum of $\Tri^{p_0}$ is given by
+\begin{equation}\label{eq:app-explicit-eigs}
+\lambda_{m,n}
+=
+\frac{16\pi^2}{9}\,(m^2+mn+n^2),
+\qquad
+(m,n\in\N,\ m>n \liu{\ge 1}),
+\end{equation}
+with eigenfunctions
+\begin{align*}
+u_{m,n}(x,y)
+&=
+\sin\!\left(\frac{2\pi}{3}(m-n)x\right)
+\sin\!\left(\frac{2\pi}{\sqrt3}(m+n)y\right)
+\nonumber\\
+&\quad
++
+\sin\!\left(\frac{2\pi}{3}(2m+n)x\right)
+\sin\!\left(\frac{2\pi}{\sqrt3}n\,y\right)
+\nonumber\\
+&\quad
+-
+\sin\!\left(\frac{2\pi}{3}(m+2n)x\right)
+\sin\!\left(\frac{2\pi}{\sqrt3}m\,y\right).
+\end{align*}    
+Furthermore, the family of eigenfunctions $\{u_{m,n}\}_{m>n}$ defined above forms a complete orthogonal system in $L^2(\Tri^{p_0})$.
+\end{lemma}
+\begin{proof}
+Let \(T\) be the equilateral triangle with vertices
+\((0,0)\), \((1,0)\), and \((1/2,\sqrt3/2)\). Odd extension
+across the line through \((0,0)\) and \(p_0\) identifies the
+Dirichlet eigenfunctions on \(\Tri^{p_0}\) with the corresponding reflection-odd
+eigenfunctions on \(T\). 
+The explicit antisymmetric modes in McCartin’s complete orthogonal eigenbasis (see \cite[Section 7]{mccartin2003eigenstructure}), expressed in the present coordinates, restrict to the functions \(u_{m,n}\) with \(m>n\ge1\). Consequently, these restrictions form a complete orthogonal system in \(L^2(\triangle^{p_0})\), and their eigenvalues are given by \eqref{eq:app-explicit-eigs}.
+\end{proof}
+
+
+Introduce the quadratic form
+\begin{equation*}
+Q(m,n):=m^2+mn+n^2.
+\end{equation*}
+Since \eqref{eq:app-explicit-eigs} depends on \((m,n)\) only through
+\(Q(m,n)\), two eigenvalues are equal precisely when the corresponding
+values of $Q$ are equal.
+Hence, degeneracy occurs exactly when \(Q\) takes the same value for two
+distinct pairs.
+
+
+The following formula gives the number of representations by $Q$ in the
+positive sector.
+For $N\in\N$, set
+\[
+r_Q(N):=
+\#\{(m,n)\in\N^2:\ m>n\ge1,\ Q(m,n)=N\}.
+\]
+
+
+\begin{proposition}[Representation formula for $r_Q(N)$]
+\label{prop:rQ-factorization}
+Let $a\in\N\cup\{0\}$, let $b_1,\ldots,b_s,c_1,\ldots,c_t$ be
+positive integers, and let all primes in the two lists
+$p_1,\ldots,p_s$ and $q_1,\ldots,q_t$ be pairwise distinct.  Assume that
+$p_\nu\equiv1\pmod3$ and $q_\mu\equiv2\pmod3$, and set
+\[
+N=3^a\prod_{\nu=1}^s p_\nu^{b_\nu}\prod_{\mu=1}^t q_\mu^{c_\mu},
+\]
+Then
+\begin{equation}\label{eq:rQ-factorization}
+r_Q(N)=
+\begin{cases}
+\displaystyle
+\left\lfloor \frac12\prod_{\nu=1}^s(b_\nu+1)\right\rfloor,
+& \text{if all }c_\mu\text{ are even},\\[2ex]
+0,
+& \text{otherwise}.
+\end{cases}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+\chi_3(d):=
+\begin{cases}
+1, & d\equiv1\pmod3,\\
+-1, & d\equiv2\pmod3,\\
+0, & 3\mid d.
+\end{cases}
+\]
+The classical representation formula for the Eisenstein norm form
+\cite[Eq.~(3)]{Hirschhorn2001} gives
+\[
+\mathcal R_Q(N):=\#\{(x,y)\in\mathbb Z^2:\ x^2+xy+y^2=N\}
+=6\sum_{d\mid N}\chi_3(d).
+\]
+The automorphism group of $Q$ has order $12$, and the only representations
+in the closed sector $m\ge n\ge0$ with smaller orbit size lie on the
+boundary rays $(a,0)$ and $(a,a)$.  Define
+\[
+ \mathds 1_{\{N=\square\}}:=
+ \begin{cases}1,&\text{if }N=a^2\text{ for some }a\in\N,\\0,&\text{otherwise},\end{cases}
+ \qquad
+ \mathds 1_{\{N=3\square\}}:=
+ \begin{cases}1,&\text{if }N=3a^2\text{ for some }a\in\N,\\0,&\text{otherwise}.
+ \end{cases}
+\]
+Then
+\[
+\mathcal R_Q(N)=12r_Q(N)+6\mathds 1_{\{N=\square\}}+6\mathds 1_{\{N=3\square\}},
+\]
+and therefore
+\begin{equation}\label{eq:rQ-via-character}
+r_Q(N)=\frac12\left(
+\sum_{d\mid N}\chi_3(d)
+-\mathds 1_{\{N=\square\}}
+-\mathds 1_{\{N=3\square\}}
+\right).
+\end{equation}
+
+From the factorization of $N$, multiplicativity gives
+\[
+\sum_{d\mid N}\chi_3(d)=
+\begin{cases}
+\displaystyle\prod_{\nu=1}^s(b_\nu+1),
+& \text{if all }c_\mu\text{ are even},\\[1ex]
+0,
+& \text{otherwise}.
+\end{cases}
+\]
+If some $c_\mu$ is odd, then $N$ is neither a square nor three times a square, and \eqref{eq:rQ-via-character} gives $r_Q(N)=0$.
+
+Assume now that all $c_\mu$ are even.  If all $b_\nu$ are even, then exactly one of $\mathds 1_{\{N=\square\}}$ and $\mathds 1_{\{N=3\square\}}$ equals $1$, depending on the parity of $a$, and the product $\prod_{\nu=1}^s(b_\nu+1)$ is odd.  Thus
+\[
+r_Q(N)=\frac12\left(\prod_{\nu=1}^s(b_\nu+1)-1\right)
+=
+\left\lfloor \frac12\prod_{\nu=1}^s(b_\nu+1)\right\rfloor.
+\]
+If at least one $b_\nu$ is odd, then $N$ is neither a square nor three times a square, and the product is even.  Hence
+\[
+r_Q(N)=\frac12\prod_{\nu=1}^s(b_\nu+1)
+=
+\left\lfloor \frac12\prod_{\nu=1}^s(b_\nu+1)\right\rfloor.
+\]
+Thus \eqref{eq:rQ-factorization} holds.
+\end{proof}
+
+\medskip
+
+
+We can now prove Theorem~\ref{thm:diabolical points for half equilateral triangle}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:diabolical points for half equilateral triangle}]
+By Lemma~\ref{lem:explicit eigenpairs for half equilateral triangle} and the definition of \(r_Q\), the value
+$(16\pi^2/9)N$ occurs in the spectrum of $\Tri^{p_0}$ exactly $r_Q(N)$
+times, starting at the index $\nu(N)$.  Thus, any two indices in this block
+give an interior eigenvalue collision at $p_0\in\mathring\Omega$.  The claim
+follows from Corollary~\ref{cor:interior-collision}.
+\end{proof}
+
+\medskip
+
+
+\section{A Computer-Assisted Proof for
+\textcolor{black}{Theorem~\ref{thm:14 O or Y}}}
+\label{sec:computer-lambda41}
+
+\textcolor{black}{
+In this section, we give a computer-assisted proof of
+Theorem~\ref{thm:14 O or Y}.  The proof consists of the following two parts.
+}
+
+\medskip
+\noindent\textbf{Part 1.}
+\textcolor{black}{
+We prove Corollary~\ref{cor:boundary-regular-path-separator}, which gives
+sufficient conditions for an analytic function \(f\) to have either a
+Type~O or a Type~Y configuration.  These conditions are expressed as
+strict inequalities involving the values and first-order derivatives of \(f\),
+and can therefore be checked by verified computation.
+}
+
+\medskip
+\noindent\textbf{Part 2.}
+\textcolor{black}{
+We apply the criterion to
+\(f_{41}:=\lambda_4/\lambda_1\).
+To obtain sufficiently sharp bounds for the first-order derivative of $f_{41}$,
+we estimate \(D\log f_{41}\) using the residual enclosure in
+Lemma~\ref{lem:residual-value-derivative}.  The reason for 
+estimating \(D\log f_{41}\) rather than \(Df_{41}\) is explained in
+Remark~\ref{rem:whylog}.
+}
+
+
+\subsection{\textbf{Part 1:} Sufficient criteria for Type O or Type Y}
+\label{sec:sublevel-criteria}
+
+
+Let \(N\) be the interior of a simple polygon satisfying
+\(\overline N\subset\mathring\Omega\).  Let \(\mathcal V(N)\) and
+\(\mathcal E(N)\) be the sets of vertices and open edges of \(N\),
+respectively.  For each
+\(E\in\mathcal E(N)\), fix a nonzero tangent vector \(\tau_E\).
+For \(f:\Omega\to\R\) and \(t\in\R\), set
+\[
+ X_t:=\{x\in\overline N:f(x)<t\},
+ \qquad
+ Y_t:=\{x\in\overline N:f(x)\le t\}.
+\]
+If \(f\) is differentiable at every \(x\in E\), set
+\[
+ D_{\tau_E}f(x):=\nabla f(x)\cdot\tau_E
+ \qquad(x\in E).
+\]
+For a topological space \(A\), let \(\pi_0(A)\) denote the set of its
+path components.
+For \(x_-,x_+\in\overline N\), set
+\[
+ \Gamma(x_-,x_+):=
+ \{\gamma\in C([0,1],\overline N):
+   \gamma(0)=x_-,\ \gamma(1)=x_+\}.
+\]
+
+
+As shown in the following, the simultaneous triangulation theorem for semianalytic sets \cite[Theorem 1]{lojasiewicz1964triangulation} gives the
+ finiteness required.
+
+\begin{lemma}[Planar analytic level sets]
+\label{lem:finite-analytic-level-graph}
+Let \(f\) be real analytic in an open neighborhood of \(\overline N\),
+and let \(c\in\R\).  If \(f|_N\not\equiv c\), then
+\[
+L_c:=f^{-1}(c)\cap\overline N
+\]
+is homeomorphic to a finite graph, with isolated vertices allowed.  Moreover, \(X_c\)
+and \(Y_c\) have finitely many connected components, all of which are
+path connected.
+\end{lemma}
+
+\begin{proof}
+Apply the simultaneous triangulation theorem \cite[Theorem~1, pp.~463--464]{lojasiewicz1964triangulation}  to the finite family
+\begin{equation*}
+ \overline{N}, L_c, X_c, Y_c.   
+\end{equation*}
+Since $\overline{N}$ is compact, only finitely many simplices meet $\overline{N}$. Moreover, $L_c$ cannot contain a two-dimensional simplex: otherwise $f-c$ would vanish on a nonempty open set and hence, by analyticity and connectedness, identically on $N$. Thus $L_c$ is represented by a finite subcomplex of dimension at most one, in other words, a finite graph, with zero-dimensional components allowed. The same finite triangulation shows that $X_c$ and $Y_c$ have finitely many connected components and that every such component is path connected.
+\end{proof}
+
+
+For \(a<b\), let
+\[
+ C_a^-,C_a^+\in\pi_0(X_a),
+ \qquad
+ C_b\in\pi_0(X_b),
+ \qquad
+ C_a^-\ne C_a^+,
+ \qquad
+ C_a^-\cup C_a^+\subset C_b,
+\]
+and choose \(E\in\mathcal E(N)\) and
+\(v\in\mathcal V(N)\cap\overline E\).
+Figure~\ref{fig:sublevel-component-merger} illustrates this
+configuration and the vector \(\tau_E\).
+
+\begin{figure}[H]
+  \centering
+  \input{sublevel_component_merger}
+  \caption{Sublevel components and boundary data on the polygon \(N\).}
+  \label{fig:sublevel-component-merger}
+\end{figure}
+
+We will need the following form of Sard's theorem \cite[Theorem~6.10, p.~129]{lee2013smooth}.
+
+\begin{lemma}[Sard's theorem]\label{lem:sard}
+Let \(U\subset\R^2\) be open and \(f\in C^\infty(U)\), and let
+\(|\cdot|\) denote Lebesgue measure.  Then
+\[
+ \bigl|\{f(x):x\in U,\ \nabla f(x)=0\}\bigr|=0,
+\]
+and every nonempty open interval contains a value \(c\) such that
+\[
+ \nabla f(x)\ne0
+ \qquad(x\in U,\ f(x)=c).
+\]
+\end{lemma}
+
+{
+
+The following lemma is a variant of the implicit function theorem, formulated for use in the proof of Lemma \ref{lem:closed-sublevel-merger}; see \cite[\S8.5.2, Proposition~1]{Zorich2004}.
+\begin{lemma}\label{implicit function theorem}
+  Let $p_0=(x_0,y_0)\in\mathbb{R}^2$, and let $f$ be a real-valued function of class $C^1$ in an open
+  neighbourhood $\mathcal{N}$ of $p_0$. Set $c:=f(p_0)$ and suppose that $\partial_y f(p_0)\neq0$. Then there
+  exist $a,b>0$ and a function
+  \[
+    \varphi\colon I:=(x_0-a,x_0+a)\to J:=(y_0-b,y_0+b), \qquad \varphi(x_0)=y_0,
+  \]
+  such that $R:=I\times J\subset \mathcal{N}$ and the following hold.
+  \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+    \item $\{p\in R: f(p)=c\}=\{(x,\varphi(x)): x\in I\}$.
+    \item $\varphi$ is of class $C^1$ on $I$. More generally, if $f$ is of class $C^k$ on $\mathcal{N}$ for some
+      $k\in\{1,2,\dots\}\cup\{\infty,\omega\}$, where $C^\omega$ denotes the class of real analytic
+      functions, then $\varphi$ is of class $C^k$ on $I$.
+    \item $R\setminus\operatorname{graph}\varphi$ is the disjoint union of the two sets
+      \[
+        R^\pm:=\{(x,y)\in R:\ \pm\bigl(y-\varphi(x)\bigr)>0\},
+      \]
+      each of which is nonempty, open and connected; in fact $R^\pm$ is homeomorphic to $I\times(0,1)$.
+    \item $\operatorname{sgn}\bigl(f-c\bigr)=\pm\operatorname{sgn}\partial_y f(p_0)$ on $R^\pm$.
+      In particular, $f-c$ has opposite signs on the two sides of the graph of $\varphi$.
+  \end{enumerate}
+  Moreover, $\partial_y f$ does not vanish on $R$, and (i)--(iv) remain true if $a$ is replaced by
+  any $a'\in(0,a)$ (with $b$ unchanged and $\varphi$ restricted to $(x_0-a',x_0+a')$).
+\end{lemma}
+ 
+\begin{proof}
+  Let $\sigma:=\operatorname{sgn}\partial_y f(p_0)$, and let $\mathcal{N}'\subset \mathcal{N}$ be an open neighbourhood of
+  $p_0$ on which $\sigma\,\partial_y f>0$. By \cite[\S8.5.2, Proposition~1]{Zorich2004} with $p=1$,
+  applied to $f-c$ on $\mathcal{N}'$, there are $a,b>0$ with $R=I\times J\subset \mathcal{N}'$ and a function
+  $\varphi\in C^1(I;J)$ such that (i) holds. Since $p_0\in R$ and $f(p_0)=c$, we have
+  $\varphi(x_0)=y_0$.
+ 
+  For (ii), let $f\in C^k(\mathcal{N})$, fix $x_1\in I$ and put $y_1:=\varphi(x_1)$. Then $(x_1,y_1)\in \mathcal{N}$,
+  $f(x_1,y_1)=c$ and $\partial_y f(x_1,y_1)\neq0$. By \cite[\S8.5.2, Proposition~1]{Zorich2004} with
+  $p=k$ if $k\in\mathbb{N}$, or by \cite[Theorem~6.1.2]{KrantzParks2013} applied to the Taylor series of
+  $f-c$ at $(x_1,y_1)$ if $k=\omega$, there is a function $\psi$ of class $C^k$ on an open interval
+  containing $x_1$ such that $\psi(x_1)=y_1$ and $f(x,\psi(x))=c$. By continuity, $(x,\psi(x))\in R$
+  for $x$ near $x_1$, so $\psi=\varphi$ there by (i). Hence $\varphi$ is of class $C^k$ near every point
+  of $I$; the case $k=\infty$ follows from the case $k\in\mathbb{N}$.
+ 
+  For (iii), $R^\pm$ are open since $\varphi$ is continuous, and
+  $(x,t)\mapsto\bigl(x,\varphi(x)+t(y_0\pm b-\varphi(x))\bigr)$ is a homeomorphism of $I\times(0,1)$
+  onto $R^\pm$. For (iv), fix $x\in I$: since $\sigma\partial_y f>0$ on $R$, the function
+  $y\mapsto\sigma(f(x,y)-c)$ is strictly increasing on $J$ and vanishes at $\varphi(x)$, so
+  $\operatorname{sgn}(f-c)=\sigma\operatorname{sgn}(y-\varphi(x))$ on $R$. Finally, $R\subset \mathcal{N}'$ gives
+  $\partial_y f\neq0$ on $R$, and (i)--(iv) persist when $a$ is decreased, since $\varphi$ still maps
+  into $J$.
+\end{proof}
+ 
+
+}
+\begin{remark}[The idea behind the criterion]
+Our criterion detects a change in connectivity as the sublevel sets grow. Choose \(a<b\) and two points \(x_-,x_+\) that lie in different path components of \(X_a\), but in the same path component of \(X_b\). In Theorem~\ref{thm:boundary-regular-typeOY}, we establish the existence of a threshold \(c\in[a,b)\) at which these points still lie in different path components of \(X_c\), yet belong to the same path component of \(Y_c\). In other words, they can be joined by a path along which \(f\le c\), but not by one along which \(f<c\). Thus, admitting points of the level set \(f^{-1}(c)\) creates a connection between previously separate sublevel components (see Figure~\ref{fig:sublevel-merger-intuition}).
+Lemma~\ref{lem:closed-sublevel-merger} below shows that such a merger forces a Type~O or a Type~Y configuration inside \(N\), unless \(f^{-1}(c)\) contains a vertex of \(N\) or meets an open edge at a point where the tangential derivative vanishes. Conditions ~\eqref{eq:boundary-regular-vertices}--\eqref{eq:boundary-regular-edges} exclude these boundary events throughout the interval \([a,b]\), so the precise value of \(c\) need not be determined.
+Finally, Corollary~\ref{cor:boundary-regular-path-separator} provides a concrete way to verify the initial connectivity assumptions. A separator on which \(f>a\) keeps \(x_-\) and \(x_+\) in different components of \(X_a\), while a connecting path on which \(f<b\) places them in the same component of \(X_b\). Together with the boundary conditions, these requirements reduce the detection of a Type~O or Type~Y configuration to inequalities suitable for validated numerical verification.
+\end{remark}
+
+{\color{black}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.65\linewidth]
+    {sublevel_merger_3d_side_layout_v4.pdf}
+  \caption{
+  Sublevel-set merger as the level \(t\) increases.
+  At \(t=a\), the points \(x_-\) and \(x_+\) belong to distinct
+  path components of \(X_a\), whereas at \(t=b\) they belong to the
+  same path component of \(X_b\).
+  The value \(c\) is the first level at which the two components can
+  be connected.
+  \label{fig:sublevel-merger-intuition}
+  }
+\end{figure}
+}
+}
+
+
+\cava{
+The following lemma shows that a merger of connected components of the sublevel sets of $f$ in $\overline N$ at a given level $c$ forces the existence of a Type~O or Type~Y configuration inside $N$, unless $f^{-1}(c)$ contains a vertex of $N$ or a point on an edge of $N$ at which the tangential derivative of $f$ vanishes.
+}
+
+\begin{lemma}
+\label{lem:closed-sublevel-merger}
+Let \(f:\Omega\to\R\) be real analytic in an open neighborhood of
+\(\overline N\), and let \(c\in\R\).  Suppose that
+\[
+ C_c^-,C_c^+\in\pi_0(X_c),
+ \qquad
+ D_c\in\pi_0(Y_c),
+ \qquad
+ C_c^-\ne C_c^+,
+ \qquad
+ C_c^-\cup C_c^+\subset D_c.
+\]
+Then at least one of the following holds:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \(f\) has a Type~O or a Type~Y configuration \cava{inside $N$};
+\item there exists \(q\in\partial N\cap f^{-1}(c)\) such that
+\[
+ \begin{aligned}
+  &\text{either } q\in\mathcal V(N)\\
+  &\text{or}\quad\text{there exists } E\in\mathcal E(N)\text{ such that }
+    \quad q\in E \quad\text{and}\quad D_{\tau_E}f(q)=0.
+ \end{aligned}
+\]
+\end{enumerate}
+\end{lemma}
+
+\textcolor{black}{Figure~\ref{fig:closed-sublevel-merger} illustrates these alternatives
+by explicit examples.}
+
+\begin{figure}[H]
+  \centering
+  \captionsetup[subfigure]{skip=2pt}
+
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[
+      scale=0.82,
+      trim=20pt 20pt 15pt 12pt,
+      clip
+    ]{figure_a.pdf}
+    \caption{Type O configuration.}
+    \label{fig:closed-sublevel-merger-a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[
+      scale=0.82,
+      trim=15pt 22pt 25pt 12pt,
+      clip
+    ]{figure_b.pdf}
+    \caption{Type Y configuration.}
+    \label{fig:closed-sublevel-merger-b}
+  \end{subfigure}
+
+  \vspace{0.5em}
+
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[
+      scale=0.82,
+      trim=15pt 30pt 8pt 12pt,
+      clip
+    ]{figure_c.pdf}
+    \caption{$q\in\mathcal V(N)$.}
+    \label{fig:closed-sublevel-merger-c}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[
+      scale=0.82,
+      trim=8pt 34pt 25pt 12pt,
+      clip
+    ]{figure_d.pdf}
+\caption{$q\in E,\quad D_{\tau_E}f(q)=0$.}
+    \label{fig:closed-sublevel-merger-d}
+  \end{subfigure}
+
+  \caption{\textcolor{black}{Examples of the alternatives in
+  Lemma~\ref{lem:closed-sublevel-merger}
+  under $C_c^-\ne C_c^+$ and
+  $C_c^-\cup C_c^+\subset D_c$, with $c=0$.
+  Panels (a) and (b) depict Type~O and Type~Y configurations in $L_c$;
+  panels (c) and (d) depict the two cases in~\textup{(ii)}.}}
+  \label{fig:closed-sublevel-merger}
+\end{figure}
+\begin{proof}
+\cava{Set
+\[
+ L:=f^{-1}(c)\cap\overline N.
+\]
+If \(f|_N\equiv c\), then both Type~O and Type~Y configurations
+occur inside \(N\). We may therefore assume that
+\(f|_N\not\equiv c\).
+By Lemma~\ref{lem:finite-analytic-level-graph}, \(L\) is
+homeomorphic to a finite graph, possibly with isolated vertices.
+We distinguish two cases according to whether \(L\) has isolated
+vertices.}
+
+\cava{\noindent \textbf{Step 1. When $L$ has an isolated vertex.\\}}
+\cava{\noindent Suppose that \(L\) has an isolated vertex \(q\).
+There are three cases:
+\begin{equation*}
+   a)\quad q\in N,\qquad b) \quad q\in \mathcal{V}(N),\qquad c) \quad q\in E \text{ for some } E\in \mathcal{E}(N).
+\end{equation*}
+}
+\cava{In case $a)$}, choose a disk
+\(B\Subset N\) \cava{centered at $q$} such that
+\[
+ \overline B\cap L=\{q\}.
+\]
+Since \(\overline B\setminus\{q\}\) is connected,
+\(f-c\) has a fixed sign on it.  Let
+\[
+ \delta:=\min_{\partial B}|f-c|>0.
+\]
+By Lemma~\ref{lem:sard}, choose a regular value \(d\) such that
+\[
+ 0<|d-c|<\delta,
+ \qquad
+ (d-c)(f(x)-c)>0
+ \quad \text{for all }x\in \overline B\setminus\{q\}.
+\]
+Consequently,
+\[
+ \varnothing\ne f^{-1}(d)\cap \overline B
+ \subset B,
+ \qquad
+ \nabla f\ne0\quad\text{on }f^{-1}(d)\cap \overline B.
+\]
+Thus \(f^{-1}(d)\cap \overline B\) is a nonempty (possibly disconnected) compact one-dimensional
+manifold without boundary. In particular, it has a connected component homeomorphic to a circle (see \cite{gale1987classification}). \cava{Such a component gives a Type~O configuration in $B\Subset N$.}
+
+\cava{In case $b)$, the first alternative in \textup{(ii)} holds. In case $c)$, let \(E\) be the edge whose relative interior contains \(q\). If \(D_{\tau_E}f(q)=0\), the second alternative in $(ii)$ holds. Otherwise, \cava{Lemma~\ref{implicit function theorem}} shows that \(f^{-1}(c)\) is locally a smooth curve through \(q\), transverse to \(E\). This curve contains points of \(N\) arbitrarily close to \(q\), contradicting the assumption that \(q\) is isolated in \(L\). 
+} 
+
+\cava{\noindent \textbf{Step 2. When $L$ has no isolated vertices.\\}}
+\cava{
+We now consider the case where \(L\) has no isolated vertices.
+We may assume that alternative $(ii)$ does not hold.
+Thus every point \(q\in L\cap\partial N\) lies in the relative
+interior of an edge \(E\) and satisfies \(D_{\tau_E}f(q)\ne0\).
+By \cava{Lemma~\ref{implicit function theorem}}, \(L\) is locally a single arc
+with endpoint \(q\), meeting \(E\) transversely.}
+
+\cava{At every point \(q\in L\cap N\), {the local level set is a
+\(2m\)-star (that is, it is locally homeomorphic to the set
+\(\{z\in \mathbb{C}\;:\; z^{2m}\in [0,1]\}\)) for some integer \(m\ge1\)}, by
+\cite[Theorem~3.1]{espin2015analytic} applied to \(f-c\).
+If \(m\ge2\) at some such point, three sufficiently short arms
+meeting there give a Type~Y configuration inside \(N\).
+We may therefore assume that \(m=1\) at every point of \(L\cap N\).}
+
+\cava{It follows that every connected component of \(L\) is either
+a simple closed curve contained in \(N\), or an arc whose
+endpoints lie on \(\partial N\) and whose remaining points
+lie in \(N\).
+A component of the first kind gives a Type~O configuration.
+Thus, it remains to consider the case
+\[
+ L=A_1\sqcup\cdots\sqcup A_r,
+\]
+where the \(A_j\) are pairwise disjoint properly embedded arcs,
+each meeting \(\partial N\) transversely at both endpoints.
+We will show that this remaining case contradicts the hypotheses.
+}
+
+\cava{Reasoning as we did in cases $b)$ and $c)$ of Step~1 above, without loss of generality, we can further assume that 
+all endpoints lie in $\partial N\setminus\mathcal{V}(N)$, no two distinct arcs $A_i$ and $A_j$ share the same endpoint, and each arc meets an edge $E$ transversally at some point where $D_{\tau_E} f$ does not vanish.
+A triangulation compatible with \((\overline N,\partial N,L)\)
+provides pairwise disjoint relative regular neighborhoods
+\(U_1,\ldots,U_r\) of the arcs \(A_1,\ldots,A_r\), respectively,
+relatively open in \(\overline N\), satisfying
+\[
+ U_j\cap L=A_j,
+ \qquad
+ U_j\setminus A_j=U_j^-\sqcup U_j^+,
+ \qquad
+ U_j^\pm\text{ are connected},
+\]
+for every \(j=1,\ldots,r\).
+} 
+
+Let $q\in \partial N\setminus \mathcal{V}(N)$ be an endpoint of $A_j$. As $D_{\tau_E}f(q)\ne 0$, \cava{Lemma~\ref{implicit function theorem}} shows that $f-c$ has opposite signs on the two local sides of $A_j$ near $q$. Since each $U_j^\pm$ is connected and disjoint from $L$, $f-c$ has a constant sign on $U_j^\pm$. After exchanging their labels if necessary,
+\begin{equation*}
+f-c<0 \text{ on } U_j^-,\quad 
+f-c>0 \text{ on } U_j^+.
+\end{equation*}
+
+
+For \(C\in\pi_0(X_c)\), define
+\[
+ Z_C:=
+ C\cup
+ \bigcup_{
+\substack{ j=1,\dots,r\\ U_j^-\subset C}}A_j.
+\]
+Each \(U_j^-\) lies in a unique component \(C_j\) of \(X_c\).
+Every point of \(A_j\) belongs to the closure of \(C_j\), and no other component of \(X_c\) accumulates at any point of \(A_j\), since \(U_j\cap X_c=U_j^-\).
+As components are closed in \(X_c\),
+\[
+ Z_C=C\cup\bigcup_{
+ \substack{
+ j=1,\dots,r\\
+ C_j=C}}
+ A_j=\overline C^{\,Y_c},
+ \qquad
+ Y_c=\bigsqcup_{
+ C\in\pi_0(X_c)}Z_C.
+\]
+Since \(\pi_0(X_c)\) is finite, each \(Z_C\) is both closed and open in
+\(Y_c\).  Hence \(C_c^-\) and \(C_c^+\) are contained in distinct
+components of \(Y_c\), contrary to
+\(C_c^-\cup C_c^+\subset D_c\).
+\end{proof}
+
+\cava{
+Lemma~\ref{lem:closed-sublevel-merger} is our main tool for establishing
+the existence of Type~O or Type~Y configurations in a given region.
+In practice, however, the precise level at which a merger occurs may
+be difficult to identify. The following theorem avoids this difficulty:
+under suitable assumptions on the boundary behavior of $f$, it suffices
+to find two levels $a<b$ such that two distinct components of $X_a$
+are contained in a single component of $X_b$.}
+
+\begin{theorem}
+\label{thm:boundary-regular-typeOY}
+Let \(f:\Omega\to\R\) be real analytic in an open neighborhood of
+\(\overline N\), and let \(a<b\).  Assume that
+\begin{equation}
+\label{eq:boundary-regular-vertices}    
+f(v)\notin[a,b]\quad \text{for all }v\in\mathcal V(N),
+\end{equation}
+and for any $E\in\mathcal E(N)$ such that $E \cap f^{-1}([a,b])\not=\emptyset$,
+\begin{equation}
+ \label{eq:boundary-regular-edges}
+D_{\tau_E}f(x)\ne0\quad  \text{for all }x\in E\cap f^{-1}([a,b]).
+\end{equation}
+If two distinct components of \(X_a\) are contained in one component of
+\(X_b\), then \(f\) has a Type~O or a Type~Y configuration \cava{inside $N$}.
+\end{theorem}
+
+{Figure~\ref{fig:theorem-boundary-merger}
+illustrates Theorem~\ref{thm:boundary-regular-typeOY} for Type~O (row~1)
+and Type~Y (row~2). Condition~\eqref{eq:boundary-regular-vertices} fails
+in row~3 and condition~\eqref{eq:boundary-regular-edges} in row~4.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics{ver12a-figure7.pdf}
+  \caption{{For $a=-1/4$ and $b=1/4$, the points $x_-$ and $x_+$
+(both marked \textcolor{black}{$\bullet$}) lie in distinct components of $X_a$
+and are joined in $X_b$ by the dashed path (\textcolor{black}{\mbox{-\,-\,-}}).
+In the last column, the black line (\textcolor{black}{\rule[0.5ex]{1.2em}{0.5pt}})
+denotes $L_0$ and the thick grey line (\textcolor{gray}{\rule[0.4ex]{1.2em}{1.8pt}})
+denotes $\partial N\cap f^{-1}([a,b])$.
+An open circle (\textcolor{black}{$\circ$}) marks a boundary point
+where the indicated condition fails.}}
+  \label{fig:theorem-boundary-merger}
+\end{figure}
+
+\begin{proof}
+Choose \(x_\pm\) in the two components of \(X_a\), and set
+\[
+ c:=\inf_{\gamma\in\Gamma(x_-,x_+)}
+       \max_{s\in[0,1]}f(\gamma(s)).
+\]
+Lemma~\ref{lem:finite-analytic-level-graph} and the assumptions give
+\[
+ \{\gamma\in\Gamma(x_-,x_+):\gamma([0,1])\subset X_a\}=\varnothing,
+ \qquad
+ \{\gamma\in\Gamma(x_-,x_+):\gamma([0,1])\subset X_b\}\ne\varnothing.
+\]
+In particular, there exists a path $\gamma_0$ in the right set above, whence $a\le c\le \max f\circ \gamma_0 <b$.
+Let \(C_c^\pm\in\pi_0(X_c)\) contain \(x_\pm\).
+If \(C_c^-=C_c^+\), a path $\gamma_1$ satisfying $\gamma_1([0,1])\subset X_c$ joining \(x_-\) to \(x_+\) has
+\(\max f\circ \gamma_1<c\), contrary to the definition of \(c\). Thus
+\[
+ C_c^-\ne C_c^+.
+\]
+On the other hand, for all $n\in \N$, $x_-$ and $x_+$ belong to the same path component of $Y_{c+1/n}$. Indeed, if that were not the case, no path $\gamma$ from $x_-$ to $x_+$ would lie entirely inside $Y_{c+1/n}$. As a result, $\max f\circ \gamma > c+1/n$. Taking the infimum over all paths connecting $x_-$ to $x_+$ gives $\inf_\gamma \max f\circ \gamma \ge c+1/n >c$, contradicting the definition of $c$.
+
+For \(n\in\N\), let \(K_n\in\pi_0(Y_{c+1/n})\) contain \(x_-\) and
+\(x_+\).  By Lemma~\ref{lem:finite-analytic-level-graph}, path components and
+connected components of \(Y_{c+1/n}\) coincide. Since \(Y_{c+1/n}\)
+is closed in the compact set \(\overline N\), each \(K_n\) is compact.
+These components are nested, since \(Y_{c+1/(n+1)}\subset Y_{c+1/n}\)
+and each contains \(x_-\). Thus
+\[
+ K_{n+1}\subset K_n,
+ \qquad
+ K:=\bigcap_{n\ge1}K_n
+ \ \text{is compact and connected},
+ \qquad
+ \{x_-,x_+\}\subset K\subset Y_c.
+\]
+Let \(D_c\) be the connected component of \(Y_c\) containing \(K\); it is path connected by Lemma~\ref{lem:finite-analytic-level-graph}.  Since each \(C_c^\pm\) is a
+connected subset of \(Y_c\) meeting \(K\),
+\[
+ C_c^-\cup C_c^+\subset D_c.
+\]
+Moreover, \(c\in[a,b)\) and
+\eqref{eq:boundary-regular-vertices}--\eqref{eq:boundary-regular-edges}
+imply
+\[
+f(q)\ne c \quad \text{for }q\in \mathcal{V}(N),
+ \qquad
+ D_{\tau_E}f(q)\ne0
+ \quad
+ \text{ for } E\in\mathcal E(N),\
+       q\in E\cap f^{-1}(c).
+\]
+Alternative \textup{(ii)} of
+Lemma~\ref{lem:closed-sublevel-merger} is therefore impossible, and
+alternative \textup{(i)} proves the assertion.
+\end{proof}
+
+
+\cava{
+Finally, the following corollary provides a concrete geometric
+criterion for verifying the sublevel-set connectivity assumptions
+of Theorem~\ref{thm:boundary-regular-typeOY}. Once a suitable
+polygonal separator and connecting path have been chosen, these
+assumptions follow from explicit strict inequalities involving $f$.
+This formulation is particularly well suited to validated numerics
+and will be used later to rigorously certify the existence of
+Type~O or Type~Y configurations for $f=\lambda_4/\lambda_1$.}
+
+\begin{corollary}
+\label{cor:boundary-regular-path-separator}
+Let \(f:\Omega\to\R\) be real analytic in an open neighborhood of
+\(\overline N\), and let \(a<b\).  Let
+\(\sigma:[0,1]\to\overline N\) be continuous, injective, and piecewise
+affine, and let \(x_-,x_+\in N\setminus\sigma([0,1])\).  Suppose that
+\[
+ \sigma((0,1))\subset N,
+ \qquad
+ \sigma(0),\sigma(1)\in\partial N,
+ \qquad
+ \gamma([0,1])\cap\sigma([0,1])\ne\varnothing
+ \quad\text{for every }\gamma\in\Gamma(x_-,x_+).
+\]
+Let \(\rho:[0,1]\to N\) be continuous and piecewise affine and satisfy
+\[
+ \rho(0)=x_-,
+ \qquad
+ \rho(1)=x_+.
+\]
+
+
+Suppose that
+\[
+ \begin{aligned}
+  f(v)&\notin[a,b]
+  && \text{for all }v\in\mathcal V(N),\\
+  D_{\tau_E}f(x)&\ne0
+  &&\text{for all }E\in\mathcal E(N),\ x\in E\cap f^{-1}([a,b]).
+ \end{aligned}
+\]
+If
+\[
+ \max\{f(x_-),f(x_+)\}<a
+ <\inf_{\sigma([0,1])}f,
+ \qquad
+ \sup_{\rho([0,1])}f<b
+\]
+then \(f\) has a Type~O or a Type~Y configuration \cava{inside $N$}.
+\end{corollary}
+
+\begin{proof}
+From the assumptions,
+\[
+ x_-,x_+\in X_a,
+ \qquad
+ \sigma([0,1])\cap X_a=\varnothing,
+ \qquad
+ \rho([0,1])\subset X_b.
+\]
+Consequently,
+\[
+ \{\gamma\in\Gamma(x_-,x_+):
+   \gamma([0,1])\subset X_a\}=\varnothing,
+ \qquad
+ \rho([0,1])\subset X_b.
+\]
+Theorem~\ref{thm:boundary-regular-typeOY} applies.
+\end{proof}
+
+In the setting of
+Corollary~\ref{cor:boundary-regular-path-separator}, let
+\(C_-,C_+\in\pi_0(X_a)\) be the components containing \(x_-\) and
+\(x_+\), respectively.
+
+\begin{figure}[H]
+  \centering
+  \input{path_separator_certificate}
+  \caption{The images \(\rho([0,1])\) and \(\sigma([0,1])\) of the
+  piecewise affine maps in
+  Corollary~\ref{cor:boundary-regular-path-separator}.}
+  \label{fig:path-separator-certificate}
+\end{figure}
+
+For \(E\in\mathcal E(N)\), let \(\mathscr Q_E\) be a finite box cover
+of \(\overline E\).  For \(Q\in\mathscr Q_E\), let \([f]_Q\) and
+\([D_{\tau_E}f]_Q\) be outward-rounded interval enclosures.
+In particular, for any function $g:Q\to\R$, the interval $[g]_Q$ is taken to be closed, with rational endpoints, and containing $\{g(x):x\in Q\}$.
+Condition
+\eqref{eq:boundary-regular-edges} holds if, for every
+\(Q\in\mathscr Q_E\),
+\[
+ \sup[f]_Q<a
+ \quad\text{or}\quad
+ b<\inf[f]_Q
+ \quad\text{or}\quad
+ \sup[D_{\tau_E}f]_Q<0
+ \quad\text{or}\quad
+ 0<\inf[D_{\tau_E}f]_Q.
+\]
+Condition~\eqref{eq:boundary-regular-vertices} follows if, for every
+\(v\in\mathcal V(N)\),
+\[
+ \sup[f]_{\{v\}}<a
+ \quad\text{or}\quad
+ b<\inf[f]_{\{v\}}.
+\]
+
+\begin{remark}
+Alternative~\textup{(ii)} of Lemma~\ref{lem:closed-sublevel-merger}
+cannot be omitted.  For
+\(N=(-2,2)\times(-1,1)\) and \(f(x,y)=-x^2\), the two components of
+\(X_0\) are contained in the single component \(Y_0=\overline N\), whereas
+the level set \(f^{-1}(0)\cap\overline N\) is a segment and contains
+neither a Type~O nor a Type~Y configuration.  Each endpoint \(q\)
+lies in an edge \(E\in\mathcal E(N)\) and satisfies
+\(D_{\tau_E}f(q)=0\).
+\end{remark}
+
+\subsection{\textcolor{black}{Part 2: Certification of the conditions in Corollary~\ref{cor:boundary-regular-path-separator}}}
+
+In this subsection, we will apply Corollary~\ref{cor:boundary-regular-path-separator} to the function
+\[
+ f_{41}:=\frac{\lambda_4}{\lambda_1}
+\]
+in order to prove Theorem~\ref{thm:14 O or Y}.
+
+The sets \(N,P,S\) and the levels \(a<b\) are specified below.  The
+conditions of the corollary are verified by interval finite element
+enclosures of \(f_{41}\) and its tangential derivatives.
+All terminating decimals below are interpreted as exact decimal
+rationals.  Set
+\[
+ p_0:=(0.78536,0.31506),\quad
+ e_+:=(0.98258,-0.18584),\quad
+e_-:=(0.18584,0.98258),
+\]
+and define
+\[
+\begin{aligned}
+ N&:=\{p_0+\kappa e_++\zeta e_-:|\kappa|<0.12,\ |\zeta|<0.09\},\\
+ S&:=\{p_0+\kappa e_+:|\kappa|\le0.12\},\qquad 
+ P:=\{p_0+\zeta e_-:|\zeta|\le0.085\},\\
+ x_\pm&:= p_0\pm 0.085 e_-,\qquad 
+ a:=2.968,\qquad b:=3.000.
+\end{aligned}
+\]
+$N$ is a rotated rectangle with center at $p_0$ . Exact rational arithmetic gives \(\overline N\subset\mathring\Omega\).
+Moreover, the segment \(S\) joins the two opposite edges \(\kappa=\pm0.12\) and
+separates \(x_-\) from \(x_+\) in \(\overline N\).
+On the bottom, right, top, and left open edges of \(N\), respectively,
+fix the counterclockwise tangent vectors
+\[
+ \tau_E=e_+,\qquad e_-,\qquad -e_+,\qquad -e_-.
+\]
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.74\linewidth]
+    {lambda41_certificate_compact.pdf}
+  \caption{Numerical contours of \(f_{41}\) and the sets used in the
+  certificate in the $(\kappa,\zeta)$ coordinates.}
+  \label{fig:lambda41-certificate}
+\end{figure}
+
+Figure~\ref{fig:lambda41-certificate} shows \(N\), \(P\), \(S\), and the
+contours of \(f_{41}\).
+
+Since \(\lambda_1\) is simple, \(f_{41}\) is real analytic on every open set on which
+\(\lambda_4\) is simple (see Lemma~\ref{lem:analyticity near simple eigenvalues} in Appendix~\ref{app:Lipschitz}).
+
+For the values of \(f_{41}\) and its tangential derivatives, let
+\(\xi=(\alpha,\beta)\in\R^2\)
+and set
+\begin{equation}\label{P_xi(p)} P_\xi(p):=\frac1t
+ \begin{pmatrix}
+ 0&-\alpha\\
+ -\alpha&-2\beta
+ \end{pmatrix},
+ \qquad p=(s,t).
+\end{equation}
+
+\begin{lemma}[Hadamard formula]
+\label{lem:shape-derivative-log}
+Let \(p\in\mathring\Omega\), \(\xi\in\R^2\), and suppose that
+\(\lambda_n(p)\) is simple.  Let \(u_n\) be an
+\(L^2(\Tri^p)\)-normalized eigenfunction  corresponding to \(\lambda_n(p)\). Then, we have
+\[
+ D_\xi\log\lambda_n(p):=\nabla \log\lambda_n(p)\cdot \xi
+ =
+ \frac{(P_\xi(p)\nabla u_n,\nabla u_n)_{L^2(\Tri^p)}}
+ {\lambda_n(p)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Hadamard's variational formula
+\cite[Theorem~1, p.~1093]{suzuki-tsuchiya-2024-hadamard-eigenvalues},
+applied to the affine deformation
+\(\Tri^p\to\Tri^{p+\tau \xi}\), gives
+\[
+ D_\xi\lambda_n(p)
+ =
+ (P_\xi(p)\nabla u_n,\nabla u_n)_{L^2(\Tri^p)}.
+\]
+Division by \(\lambda_n(p)\) proves the formula; see also
+\cite[Theorem~3.5]{endo2023shape} and
+\cite[Remark~2 and Lemma~3.1, pp.~1023--1024]{endo2026secondII}.
+\end{proof}
+
+\begin{remark}\label{rem:whylog}
+\textcolor{black}{
+From \(f_{41}>0\), it follows that
+\[
+\operatorname{sgn}(D_\xi f_{41})
+=
+\operatorname{sgn}(D_\xi\log f_{41}).
+\]
+We have
+\begin{equation}\label{eq:log-f41-quotient-identity}
+D_\xi\log f_{41}
+=
+\frac{D_\xi\lambda_4}{\lambda_4}
+-
+\frac{D_\xi\lambda_1}{\lambda_1}.
+\end{equation}
+Using \eqref{eq:residual-log-f41} to enclose the left-hand side of
+\eqref{eq:log-f41-quotient-identity} directly can give a narrower interval
+than evaluating its right-hand side after separately enclosing
+\(\lambda_4\), \(D_\xi\lambda_4\), \(\lambda_1\), and \(D_\xi\lambda_1\).
+}
+\end{remark}
+
+\medskip
+
+\textcolor{black}{For the residual enclosure below, fix \(p=(s,t)\in\mathring\Omega\), \(n\in\N\), and a trial function \(w\in H_0^1(\Tri^p)\) with \(\|w\|_{L^2(\Tri^p)}=1\).}  For \(\sigma>0\), define
+\begin{equation}\label{R_p(w sigma)}
+\mathcal R_p(w,\sigma):=
+\sup_{v\in H_0^1(\Tri^p)\setminus\{0\}}
+\frac{\left|
+(\nabla w,\nabla v)_{L^2(\Tri^p)}
+-\sigma(w,v)_{L^2(\Tri^p)}
+\right|}{\|\nabla v\|_{L^2(\Tri^p)}}
+\end{equation}
+\textcolor{black}{\(\mathcal R_p(w,\sigma)\) is the dual norm of the residual when \(H_0^1(\Tri^p)\) is equipped with the norm \(\|\nabla\cdot\|_{L^2(\Tri^p)}\).} For \(\varepsilon,\gamma>0\), set
+\[
+\Gamma_{n,p}(\sigma):=
+ \inf_{\ell\in\N\setminus\{n\}}
+ \left|1-\frac{\sigma}{\lambda_\ell(p)}\right|,
+\qquad
+\delta:=
+\frac{\varepsilon}
+{\gamma\|\nabla w\|_{L^2(\Tri^p)}}.
+\]
+If \(\delta<1\), also set
+\[
+ d:=
+ \frac{\varepsilon}
+ {\|\nabla w\|_{L^2(\Tri^p)}\sqrt{1-\delta^2}}.
+\]
+
+
+\begin{lemma}[Residual enclosure]\label{lem:residual-value-derivative}
+Suppose that \(\lambda_n(p)\) is simple and
+\[
+\mathcal R_p(w,\sigma)\le\varepsilon,
+\qquad
+\gamma\le\Gamma_{n,p}(\sigma).
+\]
+If \(\delta<1\) and \(d<1\), then
+\begin{equation}\label{eq:residual-eigenvalue-enclosure}
+ \frac{\sigma}{1+d}
+ \le\lambda_n(p)\le
+ \frac{\sigma}{1-d}.
+\end{equation}
+Furthermore, for every \(\xi\in\R^2\),
+\begin{equation}\label{eq:residual-log-derivative}
+\left|
+D_\xi\log\lambda_n(p)
+-
+\frac{(P_\xi(p)\nabla w,\nabla w)_{L^2(\Tri^p)}}
+{\|\nabla w\|_{L^2(\Tri^p)}^2}
+\right|
+\le\frac{2|\xi|}{t}\,\delta.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+{\color{black}
+Choose an \(L^2(\Tri^p)\)-orthonormal basis \((u_\ell)_{\ell\ge1}\) of Dirichlet eigenfunctions, with \(u_\ell\) corresponding to \(\lambda_\ell(p)\). Set \(c_\ell:=(w,u_\ell)_{L^2(\Tri^p)}\). Then
+\[
+ w=\sum_{\ell\ge1}c_\ell u_\ell,
+\]
+where the series converges in \(H_0^1(\Tri^p)\).
+}
+The functions \((u_\ell/\sqrt{\lambda_\ell(p)})_{\ell\ge1}\) form an orthonormal
+basis for the energy inner product \((\nabla\cdot,\nabla\cdot)_{L^2(\Tri^p)}\).
+Applying Parseval's identity to \(w\) and the residual in \eqref{R_p(w sigma)} gives
+\begin{equation}\label{eq:residual-expansion}
+\begin{aligned}
+ \|\nabla w\|_{L^2(\Tri^p)}^2
+ &=\sum_{\ell\ge1}\lambda_\ell(p)|c_\ell|^2,\\
+ \mathcal R_p(w,\sigma)^2
+ &=\sum_{\ell\ge1}\lambda_\ell(p)
+ \left|1-\frac{\sigma}{\lambda_\ell(p)}\right|^2
+ |c_\ell|^2.
+\end{aligned}
+\end{equation}
+By the definition of \(\Gamma_{n,p}(\sigma)\), since \(\Gamma_{n,p}(\sigma)\ge\gamma\),
+\[
+ \left|1-\frac{\sigma}{\lambda_\ell(p)}\right|
+ \ge\Gamma_{n,p}(\sigma)\ge\gamma
+ \qquad(\ell\ne n).
+\]
+Hence \eqref{eq:residual-expansion} implies
+\begin{equation}\label{eq:residual-component-bounds}
+\begin{aligned}
+ \sum_{\ell\ne n}\lambda_\ell(p)|c_\ell|^2
+ &\le
+ \frac{\mathcal R_p(w,\sigma)^2}{\gamma^2}
+ \le
+ \|\nabla w\|_{L^2(\Tri^p)}^2\delta^2,\\
+ \lambda_n(p)|c_n|^2
+ &=
+ \|\nabla w\|_{L^2(\Tri^p)}^2
+ -
+ \sum_{\ell\ne n}\lambda_\ell(p)|c_\ell|^2\\
+ &\ge
+ \|\nabla w\|_{L^2(\Tri^p)}^2(1-\delta^2).
+\end{aligned}
+\end{equation}
+Since \(\delta<1\), we have \(c_n\ne0\).  The \(\ell=n\) term in
+\eqref{eq:residual-expansion} and
+\eqref{eq:residual-component-bounds} yield
+\[
+ \left|1-\frac{\sigma}{\lambda_n(p)}\right|
+ \le
+ \frac{\varepsilon}{\sqrt{\lambda_n(p)}\,|c_n|}
+ \le
+ \frac{\varepsilon}
+ {\|\nabla w\|_{L^2(\Tri^p)}\sqrt{1-\delta^2}}
+ =d<1.
+\]
+Since \(\sigma,\lambda_n(p)>0\), this proves
+\eqref{eq:residual-eigenvalue-enclosure}.
+
+\textcolor{black}{Set}
+\[
+ U:=
+ \frac{\nabla u_n}{\sqrt{\lambda_n(p)}},
+ \qquad
+ W:=
+ \frac{\nabla w}{\|\nabla w\|_{L^2(\Tri^p)}}.
+\]
+Then
+\[
+ \|U\|_{L^2(\Tri^p)}
+ =
+ \|W\|_{L^2(\Tri^p)}
+ =1,
+\]
+and \eqref{eq:residual-component-bounds} gives
+\[
+ 1-(U,W)_{L^2(\Tri^p)}^2
+ =
+ \frac{\sum_{\ell\ne n}\lambda_\ell(p)|c_\ell|^2}
+ {\|\nabla w\|_{L^2(\Tri^p)}^2}
+ \le\delta^2.
+\]
+For \(\xi=(\alpha,\beta)\), it follows from \eqref{P_xi(p)} that
+\[
+ A_\xi:=P_\xi(p)+\frac{\beta}{t}I
+\]
+is symmetric and satisfies
+\[
+ A_\xi^2=\frac{|\xi|^2}{t^2}I,
+ \qquad
+ \|A_\xi\|_2=\frac{|\xi|}{t}.
+\]
+ {\color{black}
+By Lemma~\ref{lem:shape-derivative-log},
+\[
+\begin{aligned}
+&\left|
+D_\xi\log\lambda_n(p)
+-\frac{(P_\xi(p)\nabla w,\nabla w)_{L^2(\Tri^p)}}
+{\|\nabla w\|_{L^2(\Tri^p)}^2}
+\right|\\
+&\quad=
+\Biggl|
+\Biggl(
+A_\xi\Biggl(
+\frac{\nabla u_n}{\sqrt{\lambda_n(p)}}
++\frac{\nabla w}{\|\nabla w\|_{L^2(\Tri^p)}}
+\Biggr),
+\frac{\nabla u_n}{\sqrt{\lambda_n(p)}}
+-\frac{\nabla w}{\|\nabla w\|_{L^2(\Tri^p)}}
+\Biggr)_{L^2(\Tri^p)}
+\Biggr|\\
+&\quad\le
+2\|A_\xi\|_2
+\sqrt{1-
+\frac{(\nabla u_n,\nabla w)_{L^2(\Tri^p)}^2}
+{\lambda_n(p)\|\nabla w\|_{L^2(\Tri^p)}^2}}\\
+&\quad\le\frac{2|\xi|}{t}\,\delta.
+\end{aligned}
+\]
+}
+This proves \eqref{eq:residual-log-derivative}.
+\end{proof}
+
+For \(n=1,4\), Lemma~\ref{lem:residual-value-derivative} yields
+\begin{equation}\label{eq:residual-log-f41}
+\left|
+D_\xi\log f_{41}
+-
+\left(
+\frac{(P_\xi\nabla w_4,\nabla w_4)_{L^2(\Tri^p)}}
+{\|\nabla w_4\|_{L^2(\Tri^p)}^2}
+-
+\frac{(P_\xi\nabla w_1,\nabla w_1)_{L^2(\Tri^p)}}
+{\|\nabla w_1\|_{L^2(\Tri^p)}^2}
+\right)
+\right|
+\le
+\frac{2|\xi|}{t}(\delta_1+\delta_4).
+\end{equation}
+{\color{black}
+{\color{black}
+We use the verified eigenvalue bounds in Lemma~\ref{lem:cr-cg-eigenvalue-bounds}
+to verify \(0<\gamma\le\Gamma_{n,p}(\sigma)\), the spectral-separation condition
+required in Lemma~\ref{lem:residual-value-derivative}. For methods to obtain verified eigenvalue bounds on polygons, see~\cite{liu2013verified,liu2015framework}.
+
+
+}
+
+We first introduce the finite element spaces used to obtain the eigenvalue bounds. Fix \(p\in\mathring\Omega\). Let \((\Tri^p)^h\) be a finite conforming triangulation of \(\Tri^p\) into nondegenerate closed triangles. Any two distinct triangles are disjoint or intersect in a common vertex or a common edge.
+}  Set
+\[
+h:=\max_{K\in(\Tri^p)^h}\operatorname{diam}K.
+\]
+
+For \(k\ge0\), let \(\mathbb P_k(K)\) denote the space of polynomials of 
+degree at most \(k\) on \(K\).  \textcolor{black}{The continuous Galerkin (CG) and Crouzeix--Raviart (CR) finite element spaces are defined by}
+\[
+\begin{aligned}
+ V_h^{\rm CG}(\Tri^p)
+ &:=
+ \left\{v_h\in C(\overline{\Tri^p}):
+ v_h|_K\in\mathbb P_2(K)
+ \quad(K\in(\Tri^p)^h)\right\},\\
+ V_h^{\rm CR}(\Tri^p)
+ &:=
+ \left\{v_h\in L^2(\Tri^p):
+ \begin{array}{l}
+ v_h|_K\in\mathbb P_1(K)\quad(K\in(\Tri^p)^h),\\
+ v_h|_K(m_e)=v_h|_{K'}(m_e)
+ \quad\text{if \(e=K\cap K'\) is an interior edge}
+ \end{array}
+ \right\},
+\end{aligned}
+\]
+where \(m_e\) is the midpoint of the edge \(e\).  Set
+\[
+\begin{aligned}
+ V_{h,0}^{\rm CG}(\Tri^p)&:=
+ H_0^1(\Tri^p)\cap V_h^{\rm CG}(\Tri^p),\\
+ V_{h,0}^{\rm CR}(\Tri^p)&:=
+ \left\{v_h\in V_h^{\rm CR}(\Tri^p):
+ \int_e v_h\,\dd s=0
+ \quad\text{for every boundary edge \(e\) of \((\Tri^p)^h\)}\right\}.
+\end{aligned}
+\]
+For
+\(v_h\in V_h^{\rm CG}(\Tri^p)\cup V_h^{\rm CR}(\Tri^p)\), \textcolor{black}{define the piecewise gradient \(\nabla_hv_h\) by}
+\[
+ (\nabla_hv_h)|_K:=\nabla(v_h|_K)
+ \qquad\bigl(K\in(\Tri^p)^h\bigr).
+\]
+For \(v,w\in L^2(\Tri^p)\) and \(z,y\in L^2(\Tri^p)^2\), set
+\[
+ (v,w)_{L^2(\Tri^p)}:=\int_{\Tri^p}vw\,\dd x,
+ \qquad
+ (z,y)_{L^2(\Tri^p)}:=\int_{\Tri^p}z\cdot y\,\dd x.
+\]
+Set
+\[
+ N_1:=\dim V_{h,0}^{\rm CG}(\Tri^p),
+ \qquad
+ N_2:=\dim V_{h,0}^{\rm CR}(\Tri^p).
+\]
+For \({\rm X}\in\{{\rm CG},{\rm CR}\}\), find
+\[
+ (\lambda_h,u_h)\in
+ \mathbb R\times
+ \bigl(V_{h,0}^{\rm X}(\Tri^p)\setminus\{0\}\bigr)
+\]
+such that
+{\color{black}
+\begin{equation}\label{eq:cg-cr-eigenproblem}
+ (\nabla_hu_h,\nabla_hv_h)_{L^2(\Tri^p)}
+ =
+ \lambda_h(u_h,v_h)_{L^2(\Tri^p)}
+ \qquad\text{for all }v_h\in V_{h,0}^{\rm X}(\Tri^p).
+\end{equation}
+}
+
+\textcolor{black}{We denote by}
+\[
+\begin{aligned}
+0<\lambda^{\rm CG}_{1,h}(\Tri^p)&\le\cdots\le
+\lambda^{\rm CG}_{N_1,h}(\Tri^p),\\
+0<\lambda^{\rm CR}_{1,h}(\Tri^p)&\le\cdots\le
+\lambda^{\rm CR}_{N_2,h}(\Tri^p)
+\end{aligned}
+\]
+\textcolor{black}{the eigenvalues of problem~\eqref{eq:cg-cr-eigenproblem} for \({\rm X}={\rm CG}\) and \({\rm X}={\rm CR}\), respectively, counted with multiplicity.}
+
+\textcolor{black}{Using the discrete eigenvalues of problem~\eqref{eq:cg-cr-eigenproblem}, we obtain the following lower and upper bounds for the Dirichlet eigenvalues.}
+
+\begin{lemma}
+\label{lem:cr-cg-eigenvalue-bounds}
+For \(1\le n\le\min\{N_1,N_2\}\), the Dirichlet eigenvalue
+\(\lambda_n(p)\) satisfies
+\[
+ \frac{\lambda^{\rm CR}_{n,h}(\Tri^p)}
+ {1+(0.1893h)^2\lambda^{\rm CR}_{n,h}(\Tri^p)}
+ \le\lambda_n(p)\le\lambda^{\rm CG}_{n,h}(\Tri^p).
+\]
+\end{lemma}
+
+\begin{proof}
+\textcolor{black}{The lower bound follows from \cite[Theorem~2.1, p.~343]{liu2015framework} with \(C_h=0.1893h\); see also \cite[Lemma~2.1, p.~753]{endo2023shape}. The min--max principle and \(V_{h,0}^{\rm CG}(\Tri^p)\subset H_0^1(\Tri^p)\) give the upper bound.}
+\end{proof}
+
+We use \texttt{veigs}~\cite{liu2025veigs} and
+INTLAB~\cite{rump1999intlab} for verified eigenvalue computations.
+
+
+\begingroup
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\jot}{2pt}
+
+We now extend these bounds to the parameter segment defined in \eqref{eq:parameter-segment}.
+Trial functions and fluxes are interpolated between the endpoints,
+and the resulting expressions are bounded using their polynomial
+structure.
+
+Fix distinct \(p^{(0)},p^{(1)}\in\mathring\Omega\), and set
+\begin{equation}\label{eq:parameter-segment}
+ p(\theta):=(1-\theta)p^{(0)}+\theta p^{(1)}~~(\in \mathring\Omega)
+ \qquad(0\le\theta\le1).
+\end{equation}
+Writing \(p(\theta)=(s(\theta),t(\theta))\), set
+\[
+ \widehat p:=p(1/2),\qquad
+ \widehat t:=t(1/2),\qquad
+ \widehat\Tri:=\Tri^{\widehat p},
+\]
+and fix a triangulation \(\widehat{\mathcal T}_h\) of
+\(\widehat\Tri\).  Define
+\begin{equation}\label{eq:segment-affine-map}
+\begin{gathered}
+ \Phi_\theta:\widehat\Tri\longrightarrow\Tri^{p(\theta)},
+ \qquad
+ \Phi_\theta(x):=S_{\widehat p,p(\theta)}x,\qquad
+ (\Tri^{p(\theta)})^h
+ :=\{\Phi_\theta(K):K\in\widehat{\mathcal T}_h\}.
+\end{gathered}
+\end{equation}
+By \eqref{eq:def-S}, \(D\Phi_\theta\) is independent of \(x\), and its
+entries and determinant are polynomials in \(\theta\) of degree at most
+one.
+
+For \(r\in\{0,1\}\), set
+\begin{equation}\label{eq:cubic-fe-space}
+ V_{h,0}^{(3)}(\Tri^{p^{(r)}})
+ :=H_0^1(\Tri^{p^{(r)}})\cap
+ \left\{v_h\in C(\overline{\Tri^{p^{(r)}}}):
+ v_h|_K\in\mathbb P_3(K)
+ \quad\text{for all }K\in(\Tri^{p^{(r)}})^h\right\}.
+\end{equation}
+\textcolor{black}{The subscript \(h\) denotes finite element data.}
+
+
+For \((n,r)\in\{1,4\}\times\{0,1\}\), let
+\((\mu_{n,h,r},w_{n,h,r}^{\mathrm{raw}})\) approximate the \(n\)-th discrete eigenpair of the following eigenvalue problem: find $(\mu_h,w_h^{\mathrm{raw}})
+ \in\mathbb R\times
+ \bigl(V_{h,0}^{(3)}(\Tri^{p^{(r)}})\setminus\{0\}\bigr)$ such that
+\begin{equation}\label{eq:cubic-endpoint-eigenproblem}
+ \begin{gathered}
+ (\nabla w_h^{\mathrm{raw}},\nabla v_h)_{L^2(\Tri^{p^{(r)}})}
+ =\mu_h(w_h^{\mathrm{raw}},v_h)_{L^2(\Tri^{p^{(r)}})}
+ \qquad
+ \text{for all }v_h\in V_{h,0}^{(3)}(\Tri^{p^{(r)}}),
+ \end{gathered}
+\end{equation}
+where the eigenvalues are counted with multiplicity.
+The signs of $w_{n,h,0}^{\mathrm{raw}},w_{n,h,1}^{\mathrm{raw}}$ are chosen so that
+\[
+  (w_{n,h,0}^{\mathrm{raw}}\circ\Phi_0,\,
+   w_{n,h,1}^{\mathrm{raw}}\circ\Phi_1)_{L^2(\widehat\Tri)}>0,
+  \qquad n\in\{1,4\}.
+\]
+For a quantity \(X\in \mathbb{R}\) evaluated by interval arithmetic, let \([X]\)
+denote its outward-rounded interval enclosure.  For
+\(J=[\underline J,\overline J]\), set
+\(\operatorname{mid}J=(\underline J+\overline J)/2\), and compute
+\begin{equation}\label{eq:endpoint-normalization-shift}
+ w_{n,h,r}\approx
+ \frac{w_{n,h,r}^{\mathrm{raw}}}
+ {\sqrt{\operatorname{mid}\!\left[
+ \|w_{n,h,r}^{\mathrm{raw}}\|_{L^2(\Tri^{p^{(r)}})}^2
+ \right]}},
+ \qquad
+ \sigma_{n,h,r}\approx
+ \operatorname{mid}\!\left[
+ \frac{\|\nabla w_{n,h,r}\|_{L^2(\Tri^{p^{(r)}})}^2}
+ {\|w_{n,h,r}\|_{L^2(\Tri^{p^{(r)}})}^2}
+ \right].
+\end{equation}
+
+{\color{black}
+To construct an auxiliary flux for the residual bound in Lemma~\ref{lem:flux-residual-bound}, we approximate the solution of
+\[
+\begin{cases}
+q=\nabla y,\qquad -\operatorname{div}q=w_{n,h,r} & \text{in }\Tri^{p^{(r)}},\\
+y=0 & \text{on }\partial\Tri^{p^{(r)}}
+\end{cases}
+\]
+using mixed finite elements.
+We use Raviart--Thomas (RT) and discontinuous Galerkin (DG) spaces for the gradient and the solution, respectively.
+}
+
+Define
+\begin{equation}\label{eq:rt-dg-spaces}
+\begin{aligned}
+ H(\operatorname{div};D)
+ &:=
+ \{z\in L^2(D)^2:\operatorname{div}z\in L^2(D)\},\\
+ \mathrm{RT}_3(K)
+ &:=
+ \{\boldsymbol q+\boldsymbol x\varrho:
+ \boldsymbol q\in\mathbb P_3(K)^2,\
+ \varrho\in\mathbb P_3(K)\},
+ \qquad
+ \boldsymbol x=(x_1,x_2)^{\mathsf T},\\
+ \mathrm{RT}_h^r
+ &:=
+ \{z_h\in H(\operatorname{div};\Tri^{p^{(r)}}):
+ z_h|_K\in\mathrm{RT}_3(K)
+ \quad\text{for all }K\in(\Tri^{p^{(r)}})^h\},\\
+ \mathrm{DG}_h^r
+ &:=
+ \{\chi_h\in L^2(\Tri^{p^{(r)}}):
+ \chi_h|_K\in\mathbb P_3(K)
+ \quad\text{for all }K\in(\Tri^{p^{(r)}})^h\}
+ =\operatorname{div}\mathrm{RT}_h^r.
+\end{aligned}
+\end{equation}
+\textcolor{black}{Since \(w_{n,h,r}\in\mathrm{DG}_h^r=\operatorname{div}\mathrm{RT}_h^r\), the divergence constraint in \eqref{eq:discrete-flux-problem} can be satisfied in exact arithmetic.}
+
+Compute
+\((q_{n,h,r},y_{n,h,r})\in\mathrm{RT}_h^r\times\mathrm{DG}_h^r\) by approximately solving
+\begin{equation}\label{eq:discrete-flux-problem}
+\begin{aligned}
+ (q_{n,h,r},z)_{L^2(\Tri^{p^{(r)}})}
+ +(\operatorname{div}z,y_{n,h,r})_{L^2(\Tri^{p^{(r)}})}
+ &=0
+ &&\text{for all } z\in\mathrm{RT}_h^r,\\
+ (\operatorname{div}q_{n,h,r},\chi)_{L^2(\Tri^{p^{(r)}})}
+ &=-(w_{n,h,r},\chi)_{L^2(\Tri^{p^{(r)}})}
+ &&\text{for all } \chi\in\mathrm{DG}_h^r.
+\end{aligned}
+\end{equation}
+Indeed, since \(\operatorname{div}\mathrm{RT}_h^r=\mathrm{DG}_h^r\), the homogeneous system associated with \eqref{eq:discrete-flux-problem} has only the zero solution. As the trial and test spaces have the same finite dimension, \eqref{eq:discrete-flux-problem} is uniquely solvable in exact arithmetic.
+
+
+{\color{black}
+For a flux \(z\in H(\operatorname{div};\Tri^{p(\theta)})\), define its transfer to the reference triangle \(\widehat\Tri\) by
+}
+\[
+\mathcal P_\theta z:=J_\theta A_\theta^{-1}(z\circ\Phi_\theta),
+\qquad A_\theta:=D\Phi_\theta,\quad J_\theta:=\det A_\theta>0.
+\]
+\textcolor{black}{For \(n\in\{1,4\}\), we define the interpolated trial functions \(\widetilde w_{n,h}(\theta)\) and fluxes \(\widetilde q_{n,h}(\theta)\) on \(\Tri^{p(\theta)}\) with the shifts \(\widetilde\sigma_{n,h}(\theta)\) by the following identities.}
+
+\begin{equation}\label{eq:segment-interpolants}
+\begin{aligned}
+ \widetilde w_{n,h}(\theta)\circ\Phi_\theta
+ &=(1-\theta)(w_{n,h,0}\circ\Phi_0)
+   +\theta(w_{n,h,1}\circ\Phi_1),\\
+ \mathcal P_\theta\widetilde q_{n,h}(\theta)
+ &=(1-\theta)\mathcal P_0q_{n,h,0}
+   +\theta\mathcal P_1q_{n,h,1},\\
+ \widetilde\sigma_{n,h}(\theta)
+ &=(1-\theta)\sigma_{n,h,0}+\theta\sigma_{n,h,1},\\
+ \widetilde z_{n,h,0}(\theta)
+ &=\widetilde\sigma_{n,h}(\theta)\widetilde q_{n,h}(\theta),\\
+ \mathcal P_\theta\widetilde z_{n,h,1}(\theta)
+ &=(1-\theta)\sigma_{n,h,0}\mathcal P_0q_{n,h,0}
+   +\theta\sigma_{n,h,1}\mathcal P_1q_{n,h,1},
+ \qquad n\in\{1,4\}.
+\end{aligned}
+\end{equation}
+In particular, for \(\nu\in\{0,1\}\), we have
+\[
+ (\operatorname{div}\widetilde z_{n,h,\nu}(\theta))
+ \circ\Phi_\theta
+ =J_\theta^{-1}\operatorname{div}_{\widehat x}
+ \bigl(\mathcal P_\theta\widetilde z_{n,h,\nu}(\theta)\bigr).
+\]
+
+With \(P_\xi\) as in \eqref{P_xi(p)}, set
+\begin{equation}\label{eq:segment-residual-quantities}
+\begin{aligned}
+ m_n(\theta)
+ &:=
+ \|\widetilde w_{n,h}(\theta)\|_{L^2(\Tri^{p(\theta)})}^2,~~
+ E_n(\theta)
+ :=
+ \|\nabla \widetilde w_{n,h}(\theta)\|_{L^2(\Tri^{p(\theta)})}^2,\\
+ H_{n,\xi}(\theta)
+ &:=
+ (P_\xi(p(\theta))\nabla \widetilde w_{n,h}(\theta),
+  \nabla \widetilde w_{n,h}(\theta))_{L^2(\Tri^{p(\theta)})}.
+\end{aligned}
+\end{equation}
+
+We use the following elementary bound for the residual error along the segment.
+\begin{lemma}\label{lem:flux-residual-bound}
+Let \(p\in\mathring\Omega\), \(w\in H_0^1(\Tri^p)\) with
+\(\|w\|_{L^2(\Tri^p)}=1\), \(\sigma>0\), and
+\(z\in H(\operatorname{div};\Tri^p)\). Then
+\[
+ \mathcal R_p(w,\sigma)
+ \le
+ \|\nabla w-z\|_{L^2(\Tri^p)}
+ +
+ \frac{\|\operatorname{div}z+\sigma w\|_{L^2(\Tri^p)}}
+ {\sqrt{\lambda_1(p)}}.
+\]
+\end{lemma}
+
+\begin{proof}
+For \(v\in H_0^1(\Tri^p)\), integration by parts, the Cauchy--Schwarz
+inequality, and the Poincar\'e inequality give
+\[
+\begin{aligned}
+ \left|(\nabla w,\nabla v)_{L^2(\Tri^p)}
+ -\sigma(w,v)_{L^2(\Tri^p)}\right|
+ &=
+ \left|(\nabla w-z,\nabla v)_{L^2(\Tri^p)}
+ -(\operatorname{div}z+\sigma w,v)_{L^2(\Tri^p)}\right|\\
+ &\le
+ \left(
+ \|\nabla w-z\|_{L^2(\Tri^p)}
+ +
+ \frac{\|\operatorname{div}z+\sigma w\|_{L^2(\Tri^p)}}
+ {\sqrt{\lambda_1(p)}}
+ \right)
+ \|\nabla v\|_{L^2(\Tri^p)}.
+\end{aligned}
+\]
+The result follows from the definition of \(\mathcal R_p\).
+\end{proof}
+
+Define
+\begin{equation}\label{eq:segment-residual-bound}
+\begin{aligned}
+ \varepsilon_n(\theta)
+ &:=
+ \frac1{\sqrt{m_n(\theta)}}
+ \min_{\nu\in\{0,1\}}
+ \Biggl\{
+ \|\nabla \widetilde w_{n,h}(\theta)-\widetilde z_{n,h,\nu}(\theta)\|
+ _{L^2(\Tri^{p(\theta)})}\\
+ &\hspace{28mm}
+ +\frac{
+ \|\operatorname{div}\widetilde z_{n,h,\nu}(\theta)
+ +\widetilde\sigma_{n,h}(\theta)\widetilde w_{n,h}(\theta)\|_{L^2(\Tri^{p(\theta)})}}
+ {\sqrt{\lambda_1(p(\theta))}}
+ \Biggr\}.
+\end{aligned}
+\end{equation}
+Applying Lemma~\ref{lem:flux-residual-bound} with
+\[
+ p=p(\theta),\qquad
+ w=\frac{\widetilde w_{n,h}(\theta)}{\sqrt{m_n(\theta)}},\qquad
+ \sigma=\widetilde\sigma_{n,h}(\theta),\qquad
+ z=\frac{\widetilde z_{n,h,\nu}(\theta)}{\sqrt{m_n(\theta)}},
+\]
+and taking the minimum over \(\nu\in\{0,1\}\), we obtain
+\[
+ \mathcal R_{p(\theta)}\!\left(
+ \frac{\widetilde w_{n,h}(\theta)}{\sqrt{m_n(\theta)}},
+ \widetilde\sigma_{n,h}(\theta)
+ \right)
+ \le\varepsilon_n(\theta),
+ \qquad n\in\{1,4\}.
+\]
+For fixed \(\xi\in\mathbb R^2\), \(n\in\{1,4\}\), and
+\(\nu\in\{0,1\}\), each expression inside \(\deg\) in
+\eqref{eq:segment-polynomial-degrees} is a polynomial in \(\theta\),
+and
+\begin{equation}\label{eq:segment-polynomial-degrees}
+\begin{gathered}
+ \deg m_n\le3,\qquad
+ \deg\!\bigl((\det D\Phi_\theta)E_n(\theta)\bigr)\le4,\qquad
+ \deg\!\bigl((\det D\Phi_\theta)^2H_{n,\xi}(\theta)\bigr)\le4,\\[2pt]
+ \deg\!\left(
+ (\det D\Phi_\theta)
+ \|\nabla \widetilde w_{n,h}(\theta)-\widetilde z_{n,h,\nu}(\theta)\|
+ _{L^2(\Tri^{p(\theta)})}^2
+ \right)\le6,\\[2pt]
+ \deg\!\left(
+ (\det D\Phi_\theta)
+ \|\operatorname{div}\widetilde z_{n,h,\nu}(\theta)
+ +\widetilde\sigma_{n,h}(\theta)\widetilde w_{n,h}(\theta)\|
+ _{L^2(\Tri^{p(\theta)})}^2
+ \right)\le6.
+\end{gathered}
+\end{equation}
+For a polynomial \(G\) to which \(\deg\) is applied in
+\eqref{eq:segment-polynomial-degrees} and
+\(Q=p([\theta_-,\theta_+])\), define \(b_0,\ldots,b_6\) by
+\[
+ G\bigl(\theta_-+(\theta_+-\theta_-)\tau\bigr)
+ =\sum_{j=0}^6 b_j\binom6j\tau^j(1-\tau)^{6-j}.
+\]
+The intervals \([b_j]\ni b_j\) are computed from
+\(G(\theta_-+j(\theta_+-\theta_-)/6)\), \(0\le j\le6\), by a rational
+change of basis. The nonnegativity and partition-of-unity property of the Bernstein basis give
+\begin{equation}\label{eq:polynomial-segment-enclosure}
+ G([\theta_-,\theta_+])\subset
+ \left[
+ \min_{0\le j\le6}\inf[b_j],
+ \max_{0\le j\le6}\sup[b_j]
+ \right].
+\end{equation}
+\endgroup
+
+The following algorithm summarizes the validated enclosure procedure on each parameter segment.
+
+\begin{algorithm}[H]
+\caption{Validated enclosure on a parameter segment}
+\label{alg:validated-segment-enclosure}
+\footnotesize
+\setlength{\abovedisplayskip}{1.8pt}
+\setlength{\belowdisplayskip}{1.8pt}
+\setlength{\abovedisplayshortskip}{0.8pt}
+\setlength{\belowdisplayshortskip}{0.8pt}
+\setlength{\jot}{0.8pt}
+\Data{Endpoint data from
+\eqref{eq:cubic-endpoint-eigenproblem}--\eqref{eq:discrete-flux-problem}
+and cells \(Q=p([\theta_-,\theta_+])\).}
+\Result{%
+\([f_{41}]_Q\) for every \(Q\), and \([D_\xi\log f_{41}]_Q\) for the
+boundary cells \(Q\) satisfying
+\([f_{41}]_Q\cap[a,b]\ne\varnothing\).}
+\Procedure{All arithmetic operations are performed with outward rounding.}
+\For{each cell \(Q=p([\theta_-,\theta_+])\)}{
+  For \(1\le\ell\le5\), compute
+  \[
+  [\lambda_\ell]_Q
+  =[\underline\lambda_{\ell,Q},\overline\lambda_{\ell,Q}]
+  \]
+  by Lemmas~\ref{lem:cr-cg-eigenvalue-bounds}
+  and~\ref{lem:eig-perturbation-first}\;
+  \For{\(n\in\{1,4\}\)}{
+    Use \eqref{eq:segment-interpolants}--
+    \eqref{eq:polynomial-segment-enclosure} to obtain
+    \[
+    \begin{gathered}
+    [\widetilde\sigma_{n,h}]_Q
+    =[\underline\sigma_{n,Q},\overline\sigma_{n,Q}],
+    \qquad
+    [m_n]_Q
+    =[\underline m_{n,Q},\overline m_{n,Q}],\\
+    [E_n]_Q
+    =[\underline E_{n,Q},\overline E_{n,Q}].
+    \end{gathered}
+    \]
+    Require
+    \[
+     \underline\sigma_{n,Q}>0,\qquad
+     \underline m_{n,Q}>0,\qquad
+     \underline E_{n,Q}>0.
+    \]
+    Using \(\underline\lambda_{1,Q}\) in
+    \eqref{eq:segment-residual-bound}, compute
+    \[
+     \varepsilon_n(\theta)\le\overline\varepsilon_{n,Q}
+     \qquad(\theta\in[\theta_-,\theta_+]).
+    \]
+    Set
+    {\color{black}
+    \begin{equation}\label{eq:segment-spectral-separation}
+    \underline\rho_{n,Q}:=
+       \frac{\underline E_{n,Q}}{\overline m_{n,Q}},
+    \qquad
+    \underline\gamma_{n,Q}:=
+    \begin{cases}
+    1-\dfrac{\overline\sigma_{1,Q}}{\underline\lambda_{2,Q}},
+       &n=1,\\[1.2ex]
+    \min\!\left\{
+    \dfrac{\underline\sigma_{4,Q}}{\overline\lambda_{3,Q}}-1,\
+    1-\dfrac{\overline\sigma_{4,Q}}{\underline\lambda_{5,Q}}
+    \right\},&n=4.
+    \end{cases}
+    \end{equation}
+    }
+    Require \(\underline\gamma_{n,Q}>0\), and set
+    \[
+    \overline\delta_{n,Q}:=
+      \frac{\overline\varepsilon_{n,Q}}
+       {\underline\gamma_{n,Q}\sqrt{\underline\rho_{n,Q}}}.
+    \]
+    Require \(\overline\delta_{n,Q}<1\), and set
+    \[
+    \overline d_{n,Q}:=
+      \frac{\overline\varepsilon_{n,Q}}
+       {\sqrt{\underline\rho_{n,Q}}
+        \sqrt{1-\overline\delta_{n,Q}^{\,2}}}.
+    \]
+    Require \(\overline d_{n,Q}<1\)\;
+    By Lemma~\ref{lem:residual-value-derivative}, set
+    \[
+    \Lambda_n(Q):=
+    [\underline\lambda_{n,Q},\overline\lambda_{n,Q}]
+    \cap
+    \left[
+    \frac{\underline\sigma_{n,Q}}{1+\overline d_{n,Q}},
+    \frac{\overline\sigma_{n,Q}}{1-\overline d_{n,Q}}
+    \right].
+    \]
+    Require
+    \(\varnothing\ne\Lambda_n(Q)\subset(0,\infty)\)\;
+  }
+  Set
+  \(\displaystyle [f_{41}]_Q:=\Lambda_4(Q)/\Lambda_1(Q)\)\;
+  \If{\(Q\subset\partial N\) and
+      \([f_{41}]_Q\cap[a,b]\ne\varnothing\)}{
+    Use \eqref{eq:segment-polynomial-degrees} and
+    \eqref{eq:polynomial-segment-enclosure} to obtain
+    \([H_{n,\xi}]_Q\), and set
+    \[
+    [\mu_{n,\xi}]_Q:=\frac{[H_{n,\xi}]_Q}{[E_n]_Q}
+    \qquad(n=1,4).
+    \]
+    With
+    \[
+    \eta_{\xi,Q}:=
+    2\sup_{p=(s,t)\in Q}\frac{|\xi|}{t}
+    \bigl(\overline\delta_{1,Q}+\overline\delta_{4,Q}\bigr),
+    \]
+    set, by \eqref{eq:residual-log-f41},
+    \[
+    [D_\xi\log f_{41}]_Q
+    :=[\mu_{4,\xi}]_Q-[\mu_{1,\xi}]_Q
+       +[-\eta_{\xi,Q},\eta_{\xi,Q}].
+    \]
+  }
+}
+\end{algorithm}
+
+Simplicity on \(\overline N\) is checked separately on a two-dimensional cover.
+{\color{black}Starting from a \(16\times16\) partition of the \((\kappa,\zeta)\) rectangle, we apply at most two successive bisections in each coordinate. On the common grid of size
+\[
+(16\cdot2^2)\times(16\cdot2^2)=64\times64,
+\]
+exact rational arithmetic verifies that the resulting cells satisfy
+\[
+\overline N=\bigcup_Q Q.
+\]
+}
+Interval assembly and the verified CR/CG bounds give
+\(L_{\ell,Q}\le\lambda_\ell(p)\le U_{\ell,Q}\) for all
+\(p\in Q\), \(\ell=3,4,5\), {\color{black}with the following strict lower bounds:
+\[
+\begin{aligned}
+ \min_Q(L_{4,Q}-U_{3,Q})&>0.06850,\\
+ \min_Q(L_{5,Q}-U_{4,Q})&>0.09821.
+\end{aligned}
+\]
+}
+
+
+\medskip\medskip
+
+The certified bounds obtained from the above procedure are summarized below.
+
+\begin{certifiedresult}\label{cert:thm2}
+The certified bounds in Table~\ref{tab:certified-f41-results} hold.
+
+\begin{table}[H]
+\centering
+\small
+\normalfont
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{\hspace{1.8em}}l@{\hspace{0.8em}}r@{}}
+\toprule
+Verification & \multicolumn{2}{c@{}}{Certified inequality} \\
+\midrule
+Eigenvalue gaps
+  & \(\inf_{\overline N}(\lambda_4-\lambda_3)\)
+  & \(>0.06850\) \\
+  & \(\inf_{\overline N}(\lambda_5-\lambda_4)\)
+  & \(>0.09821\) \\
+
+\addlinespace[0.5em]
+Function values
+  & \(a-\max\{f_{41}(x_-),f_{41}(x_+)\}\)
+  & \(>0.03496\) \\
+  & \(\inf_S f_{41}-a\)
+  & \(>0.00723\) \\
+  & \(b-\sup_P f_{41}\)
+  & \(>0.01172\) \\
+
+\addlinespace[0.5em]
+Condition~\eqref{eq:boundary-regular-vertices}
+  & \(\operatorname{dist}\bigl(f_{41}(\mathcal V(N)),[a,b]\bigr)\)
+  & \(>0.00497\) \\
+Condition~\eqref{eq:boundary-regular-edges}
+  & \(\inf\limits_{\substack{E\in\mathcal E(N)\\x\in E\cap f_{41}^{-1}([a,b])}}\bigl|D_{\tau_E}\log f_{41}(x)\bigr|\)
+  & \(>0.20517\) \\
+\bottomrule
+\end{tabular}
+\caption{Certified bounds for \(f_{41}\) and the neighboring
+eigenvalue gaps.}
+\label{tab:certified-f41-results}
+\end{table}
+\end{certifiedresult}
+
+
+\begin{proof}
+The computations used MATLAB R2023b and the interval arithmetic library INTLAB Version~12~\cite{rump1999intlab}. The \href{https://github.com/ryendo/triangle-lambda41-typeY-certificate}{companion repository}
+contains the code and verification summaries. The accompanying
+\texttt{REPRODUCE.txt} describes the available checks and the additional inputs needed for a full replay.
+
+\end{proof}
+
+Certified Result \ref{cert:thm2} provides the desired proof of Theorem~\ref{thm:14 O or Y}.
+\begin{proof}[Proof of Theorem~\ref{thm:14 O or Y}]
+The positive lower bounds for $\lambda_4-\lambda_3$ and $\lambda_5-\lambda_4$ under ``Eigenvalue gaps'' in Table~\ref{tab:certified-f41-results} show that
+\(\lambda_4\) is simple on \(\overline N\). By continuity, $\lambda_4$ is simple in a neighborhood of $\overline{N}$. On the other hand, the first eigenvalue $\lambda_1(p)$ is known to be simple for all $p\in\Omega$. Thus, by Lemma~\ref{lem:analyticity near simple eigenvalues}, the function $f_{41}$ is real analytic in a neighborhood of $\overline{N}$.
+The remaining rows verify
+\eqref{eq:boundary-regular-vertices},
+\eqref{eq:boundary-regular-edges}, and the strict inequalities in
+Corollary~\ref{cor:boundary-regular-path-separator}, with \(\sigma\) and \(\rho\) given by affine
+parametrizations of \(S\) and \(P\), respectively.  Hence \(f_{41}\) has a Type~O or a Type~Y configuration.
+Theorem~\ref{thm:typeOY} 
+then 
+gives the
+unhearability of $\{1,4,k\}$.
+\end{proof}
+
+
+\begin{appendices}
+
+\section[Smoothness properties of the eigenvalue functions]{Smoothness Properties of $p\mapsto \lambda_k(p)$}\label{app:Lipschitz}
+
+This appendix focuses on the smoothness of the map
+\[
+p \mapsto \lambda_k(p)
+\qquad (p\in \mathring{\Omega}).
+\]
+We show that $p\mapsto \lambda_k(p)$ is locally Lipschitz on $\mathring\Omega$ and real analytic in a neighborhood of any point $p_0$ where $\lambda_k(p_0)$ is simple. 
+
+We use the affine coordinate matrix $S_{p,\tilde p}$ defined in
+\eqref{eq:def-S}.
+The following perturbation estimate was established in
+\cite{liu2015framework} and formulated in general form in
+\cite{endo2023shape}.
+
+\begin{lemma}[Lemma~Appendix A.2 of \cite{endo2023shape}]
+\label{lem:eig-perturbation-first}
+For a real symmetric matrix $A$, let $\lambda_{\min}(A)$ and
+$\lambda_{\max}(A)$ denote its smallest and largest eigenvalues, and let
+$A^{\intercal}$ denote the transpose of $A$.
+If \(\det S_{p,\tilde p}\neq 0\), then
+\begin{equation*}
+\lambda_{\min}\!\left(S_{p,\tilde p}^{-1}S_{p,\tilde p}^{-\intercal}\right)\lambda_k(p)
+\le
+\lambda_k(\tilde p)
+\le
+\lambda_{\max}\!\left(S_{p,\tilde p}^{-1}S_{p,\tilde p}^{-\intercal}\right)\lambda_k(p).
+\end{equation*}
+\end{lemma}
+
+The perturbation estimate implies the desired local Lipschitz continuity.
+
+\begin{lemma}\label{lem:local-Lipschitz-eigenvalue}
+Let \(K\subset \Omega\) be a compact set, and fix \(k\in\N\). Then there exists a constant \(L_K>0\) such that
+\begin{equation}\label{eq:local-Lipschitz-eigenvalue}
+|\lambda_k(p)-\lambda_k(\tilde p)|
+\le L_K\,|p-\tilde p|
+\qquad
+\forall\, p,\tilde p\in K.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(\tau_K,T_K>0\) be constants such that
+\begin{equation}\label{eq:t-bounds-K}
+\tau_K\le t\le T_K
+\qquad
+\forall\, (s,t)\in K.
+\end{equation}
+
+Let \(p=(s,t)\in K\) and \(\tilde p=(\tilde s,\tilde t)\in K\). Since \(t,\tilde t>0\), the matrix \(S_{p,\tilde p}\) is invertible, and Lemma~\ref{lem:eig-perturbation-first} yields
+\begin{equation}\label{eq:perturbation-first-K}
+\lambda_{\min}\!\left(S_{p,\tilde p}^{-1}S_{p,\tilde p}^{-\intercal}\right)\lambda_k(p)
+\le
+\lambda_k(\tilde p)
+\le
+\lambda_{\max}\!\left(S_{p,\tilde p}^{-1}S_{p,\tilde p}^{-\intercal}\right)\lambda_k(p).
+\end{equation}
+
+Set
+\[
+A_{p,\tilde p}:=S_{p,\tilde p}^{-1}S_{p,\tilde p}^{-\intercal}.
+\]
+From \eqref{eq:def-S},
+\[
+S_{p,\tilde p}^{-1}=
+\begin{pmatrix}
+1 & -\dfrac{\tilde s-s}{\tilde t}\\[1ex]
+0 & \dfrac{t}{\tilde t}
+\end{pmatrix},
+\]
+and hence
+\[
+A_{p,\tilde p}
+=
+\begin{pmatrix}
+1+\dfrac{(\tilde s-s)^2}{\tilde t^2}
+&
+-\dfrac{(\tilde s-s)t}{\tilde t^2}
+\\[2ex]
+-\dfrac{(\tilde s-s)t}{\tilde t^2}
+&
+\dfrac{t^2}{\tilde t^2}
+\end{pmatrix}.
+\]
+Let $I_2$ denote the $2\times2$ identity matrix.  Then
+\[
+A_{p,\tilde p}-I_2
+=
+\begin{pmatrix}
+\dfrac{(\tilde s-s)^2}{\tilde t^2}
+&
+-\dfrac{(\tilde s-s)t}{\tilde t^2}
+\\[2ex]
+-\dfrac{(\tilde s-s)t}{\tilde t^2}
+&
+\dfrac{t^2-\tilde t^2}{\tilde t^2}
+\end{pmatrix}.
+\]
+
+Using \eqref{eq:t-bounds-K}, we obtain
+\[
+\left|\frac{(\tilde s-s)^2}{\tilde t^2}\right|
+\le
+\frac{1}{\tau_K^2}|\tilde s-s|^2,
+\qquad
+\left|\frac{(\tilde s-s)t}{\tilde t^2}\right|
+\le
+\frac{T_K}{\tau_K^2}|\tilde s-s|,
+\]
+and
+\[
+\left|\frac{t^2-\tilde t^2}{\tilde t^2}\right|
+=
+\frac{|t-\tilde t|\,|t+\tilde t|}{\tilde t^2}
+\le
+\frac{2T_K}{\tau_K^2}|t-\tilde t|.
+\]
+Since \(K\) is compact, \(|\tilde s-s|\le \operatorname{diam}(K)\), and therefore
+\[
+|\tilde s-s|^2\le \operatorname{diam}(K)\,|\tilde s-s|
+\le \operatorname{diam}(K)\,|p-\tilde p|.
+\]
+Hence each entry of \(A_{p,\tilde p}-I_2\) is bounded by
+\(C_K|p-\tilde p|\) for some constant \(C_K>0\) depending only on \(K\).
+For a $2\times2$ matrix $B=(b_{ij})$, let $\|B\|$ denote the operator norm
+induced by the Euclidean norm and define its Frobenius norm by
+\[
+ \|B\|_{\mathrm F}:=
+ \left(\sum_{i,j=1}^2|b_{ij}|^2\right)^{1/2}.
+\]
+Then
+\[
+\|B\| \le \|B\|_{\mathrm F}
+\le 2 \max_{1\le i,j\le 2}|b_{ij}|,
+\]
+and therefore
+\begin{equation}\label{eq:A-I-estimate-K}
+\|A_{p,\tilde p}-I_2\|\le C_K\,|p-\tilde p|
+\qquad
+\forall\, p,\tilde p\in K.
+\end{equation}
+
+Since \(A_{p,\tilde p}\) is symmetric, every eigenvalue \(\mu\) of \(A_{p,\tilde p}\) satisfies
+\[
+|\mu-1|\le \|A_{p,\tilde p}-I_2\|.
+\]
+Hence \eqref{eq:A-I-estimate-K} implies
+\begin{equation*}
+1-C_K|p-\tilde p|
+\le
+\lambda_{\min}(A_{p,\tilde p})
+\le
+\lambda_{\max}(A_{p,\tilde p})
+\le
+1+C_K|p-\tilde p|.
+\end{equation*}
+Combining \eqref{eq:perturbation-first-K} with this bound, we obtain
+\begin{equation}\label{eq:upper-bound-lam-tildep}
+\lambda_k(\tilde p)
+\le
+\bigl(1+C_K|p-\tilde p|\bigr)\lambda_k(p)
+\qquad
+\forall\, p,\tilde p\in K.
+\end{equation}
+Interchanging the roles of \(p\) and \(\tilde p\), we also obtain
+\begin{equation}\label{eq:upper-bound-lam-p}
+\lambda_k(p)
+\le
+\bigl(1+C_K|p-\tilde p|\bigr)\lambda_k(\tilde p)
+\qquad
+\forall\, p,\tilde p\in K.
+\end{equation}
+
+The case \(K=\varnothing\) is vacuous.  Assume that \(K\ne\varnothing\) and
+fix \(p_*\in K\).  Applying \eqref{eq:upper-bound-lam-tildep} with
+\(p=p_*\) and \(\tilde p=q\) gives the uniform bound
+\[
+\lambda_k(q)
+\le \bigl(1+C_K\operatorname{diam}K\bigr)\lambda_k(p_*)
+=:M_K
+\qquad\forall\,q\in K.
+\]
+Hence $\lambda_k$ is uniformly bounded on $K$.
+
+If \(\lambda_k(\tilde p)\ge \lambda_k(p)\), then \eqref{eq:upper-bound-lam-tildep} yields
+\[
+0\le \lambda_k(\tilde p)-\lambda_k(p)
+\le
+C_K|p-\tilde p|\,\lambda_k(p)
+\le
+C_KM_K|p-\tilde p|.
+\]
+If \(\lambda_k(p)\ge \lambda_k(\tilde p)\), then \eqref{eq:upper-bound-lam-p} yields
+\[
+0\le \lambda_k(p)-\lambda_k(\tilde p)
+\le
+C_K|p-\tilde p|\,\lambda_k(\tilde p)
+\le
+C_KM_K|p-\tilde p|.
+\]
+Therefore, we have
+\[
+|\lambda_k(\tilde p)-\lambda_k(p)|
+\le
+C_KM_K\,|p-\tilde p|
+\qquad
+\forall\, p,\tilde p\in K.
+\]
+Hence \eqref{eq:local-Lipschitz-eigenvalue} holds with \(L_K:=C_KM_K\).
+\end{proof}
+
+
+\begin{lemma}\label{lem:analyticity near simple eigenvalues}
+Let $p_0\in \mathring\Omega$ and assume $\lambda_k(p_0)$ is a simple eigenvalue. Then the map $p\mapsto\lambda_k(p)$ is real analytic in a neighborhood of $p_0$.   
+\end{lemma}
+\begin{proof}
+Consider a reference triangle
+\[
+ \widehat{\triangle}
+ :=
+ \{(x,y)\in\mathbb R^2:x>0,\ y>0,\ x+y<1\}.
+\]
+For \(p=(s,t)\in\mathring{\Omega}\), set
+\[
+ \Phi_p:\widehat{\triangle}\longrightarrow\Tri^p,
+ \qquad
+ \Phi_p(x,y):=(x+sy,ty).
+\]
+Then
+\[
+ \Phi_p(\widehat{\triangle})=\triangle^p,
+ \qquad
+ D\Phi_p=
+ \begin{pmatrix}
+  1&s\\
+  0&t
+ \end{pmatrix},
+ \qquad
+ \det D\Phi_p=t>0.
+\]
+{\color{black}
+The maps \(\Phi_p\) are related to the matrices defined in
+\eqref{eq:def-S} by
+\[
+ \Phi_p=S_{p_0,p}\circ\Phi_{p_0},
+\]
+where \(p_0\) is fixed as in the lemma.
+Thus \(\Phi_p\) is bi-Lipschitz for each fixed $p$.
+The explicit formula for \(\Phi_p\) shows that
+\(p=(s,t)\mapsto\Phi_p\) is affine, and hence real analytic.
+}  Moreover,
+\(\widehat{\triangle}\) is a bounded Lipschitz domain, so that the embedding
+\[
+ H_0^1(\widehat{\triangle})
+ \hookrightarrow L^2(\widehat{\triangle})
+\]
+is compact.
+For \(k\in\mathbb N\), set
+\[
+ \mathcal S_k
+ :=
+ \{p\in\mathring{\Omega}:\lambda_k(p)\text{ is simple}\}.
+\]
+Applying
+\cite[Theorem~2.6(i)--(ii), p.~235]{LambertiLanza2006}
+with the \textcolor{black}{index set} \(F=\{k\}\), and composing the
+resulting analytic eigenvalue functional with
+\(p\mapsto\Phi_p\), shows that \(\mathcal S_k\) is open and that
+\[
+ \mathcal S_k\ni p\longmapsto\lambda_k(p)
+\]
+is jointly real analytic in the two parameters \((s,t)\), as claimed.
+\end{proof}
+
+
+\end{appendices}
+
+
+\section*{Acknowledgments}
+\begin{sloppypar}
+Lorenzo Cavallina was partially supported by JSPS KAKENHI Grant Numbers JP22K13935, JP26K17010, and JP21KK0044.\\
+Ryoki Endo was partially supported by JSPS KAKENHI Grant Numbers JP24KJ1170 and JP26K22276. \\
+Xuefeng Liu was partially supported by JSPS KAKENHI Grant Numbers JP24K00538, JP24K21314, and JP26K22276.
+\end{sloppypar}
+
+\bibliographystyle{abbrv_ver10a_2}
+\bibliography{ver10a_2_references}
+
+\end{document}

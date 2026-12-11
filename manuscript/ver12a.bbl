@@ -1,0 +1,138 @@
+\begin{thebibliography}{10}
+
+\bibitem{antunes2011inverse}
+P.~R.~S. Antunes and P.~Freitas.
+\newblock On the inverse spectral problem for {E}uclidean triangles.
+\newblock {\em Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 467(2130):1546--1562, 2011.
+
+\bibitem{Chu1991KuiperKuo}
+C.~I. Chu.
+\newblock On the {Kuiper--Kuo} theorem.
+\newblock {\em Canadian Mathematical Bulletin}, 34(2):175--180, 1991.
+
+\bibitem{durso1990solution}
+C.~Durso.
+\newblock {\em Solution of the inverse spectral problem for triangles}.
+\newblock PhD thesis, Massachusetts Institute of Technology, 1990.
+
+\bibitem{endo2023shape}
+R.~Endo and X.~Liu.
+\newblock {Shape optimization for the Laplacian eigenvalue over triangles and
+  its application to interpolation error analysis}.
+\newblock {\em Journal of Differential Equations}, 376:750--772, 2023.
+
+\bibitem{endo2026secondII}
+R.~Endo and X.~Liu.
+\newblock {The second Dirichlet eigenvalue is simple on every non-equilateral
+  triangle, Part II: Nearly equilateral triangles}.
+\newblock {\em Numerische Mathematik}, 158:1015--1047, 2026.
+
+\bibitem{espin2015analytic}
+J.~G. Esp{\'i}n~Buend{\'i}a and V.~Jim{\'e}nez~L{\'o}pez.
+\newblock Analytic plane sets are locally {$2n$}-stars: A dynamically based
+  proof.
+\newblock {\em Applied Mathematics \& Information Sciences}, 9(5):2355--2360,
+  2015.
+
+\bibitem{gale1987classification}
+D.~Gale.
+\newblock The classification of 1-manifolds: a take-home exam.
+\newblock {\em The American Mathematical Monthly}, 94(2):170--175, 1987.
+
+\bibitem{gomez2021any}
+J.~G{\'o}mez-Serrano and G.~Orriols.
+\newblock Any three eigenvalues do not determine a triangle.
+\newblock {\em Journal of Differential Equations}, 275:920--938, 2021.
+
+\bibitem{gordon1992one}
+C.~Gordon, D.~L. Webb, and S.~Wolpert.
+\newblock One cannot hear the shape of a drum.
+\newblock {\em Bulletin of the American Mathematical Society}, 27(1):134--138,
+  1992.
+
+\bibitem{grieser2013hearing}
+D.~Grieser and S.~Maronna.
+\newblock Hearing the shape of a triangle.
+\newblock {\em Notices of the American Mathematical Society},
+  60(11):1440--1447, 2013.
+
+\bibitem{Hirschhorn2001}
+M.~D. Hirschhorn.
+\newblock Three classical results on representations of a number.
+\newblock In D.~Foata and G.-N. Han, editors, {\em The Andrews Festschrift:
+  Seventeen Papers on Classical Number Theory and Combinatorics}, pages
+  159--165. Springer, Berlin, Heidelberg, 2001.
+
+\bibitem{kac1966can}
+M.~Kac.
+\newblock Can one hear the shape of a drum?
+\newblock {\em The American Mathematical Monthly}, 73(4P2):1--23, 1966.
+
+\bibitem{KrantzParks2013}
+S.~G. Krantz and H.~R. Parks.
+\newblock {\em The Implicit Function Theorem: History, Theory, and
+  Applications}.
+\newblock Modern Birkh{\"a}user Classics. Birkh{\"a}user, New York, NY, 2013.
+
+\bibitem{LambertiLanza2006}
+P.~D. Lamberti and M.~Lanza~de Cristoforis.
+\newblock Critical points of the symmetric functions of the eigenvalues of the
+  {L}aplace operator and overdetermined problems.
+\newblock {\em Journal of the Mathematical Society of Japan}, 58(1):231--245,
+  2006.
+
+\bibitem{lee2013smooth}
+J.~M. Lee.
+\newblock {\em Introduction to Smooth Manifolds}, volume 218 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, New York, 2nd ed., 2013.
+
+\bibitem{liu2015framework}
+X.~Liu.
+\newblock A framework of verified eigenvalue bounds for self-adjoint
+  differential operators.
+\newblock {\em Applied Mathematics and Computation}, 267:341--355, 2015.
+
+\bibitem{liu2013verified}
+X.~Liu and S.~Oishi.
+\newblock Verified eigenvalue evaluation for the laplacian over polygonal
+  domains of arbitrary shape.
+\newblock {\em SIAM Journal on Numerical Analysis}, 51(3):1634--1654, 2013.
+
+\bibitem{liu2025veigs}
+X.~Liu and Y.~Yanagisawa.
+\newblock {VEIGS}: verified eigenvalue solvers.
+\newblock \url{https://github.com/yuuka-math/veigs}, 2025.
+
+\bibitem{lojasiewicz1964triangulation}
+S.~{\L}ojasiewicz.
+\newblock Triangulation of semi-analytic sets.
+\newblock {\em Annali della Scuola Normale Superiore di Pisa, Classe di
+  Scienze}, 18(4):449--474, 1964.
+
+\bibitem{mccartin2003eigenstructure}
+B.~J. McCartin.
+\newblock {E}igenstructure of the {e}quilateral {t}riangle, {Part} {I}: {The}
+  {Dirichlet} {p}roblem.
+\newblock {\em SIAM Review}, 45(2):267--287, 2003.
+
+\bibitem{rump1999intlab}
+S.~M. Rump.
+\newblock Intlab—interval laboratory.
+\newblock In {\em Developments in reliable computing}, pages 77--104. Springer,
+  1999.
+
+\bibitem{suzuki-tsuchiya-2024-hadamard-eigenvalues}
+T.~Suzuki and T.~Tsuchiya.
+\newblock Hadamard variation of eigenvalues with respect to general domain
+  perturbations.
+\newblock {\em Journal of the Mathematical Society of Japan}, 76(4):1087--1122,
+  2024.
+
+\bibitem{Zorich2004}
+V.~A. Zorich.
+\newblock {\em Mathematical Analysis I}.
+\newblock Springer-Verlag, Berlin, 2004.
+
+\end{thebibliography}

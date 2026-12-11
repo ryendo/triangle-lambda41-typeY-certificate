@@ -1,10 +1,9 @@
-# Current manuscript and implementation
+# Manuscript revision pinned to the verification records
 
-References follow **`papers_endo/ver10a_3.tex`, 26 September 2026**
+The references below follow **`papers_endo/ver10a_3.tex`, 26 September 2026**
 (32-page PDF). The source SHA-256 and 39 compiled labels are recorded in
 [manuscript_reference.json](../verification/manuscript_reference.json).
-The manuscript itself is not maintained by this repository; `manuscript/`
-contains an earlier snapshot.
+The [arXiv version](../manuscript/) uses the numbering in `ver12a.tex`.
 
 ## Mathematical correspondence
 

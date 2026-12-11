@@ -1,0 +1,52 @@
+Records and reproduction of Table 1
+
+Repository: https://github.com/ryendo/triangle-lambda41-typeY-certificate
+
+Fixed revision: 2102798232cec66559a94a3bc0312f4f51e09a9a.
+Recorded numerical environment: MATLAB R2023b and INTLAB Version 12.
+The Python verification scripts use the standard library.
+
+The repository snapshot at the fixed revision contains code, summaries, and inventories. It does not contain
+all original raw MAT files, endpoint caches, atlas cell outputs, and execution logs.
+The commands below describe the existing verification interfaces; a complete replay
+has not been performed as part of this manuscript revision. A complete accessible
+certificate archive remains to be assembled.
+
+Consistency check available from the snapshot
+
+From the repository root:
+
+(cd artifacts/final_authority_20260802/global && sha256sum -c SHA256SUMS)
+
+This checks the integrity of the saved summaries. It does not recompute the
+finite-element enclosures.
+
+Full verification after restoring the original inputs
+
+Use the collector and batch-verifier instructions in verification/README.md
+to verify the two-dimensional atlas and the 185 segment certificates. Restore
+all dependencies, source hashes, and execution logs recorded in the manifests.
+
+Set the following variables to the restored inputs, verified outputs, and a new
+output directory:
+
+- CERT_ATLAS_RAW: original atlas cell data.
+- CERT_ATLAS_VERIFIED: atlas output checked by the collector.
+- CERT_SEGMENT_VERIFIED: segment output checked by the batch verifier.
+- CERT_NEW_GLOBAL_OUTPUT: a new global-output directory.
+
+python3 verification/finalize_relative_reeb_global_authority.py \
+  "$CERT_ATLAS_RAW" "$CERT_ATLAS_VERIFIED" \
+  "$CERT_SEGMENT_VERIFIED" "$CERT_NEW_GLOBAL_OUTPUT"
+
+Set CERT_SEGMENT_SUMMARY and CERT_SEGMENT_INVENTORY to the verified segment
+summary and inventory. Set CERT_NEW_TABLE_TEX to a new output file, then run:
+
+python3 verification/emit_relative_reeb_certified_result_tex.py \
+  "$CERT_NEW_GLOBAL_OUTPUT" \
+  "$CERT_SEGMENT_SUMMARY" "$CERT_SEGMENT_INVENTORY" \
+  --output "$CERT_NEW_TABLE_TEX"
+
+The table is generated from outputs that have passed the certificate checks,
+rather than reconstructed by typing in the reported bounds. The verifiers reject
+missing inputs or mismatched sources.
